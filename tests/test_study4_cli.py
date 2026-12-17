@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from vte_cascade.cli import build_parser, main
+from vte_cascade.logging_utils import configure_logging, stage_timer
 from vte_cascade.study4.cli_ops import FROZEN_GATE_DIR, FROZEN_PHASE_A_DIR, verify_locks
 
 
@@ -186,4 +187,27 @@ def test_verify_locks_accepts_withheld_spec_and_rejects_tampered_or_missing(tmp_
     ok_missing, rows_missing = verify_locks(run, results, spec, teachers)
     assert not ok_missing
     assert next(r for r in rows_missing if r["artifact"] == "docs/study4/SPEC.md")["status"] == "FAIL"
+
+
+def test_stage_timer_system_exit_logging(capsys):
+    configure_logging(verbose=False, quiet=False)
+
+    with pytest.raises(SystemExit) as exc0:
+        with stage_timer("frozen.verify", "checking archives"):
+            raise SystemExit(0)
+    assert exc0.value.code == 0
+    err0 = capsys.readouterr().err
+    assert "DONE frozen.verify in" in err0
+    assert "[ERROR]" not in err0
+    assert "FAILED" not in err0
+
+    with pytest.raises(SystemExit) as exc1:
+        with stage_timer("frozen.verify", "checking archives"):
+            raise SystemExit(1)
+    assert exc1.value.code == 1
+    err1 = capsys.readouterr().err
+    assert "[ERROR]" in err1
+    assert "FAILED frozen.verify after" in err1
+    assert "(exit=1)" in err1
+
 

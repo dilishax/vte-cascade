@@ -42,6 +42,13 @@ def stage_timer(stage: str, summary: str = "", **fields: object) -> Iterator[log
     t0 = time.perf_counter()
     try:
         yield log
+    except SystemExit as exc:
+        elapsed = time.perf_counter() - t0
+        if exc.code in (0, None):
+            log.info("DONE %s in %.2fs", stage, elapsed)
+        else:
+            log.error("FAILED %s after %.2fs (exit=%s)", stage, elapsed, exc.code)
+        raise
     except BaseException as exc:
         elapsed = time.perf_counter() - t0
         log.error("FAILED %s after %.2fs (%s: %s)", stage, elapsed, type(exc).__name__, exc)
