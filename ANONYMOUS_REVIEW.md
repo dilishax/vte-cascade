@@ -1,31 +1,42 @@
-# Anonymous review
+# Anonymous Review Export
 
-This repository is prepared for double-blind review. `LICENSE`, `CITATION.cff` and `README.md` hold placeholders
-instead of author names; the names, the affiliation and the paper title are added only after acceptance. The commit
-identity is a placeholder too (`AUTHOR NAME <author@example.com>`). Two specification files are withheld until after
-review; their SHA-256 values are in `preregistration/WITHHELD.md`.
+This repository supports both a full archival/public tree and a sanitized single-commit export for double-blind review, generated deterministically by `scripts/build_release.py`.
 
-## Sharing it through anonymous.4open.science
+## What `scripts/build_release.py` Does
 
-The service shows an anonymized, read-only copy of a GitHub repository; its page asks for the repository URL
-(project page: <https://github.com/tdurieux/anonymous_github>, checked 2026-11-17). Uploading a local folder is not
-described there. Steps:
+Running:
 
-1. Push this folder, with its single commit, to a new GitHub repository under an account that does not identify the
-   authors.
-2. Open <https://anonymous.4open.science>, paste the repository URL, add any terms that must be hidden, and create
-   the anonymized link.
-3. Put the anonymized link, not the GitHub URL, into the submission.
+```bash
+.venv/bin/python scripts/build_release.py --skip-runs-tar
+```
 
-## The saved run outputs
+(or omit `--skip-runs-tar` when disk space permits to also build the deterministic `export/vte_cascade_runs.tar.gz` archive) creates:
 
-The analyses read the saved outputs in `vte_cascade_runs.tar.gz` (about 160 MB; unpack it into `runs/`, which then
-holds `study1/`, `study2/`, `study3/`, `automix/` and `market_map/`; contents in `REPRODUCE.md`). GitHub refuses files
-larger than 100 MiB in a repository, so the archive is not part of the git tree. Provide it as supplementary material
-of the submission (or attach it to a release of the anonymous repository; whether the anonymized view shows release
-files was not checked).
+- `release/vte-cascade/` and `export/vte-cascade/`: a clean single-commit git repository (`branch: main`, placeholder author `AUTHOR NAME <author@example.com>`, fixed UTC timestamp, no git remote).
+- **Withheld identifying SPECs (without modifying the source repo)**: Three frozen specification files that identify authors/advisors are removed from the anonymous export copy and replaced by their exact SHA-256 digests in `preregistration/WITHHELD.md`:
+  - `preregistration/v7/SPEC.md` (Study 1 round 1)
+  - `preregistration/v8_1/SPEC.md` (Study 1 round 2 & Study 2)
+  - `docs/study4/SPEC.md` (Study 4; line 3 names the thesis advisor)
+- **Anonymous-export-only machine-path sanitization**: Any local workstation paths (`/home/...`) recorded inside historical advisor-revision logs/JSONs are replaced with neutral placeholders (`<REPO_ROOT>`, `<WORKSPACE>`, `<HOME>`) **only inside the exported copy** (original frozen files in the main repository remain byte-for-byte untouched), with original vs. sanitized SHA-256 digests logged in `preregistration/WITHHELD.md`.
+- **Automated leak check (`--check-leaks`, enabled by default)**: Scans every file in `export/vte-cascade/` and fails with exact `file:line` matches if any personal name, workstation `/home/` path, or API key pattern appears.
 
-## Where to start
+## Sharing via `anonymous.4open.science`
 
-`README.md` (the question, the three studies, the limits), `REPRODUCE.md` (commands), `docs/ARCHITECTURE.md` (the
-code), `docs/HISTORY.md` (registration records, dates, hashes, and the working labels used in them).
+1. Verify `export/vte-cascade/` passes the built-in leak check and has a single commit:
+   ```bash
+   git -C export/vte-cascade log --stat -1
+   ```
+2. Push `export/vte-cascade/` to a dedicated anonymous GitHub repository (using a non-identifying account).
+3. Create a read-only anonymized link at <https://anonymous.4open.science> pointing to that repository URL and include the anonymized link in the submission.
+
+## Saved Run Outputs Archive
+
+Because `runs/` exceeds GitHub's 100 MiB file limit, it is gitignored and distributed separately as `vte_cascade_runs.tar.gz` (omitting derived `study3/local/groundtruth.pkl`, which `vte study3 rebuild-groundtruth` regenerates on CPU in ~2 minutes). Reviewers unpack it into `runs/` to run Tier 2 reproduction ([REPRODUCE.md](REPRODUCE.md)).
+
+## Reviewer Entry Points
+
+- [README.md](README.md): Empirical program summary, 3-command quickstart, and CLI overview.
+- [REPRODUCE.md](REPRODUCE.md): Tier 1 (2 min CPU), Tier 2 (full offline replay), and Tier 3 (from scratch).
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Codebase architecture, logging design, and guards.
+- [docs/HISTORY.md](docs/HISTORY.md): Studies, working labels, hashes, and timestamps.
+- [docs/INTEGRITY.md](docs/INTEGRITY.md): Lock chains, OpenTimestamps verification, and untouched `B1`/`B2` confirmation blocks.
