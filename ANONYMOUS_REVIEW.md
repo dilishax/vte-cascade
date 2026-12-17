@@ -7,18 +7,18 @@ This repository supports both a full archival/public tree and a sanitized single
 Running:
 
 ```bash
-.venv/bin/python scripts/build_release.py --skip-runs-tar
+VTE_LEAK_TERMS="term1,term2" .venv/bin/python scripts/build_release.py --skip-runs-tar
 ```
 
-(or omit `--skip-runs-tar` when disk space permits to also build the deterministic `export/vte_cascade_runs.tar.gz` archive) creates:
+(pass any author, advisor, or workstation terms via `VTE_LEAK_TERMS` or `--extra-leak-terms` so they are never committed into repository files; omit `--skip-runs-tar` when disk space permits to also build `export/vte_cascade_runs.tar.gz`) creates:
 
 - `release/vte-cascade/` and `export/vte-cascade/`: a clean single-commit git repository (`branch: main`, placeholder author `AUTHOR NAME <author@example.com>`, fixed UTC timestamp, no git remote).
 - **Withheld identifying SPECs (without modifying the source repo)**: Three frozen specification files that identify authors/advisors are removed from the anonymous export copy and replaced by their exact SHA-256 digests in `preregistration/WITHHELD.md`:
   - `preregistration/v7/SPEC.md` (Study 1 round 1)
   - `preregistration/v8_1/SPEC.md` (Study 1 round 2 & Study 2)
   - `docs/study4/SPEC.md` (Study 4; line 3 names the thesis advisor)
-- **Anonymous-export-only machine-path sanitization**: Any local workstation home paths recorded inside historical advisor-revision logs/JSONs are replaced with neutral placeholders (`<REPO_ROOT>`, `<WORKSPACE>`, `<HOME>`) **only inside the exported copy** (original frozen files in the main repository remain byte-for-byte untouched), with original vs. sanitized SHA-256 digests logged in `preregistration/WITHHELD.md`.
-- **Automated leak check (`--check-leaks`, enabled by default)**: Scans every file in `export/vte-cascade/` and fails with exact `file:line` matches if any personal name, workstation home path, or API key pattern appears.
+- **Anonymous-export-only machine-path sanitization**: Local workstation home and desktop paths recorded inside historical logs/JSONs/reports are replaced with neutral placeholders (`<REPO_ROOT>`, `<PRIOR_REPO>`, `<STUDY4_REPO>`, `<WORKSPACE>`, `<HOME>`) **only inside the exported copy** (original frozen files in the main repository remain byte-for-byte untouched), with original vs. sanitized SHA-256 digests logged in `preregistration/WITHHELD.md`.
+- **Automated leak check (`--check-leaks`, enabled by default)**: Scans every non-binary file in `export/vte-cascade/` for generic workstation paths, API key prefixes, and any runtime `--extra-leak-terms` / `VTE_LEAK_TERMS`, failing with exact `file:line` matches on any hit.
 
 ## Sharing via `anonymous.4open.science`
 

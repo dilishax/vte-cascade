@@ -132,3 +132,58 @@ def test_non_destructive_guards_refuse_frozen_directories():
         main(["-q", "study4", "evaluate", "--out", str(FROZEN_GATE_DIR)])
     with pytest.raises(SystemExit, match="Refusing to write into frozen"):
         main(["-q", "study4", "phase-a", "--out", str(FROZEN_PHASE_A_DIR)])
+
+
+def test_verify_locks_accepts_withheld_spec_and_rejects_tampered_or_missing(tmp_path):
+    # Layout matching anonymous export root: docs/study4/SPEC.md (removed) + preregistration/WITHHELD.md
+    spec_dir = tmp_path / "docs" / "study4"
+    spec_dir.mkdir(parents=True)
+    spec = spec_dir / "SPEC.md"
+    spec.write_text("# Frozen SPEC fixture\n")
+    Path(f"{spec}.ots").write_bytes(b"ots")
+    spec_sha = hashlib.sha256(spec.read_bytes()).hexdigest()
+
+    teachers = tmp_path / "configs" / "study4" / "teachers.json"
+    teachers.parent.mkdir(parents=True)
+    teachers.write_text('{"teachers": {}}\n')
+    Path(f"{teachers}.ots").write_bytes(b"ots")
+
+    run = tmp_path / "runs" / "study4" / "gate"
+    _write_locked(run / "manifest.json", {"spec_sha256": spec_sha})
+    l0_sha = _write_locked(run / "predictions_L0.json", {"cells": {}})
+    l1_sha = _write_locked(run / "predictions_L1.json", {"predictions_L0_sha256": l0_sha, "cells": {}})
+
+    results = tmp_path / "results" / "study4" / "gate"
+    results.mkdir(parents=True)
+    ev = results / "evaluation.json"
+    ev.write_text(json.dumps({"l1_sha256": l1_sha, "verdict": "REGIME-SUPPORTED"}) + "\n")
+    Path(f"{ev}.ots").write_bytes(b"ots")
+    (results / "api_latency.csv").write_text("cell,method,median_s,p90_s,n\n")
+    (results / "closeout_summary.json").write_text(json.dumps({"integrity": {"spec_sha256": spec_sha}}) + "\n")
+
+    # Remove SPEC.md and write valid preregistration/WITHHELD.md -> PASS with WITHHELD status.
+    spec.unlink()
+    withheld = tmp_path / "preregistration" / "WITHHELD.md"
+    withheld.parent.mkdir(parents=True)
+    withheld.write_text(
+        "# Withheld\n\n| File | SHA-256 | Reason |\n|---|---|---|\n"
+        f"| `docs/study4/SPEC.md` | `{spec_sha}` | double-blind |\n"
+    )
+    ok, rows = verify_locks(run, results, spec, teachers)
+    assert ok
+    spec_row = next(r for r in rows if r["artifact"] == "docs/study4/SPEC.md")
+    assert spec_row["status"] == "WITHHELD"
+    assert spec_row["note"] == "double-blind withheld; SHA-256 recorded in preregistration/WITHHELD.md"
+
+    # Tampered hash in WITHHELD.md -> FAIL.
+    withheld.write_text(f"| `docs/study4/SPEC.md` | `{'0' * 64}` | tampered |\n")
+    ok_bad, rows_bad = verify_locks(run, results, spec, teachers)
+    assert not ok_bad
+    assert next(r for r in rows_bad if r["artifact"] == "docs/study4/SPEC.md")["status"] == "FAIL"
+
+    # Missing WITHHELD.md -> FAIL.
+    withheld.unlink()
+    ok_missing, rows_missing = verify_locks(run, results, spec, teachers)
+    assert not ok_missing
+    assert next(r for r in rows_missing if r["artifact"] == "docs/study4/SPEC.md")["status"] == "FAIL"
+
