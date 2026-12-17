@@ -3,8 +3,10 @@
 Studies: ``study1`` (local-gpu: latency on one GPU, round 1 Qwen pair and round 2 Llama pair), ``study2`` (api-cost:
 GSM8K, MATH-500 and TriviaQA with five API models), ``study3`` (code-transfer: the regime model on code generation),
 ``automix`` (AutoMix self-verification on the Study 2 answers), ``market-map`` (share of listed API models where
-the regime model says the cascade pays). Further: ``paper`` (figures and tables from the saved results), ``frozen``
-(hashes of the code that produced the results) and ``reproduce`` (every analysis from the saved run outputs).
+the regime model says the cascade pays), ``deployment-feasibility`` (break-even volume, feasibility gate, fidelity,
+and R3), and ``study4`` (prospective thinking-LLM regime gate verification, offline closeout, Phase A, and evaluation).
+Further: ``paper`` (figures and tables from the saved results), ``frozen`` (hashes of the code that produced the
+results) and ``reproduce`` (every analysis from the saved run outputs).
 
 Run ``vte <study> --help`` for the stages and ``vte <study> <stage> --help`` for the options. GPU stages need one
 24 GB GPU; API stages need ``OPENROUTER_API_KEY``; every other stage runs on a CPU.
@@ -16,8 +18,10 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 from .labels import DEVIATIONS_STUDY1_ROUND1, PREREGISTRATION, SPEC_STUDY2, SPEC_STUDY3
+from .logging_utils import configure_logging, stage_timer
 
 CONFIG_STUDY1_T4 = "configs/study1/t4_reference.json"
 CONFIG_STUDY2_API = "configs/study2/api.json"
@@ -376,8 +380,51 @@ def advisor_prospective_preflight(a: argparse.Namespace) -> None:
         raise SystemExit("R3 blocked: the frozen sample includes previously used questions.")
 
 
+# ---------------------------------------------------------------- study 4 (prospective thinking-LLM gate)
+def study4_verify_locks(a: argparse.Namespace) -> None:
+    from .study4.cli_ops import format_lock_table, verify_locks
+
+    ok, rows = verify_locks(Path(a.run), Path(a.results), Path(a.spec), Path(a.teachers))
+    print(format_lock_table(rows))
+    if not ok:
+        sys.exit(1)
+
+
+def study4_closeout(a: argparse.Namespace) -> None:
+    from .study4.cli_ops import run_closeout
+
+    res = run_closeout(
+        run=Path(a.run),
+        out=Path(a.out),
+        frozen_eval=Path(a.frozen_eval),
+        compare_frozen=Path(a.compare_frozen) if a.compare_frozen else None,
+    )
+    print(json.dumps(res, indent=2))
+
+
+def study4_phase_a(a: argparse.Namespace) -> None:
+    from .study4.cli_ops import run_phase_a
+
+    res = run_phase_a(out=Path(a.out), a1_only=a.a1_only)
+    print(json.dumps(res, indent=2))
+
+
+def study4_evaluate(a: argparse.Namespace) -> None:
+    from .study4.cli_ops import run_evaluate
+
+    res = run_evaluate(
+        run=Path(a.run),
+        out=Path(a.out),
+        compare_frozen=Path(a.compare_frozen) if a.compare_frozen else None,
+    )
+    print(json.dumps(res, indent=2))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="vte", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    verbosity = parser.add_mutually_exclusive_group()
+    verbosity.add_argument("-v", "--verbose", action="store_true", help="enable debug-level terminal logging on stderr")
+    verbosity.add_argument("-q", "--quiet", action="store_true", help="suppress info-level terminal logging on stderr")
     studies = parser.add_subparsers(dest="study", required=True)
 
     def stage(group, name: str, handler, help_text: str) -> argparse.ArgumentParser:
@@ -561,6 +608,53 @@ def build_parser() -> argparse.ArgumentParser:
     p = stage(df, "prospective-preflight", advisor_prospective_preflight, "R3: check prior exposure using saved IDs.")
     p.add_argument("--runs", default="runs", help="saved Study 1 and 2 outputs (read only)")
 
+    # study 4
+    s4 = studies.add_parser(
+        "study4",
+        help="prospective thinking-LLM gate: lock verification, offline closeout, Phase A, and evaluation",
+    ).add_subparsers(dest="stage", required=True)
+    p = stage(s4, "verify-locks", study4_verify_locks, "Verify Study 4 SHA-256 locks, hash chains, and .ots proofs.")
+    p.add_argument("--run", default="runs/study4/gate", help="Study 4 gate run directory (read only)")
+    p.add_argument("--results", default="results/study4/gate", help="frozen Study 4 gate results directory (read only)")
+    p.add_argument("--spec", default="docs/study4/SPEC.md", help="frozen Study 4 SPEC path")
+    p.add_argument("--teachers", default="configs/study4/teachers.json", help="frozen Study 4 teachers config")
+    p = stage(s4, "closeout", study4_closeout, "Run Study 4 offline CPU closeout into a non-frozen --out directory.")
+    p.add_argument("--run", default="runs/study4/gate", help="Study 4 gate run directory (read only)")
+    p.add_argument(
+        "--out",
+        default="results_reproduced/study4/gate",
+        help="output directory (default: results_reproduced/study4/gate; frozen results/study4/gate is refused)",
+    )
+    p.add_argument(
+        "--frozen-eval",
+        default="results/study4/gate/evaluation.json",
+        help="frozen evaluation.json read by closeout (read only)",
+    )
+    p.add_argument(
+        "--compare-frozen",
+        default=None,
+        help="optional frozen results/study4/gate directory to assert exact numeric equivalence",
+    )
+    p = stage(s4, "phase-a", study4_phase_a, "Run Study 4 offline Phase A diagnostics into --out.")
+    p.add_argument(
+        "--out",
+        default="results_reproduced/study4/phaseA",
+        help="output directory (default: results_reproduced/study4/phaseA; frozen results/study4/phaseA is refused)",
+    )
+    p.add_argument("--a1-only", action="store_true", help="re-run only A1 (LTT correlation) diagnostics")
+    p = stage(s4, "evaluate", study4_evaluate, "Read-only offline gate evaluation into a separate --out directory.")
+    p.add_argument("--run", default="runs/study4/gate", help="Study 4 gate run directory (read only)")
+    p.add_argument(
+        "--out",
+        default="results_reproduced/study4/gate_eval",
+        help="output directory (default: results_reproduced/study4/gate_eval; frozen results/study4/gate is refused)",
+    )
+    p.add_argument(
+        "--compare-frozen",
+        default=None,
+        help="optional frozen results/study4/gate directory or evaluation.json to assert exact match",
+    )
+
     # paper, frozen, reproduce
     pa = studies.add_parser("paper", help="figures and tables from the saved results").add_subparsers(
         dest="stage", required=True
@@ -585,7 +679,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
-    args.handler(args)
+    configure_logging(verbose=args.verbose, quiet=args.quiet)
+    stage_name = f"{args.study}.{args.stage}"
+    fields = {k: getattr(args, k, None) for k in ("run", "runs", "out", "compare_frozen") if hasattr(args, k)}
+    with stage_timer(stage_name, **fields):
+        args.handler(args)
 
 
 if __name__ == "__main__":
