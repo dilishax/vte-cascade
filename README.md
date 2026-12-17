@@ -1,131 +1,100 @@
-# vte-cascade: Verify-then-Escalate cascades
+# vte-cascade: Verify-then-Escalate Cascades & Pre-Deployment Regime Characterization
 
-Code, registration records and results for the paper *[TITLE PLACEHOLDER]* ([AUTHOR NAMES PLACEHOLDER]).
+Code, pre-registration records, frozen artifacts, and reproducible analyses for *[TITLE PLACEHOLDER]* ([AUTHOR NAMES PLACEHOLDER]).
 
-## Research question
+## Overview
 
-A small language model answers first; a large model only checks the answer and writes its own answer only when the
-check fails. Two questions follow. Can the check keep the cascade's answers within a chosen distance of the large
-model's answers, with a guarantee that needs no gold labels? And when does the check cost less than letting the large
-model answer every question? We answer both in one path of three pre-registered studies.
+A small language model answers first; a large model verifies the small answer in a single forward pass (or single-token API logprob check) and generates only if verification fails. Thresholds are calibrated without gold labels via Learn-then-Test (LTT) on small-vs-large disagreement `D`, and a cost-regime model predicts before test evaluation whether Verify-then-Escalate (`P2` / `VtE`) beats direct generation (`P1`), small-only routers (`P3`–`P6`), and teacher short-to-long cascades (`P7`–`P9`).
 
-## The method
+This repository covers the complete empirical program across 31 settings: **Study 1** (local GPU latency), **Study 2** (API cost), **Study 3** (code transfer), **AutoMix**, **Market Map**, **R3 / Deployment Feasibility** (prospective GSM8K), and **Study 4** (prospective thinking-LLM gate on MATH-H and MMLU-Pro).
 
-The small model answers every question (greedy decoding). The large model does not generate; it reads the question,
-the small answer and a fixed judge question ("Check the solution above. Is its final answer correct? Reply with only
-Yes or No.") in one forward pass. On a local GPU the score is a logistic regression over six features of that pass
-(VtE); through an API it is the log-odds log P("yes") − log P("no") read from the top-20 log-probabilities of a
-one-token reply (V5). If the score passes a threshold the small answer is returned; otherwise the large model answers.
+### Empirical Program Summary (Registered Outcomes)
 
-The threshold is calibrated without gold labels. The loss of a question is D = 1 when the small answer is accepted
-but differs from the answer the large model would have given. Learn-then-Test tests the score quantiles of a
-calibration set from the strictest, with a Clopper–Pearson bound, and keeps the loosest threshold whose bound stays
-≤ ε (δ = 0.10). For exchangeable calibration and test questions the rate of accepted disagreements is then ≤ ε with
-probability ≥ 1 − δ.
+| Study | Scope | Pre-Registration Lock | Registered Verdict | Key Result Files |
+|---|---|---|---|---|
+| **Study 1 (round 1)** | RTX 3090, Qwen2.5-0.5B -> 7B, GSM8K-train; VtE vs SD | `preregistration/v7/SPEC.md` (`1e9cdc85…`) | Gate **RED** (signal/LTT held; SD faster: `0.396` vs `0.446`) | `results/study1/round1/results.md` |
+| **Study 1 (round 2)** | RTX 3090, Llama-3.2-1B -> 3.1-8B, GSM8K-train; VtE vs SD | `preregistration/v8_1/SPEC.md` (`341113e6…`), `predictions_A.json` | Joint **CONTINUE** (SD predicted & observed faster: `0.475` vs `0.561`–`0.581`) | `results/study1/round2/results_A.md` |
+| **Study 2** | Qwen2.5-7B local + 5 OpenRouter teachers × GSM8K, MATH-500, TriviaQA (15 settings) | `preregistration/v8_1/SPEC.md`, `predictions_C*.json` | **CONTINUE** (all 4 hypotheses passed; 11/11 sign, 0/3 L5 errors) | `results/study2/results_C.md`, `results/study2/DECISION.md` |
+| **Study 3** | Qwen2.5-Coder-7B local + 3 teachers on HumanEval+ & MBPP+ (540 tasks) | `preregistration/v8_2/SPEC.md` (`8ad6963b…`, `.ots` BTC block `975819`), `predictions_code*.json` | **ADOPT-8.2** (3/3 sign, 2/3 within `0.10`, 17/18 LTT cells; cascade not cheapest on code) | `results/study3/results_code.md`, `results/study3/DECISION.md` |
+| **AutoMix** | AutoMix self-verification (`P10`) vs `V5` on 15 Study 2 settings | `preregistration/v8_2/SPEC.md` | Reported in Study 3 (`V5 > P10` in 15/15 settings) | `results/automix/results_automix.md` |
+| **Market Map** | Descriptive regime share over dated OpenRouter price snapshot (`2026-11-16`) | `preregistration/v8_2/SPEC.md` | Descriptive (no hypothesis) | `results/market_map/results_map.md`, `results/market_map/map.csv` |
+| **R3 / Deployment Feasibility** | Break-even volume, fidelity, shift, and prospective GSM8K (`n_cal=200`, `n_test=2000`, 5 teachers) | `preregistration/advisor-revision/SPEC_DRAFT.md`, `r3_20261127/manifest-lock.json`, `predictions.json` | **Failed full criteria** (5/5 sign & fidelity met; 2/5 errors > 3 pp; VtE beat `P4` only on L5 `+9.54 pp`) | `results/advisor-revision/all.json`, `docs/advisor-revision/REPORT.md` |
+| **Study 4** | Qwen2.5-7B local + 3 thinking teachers (`T1`, `T2`, `T4`) × MATH-H & MMLU-Pro (6 cells) | `docs/study4/SPEC.md` (`1498b5ea…`, `.ots`), `teachers.json`, `manifest`, `L0`, `L1` locks (`.ots`) | **`REGIME-SUPPORTED`** (`H-R1` 38/42, `H-R2` 5/6, `H-R5` met; `H-R3` 7.01 pp & `H-R4` +6.35 pp not met; 0/6 GO) | `results/study4/gate/evaluation.json`, `results/study4/gate/REPORT.md` |
 
-Whether the cascade saves anything is a separate question. Accepting a small answer saves the large model's writing
-(output tokens), but every question pays the large model's reading (input tokens of the check) and the small model's
-cost. With accept rate a and output/input price ratio r, a regime model predicts the cost ratio against the large
-model alone and the break-even accept rate a*(r). Every study wrote this prediction, and hashed it, before any test
-data of its settings was used.
+> **Registered vs. Exploratory Separation & Untouched Confirmation Blocks:**
+> Registered verdicts above come strictly from locked, once-evaluated files (e.g., `results/study4/gate/evaluation.json`). Exploratory and retrospective diagnostics (such as Study 4's `joint=True` OOS replay, MMLU-Pro markdown-regex check, `S_MAX_TOKENS` truncation check, and Phase A LTT/GSM8K analyses in `results/study4/gate/closeout_summary.json` and `results/study4/phaseA/`) are clearly segregated and never alter any registered verdict. Because Study 4 yielded **0 / 6 GO cells**, reserved confirmation blocks **`B1` and `B2` were never read, parsed, or executed**.
 
-## One path, three studies
+## Reviewer Quickstart (3 Commands, CPU-Only, USD 0)
 
-| study | when | what | registered verdict |
-|---|---|---|---|
-| **Study 1, local-gpu** | 2026-11-11 to 11-12 | one RTX 3090, batch 1, GSM8K-train splits; round 1: Qwen2.5-0.5B → 7B, round 2: Llama-3.2-1B → 3.1-8B; speculative decoding (SD) is the rival | round 1 gate **RED**; round 2 part of the joint verdict below |
-| **Study 2, api-cost** | 2026-11-12 to 11-13 | Qwen2.5-7B run locally as the small model; five large models through OpenRouter; GSM8K, MATH-500, TriviaQA (15 settings) | **CONTINUE** (rounds 2 and Study 2, one SPEC) |
-| **Study 3, code-transfer** | 2026-11-14 to 11-16 | the regime model transferred to a new task type, code generation (HumanEval+, MBPP+; 540 tasks), three large models | **ADOPT-8.2** |
-| AutoMix comparison | 2026-11-14 to 11-16 | AutoMix self-verification (P10) as a rival score on the 15 Study 2 settings (reported) | in the Study 3 verdict |
-| market map | 2026-11-16 | for which of the listed API models the regime model says the cascade pays, one dated price snapshot (descriptive) | — |
-
-**Study 1** showed the signal and the guarantee but not a saving. Round 1: AUROC of agreement on TEST, VtE 0.925
-[0.900, 0.947] against the best small-only score 0.844 [0.810, 0.877]; the guarantee held (re-split violation 0.016
-and 0.003, limit 0.12); but VtE-R was slower than SD (latency ratio 0.446 against 0.396), so the gate was RED. Round 2
-(Llama) repeated the signal (AUROC difference 0.062 [0.025, 0.100]) and the regime model, hashed before TEST, predicted
-that SD wins on the GPU: observed latency ratios against the large model alone were 0.475 for SD and 0.561 to 0.581
-for the cascades. On one GPU at batch 1, SD already makes the large model's reading cheap.
-
-**Study 2** moved the same cascade to paid APIs, where output tokens cost more than input tokens. All four
-registered hypotheses passed: signal (V5 beats the small-only scores in 12 of 12 settings, CI above 0 in 8),
-guarantee (96 of 96 re-split cells ≤ 0.13, max 0.098), regime (the cascade costs less than the large model for L1 on
-GSM8K and MATH, cost ratio 0.347 and 0.804, but not on TriviaQA, 1.658) and prediction (sign of the saving correct in
-11 of 11 settings, 0 of 3 errors on a large model drawn by a hash rule after the freeze, and the GPU winner).
-
-**Study 3** asked whether the regime model transfers to a task it was not built on. Both verdict hypotheses passed:
-the predicted sign of the saving was right for all three models and the predicted cost ratio was within 0.10 of the
-observed one for 2 of 3 (errors 0.043, 0.060, 0.128); the guarantee held in 17 of 18 cells (max 0.134). The cascade
-itself did not win on code (below). V5 beat AutoMix self-verification in 15 of 15 Study 2 settings.
-
-Full numbers: `results/study1/round1/results.md`, `results/study1/round2/results_A.md`, `results/study2/results_C.md`,
-`results/study3/results_code.md`, `results/automix/results_automix.md`, `results/market_map/results_map.md`, and the
-two decision files `results/study2/DECISION.md`, `results/study3/DECISION.md`.
-
-## Limits
-
-Reported in the results files, not hidden:
-
-- **Thin margins in Study 3.** Both verdict hypotheses pass with the smallest possible margin: K-R needs 2 of 3 models
-  within 0.10 and has exactly 2 (L5 misses with 0.128); K-G needs 17 of 18 cells and has exactly 17 (the failing cell,
-  0.134, is just above 0.13). One more miss in either would have reversed the verdict.
-- **The cascade does not win on code.** For none of the three large models is it the cheapest method or on the
-  cost-accuracy frontier: cost ratio against the large model alone at ε = 0.05, L1 0.895 against 0.807 for small
-  self-verify; L2 1.370 (more than the large model alone); L5 0.961 [0.918, 1.002]. Its accuracy is 2.5, 0.4 and 1.7
-  points below the large model. What Study 3 supports is the regime model, not a saving. The signal is also weaker
-  than on the Study 2 tasks (CI above 0 for one of three models).
-- **GSM8K calibration.** The calibration questions of GSM8K come from the train split, where the small model is more
-  accurate (0.962) than on the official test set (0.920). At ε = 0.05 the realised test risk of the cascade is 0.060
-  to 0.080 for the five large models, above ε. A post-hoc check (added after the results, not used in any verdict)
-  with 500 calibration questions drawn from the official test set gives mean risk 0.036 to 0.037 and a violation share
-  of 0.103 to 0.131 over 1000 splits.
-- **Cost depends on the rent of the local GPU.** With 0.40 USD/h instead of the 0.09 USD/h paid, the Study 2 cost
-  hypothesis fails (MATH flips); at 0.20 USD/h it passes (report only).
-- **"Competitive" means frontier membership, not cheapest.** For L1 the cascade is on the cost-accuracy frontier of
-  all three Study 2 datasets, but another method is always cheaper; on MATH, V5 is not better than small
-  self-consistency (CI of the difference includes 0 for all five models).
-- **AutoMix on MATH** accepts 0.250 for all five large models: its score comes from the small model only and takes 14
-  values, and LTT chose the same threshold in all five settings.
-- **Set ordering in Study 3.** For 3 tasks (Mbpp/2, Mbpp/579, Mbpp/769) the expected output is built from a set of
-  strings, so its order depends on Python's string hash seed. The sandbox starts each child with `python -I`, which
-  ignores `PYTHONHASHSEED`, so the seed is random per process. Z (pass / fail) is not affected, but the output digest
-  behind D is order-sensitive. This can only turn D = 0 into D = 1 (more questions escalated), never the reverse.
-- **Code hashes.** Two code hashes printed in the round-2 / Study 2 records belong to code states whose bytes were not
-  kept (`docs/HISTORY.md`); the numbers of those files are reproduced exactly from the saved outputs.
-- **Exactness was verified on one machine** (x86-64, Python 3.11, the pinned wheels). Logistic regression and
-  bootstrap sums use floating-point BLAS code; on another CPU the last digits of some values can differ.
-
-## Reproduce from the saved outputs
+Requires Linux (x86-64), Python 3.11, and `uv` (or standard `venv` + `pip`). No GPU or API key is needed.
 
 ```bash
-python3.11 -m venv .venv && . .venv/bin/activate
-pip install -r requirements-analysis.txt && pip install --no-deps -r requirements-code.txt && pip install -e . --no-deps
-mkdir -p runs && tar xzf vte_cascade_runs.tar.gz -C runs          # saved outputs: runs/study1, study2, study3, ...
-vte study3 rebuild-groundtruth --run runs/study3                 # about 2 minutes, not in the archive
-vte reproduce --runs runs --out results_reproduced                # every analysis, about 20 minutes on a CPU
-pytest -m data                                                    # equivalence, prediction rebuilds, frozen code
+# 1. Install pinned CPU-only environment (no torch/CUDA)
+make install-dev
+
+# 2. Verify all Study 4 cryptographic locks, frozen code archives, and Study 4 + naming tests
+.venv/bin/vte study4 verify-locks && make test-study4
+
+# 3. Reproduce Study 4 offline closeout & gate evaluation and assert exact match against frozen results
+make reproduce-study4
 ```
 
-`pytest -m data` checks that every value, table and verdict line in `results/` is reproduced (only dates and code
-hashes may differ), that all five pre-registered prediction files are rebuilt from DEV and CAL data alone with their
-recorded SHA-256, and that the code archives in `frozen/` have their recorded hashes. Step by step, and how to re-run
-the GPU and API stages from scratch: [REPRODUCE.md](REPRODUCE.md).
+For full offline reproduction across Studies 1–3, AutoMix, Market Map, R3, and Study 4 (and from-scratch GPU/API instructions), see [REPRODUCE.md](REPRODUCE.md). For double-blind export verification, see [ANONYMOUS_REVIEW.md](ANONYMOUS_REVIEW.md).
 
-## Repository
+## Repository Layout
 
 ```
-src/vte_cascade/   the package (core, tasks, providers, registration, one package per study); docs/ARCHITECTURE.md
-configs/           settings and API configuration per study (shared schema)
-results/           results per study: JSON, Markdown, figure data, figures, paper tables (CSV + LaTeX), DECISION.md
-preregistration/   frozen SPECs, deviation logs, freeze records, OpenTimestamps proofs (byte-identical copies)
-frozen/            the exact code that produced each result, with its recorded hashes
-scripts/           GPU drivers (one per run day) and the release builder
-tests/             unit, mock-API, sandbox, stand-in model, equivalence and rebuild tests
-docs/              ARCHITECTURE.md (code), HISTORY.md (studies ↔ registration records, old ↔ new names)
+src/vte_cascade/
+  cli.py                   Unified CLI (`vte <study> <stage>`) with `-v`/`-q` stderr logging
+  logging_utils.py         Structured stderr logging (`[HH:MM:SS] [LEVEL] vte.<stage> | ...`)
+  core/                    LTT calibration, logistic/PCA scorers, verifier features, regime formulas, stats
+  tasks/                   GSM8K, MATH, TriviaQA, and sandboxed EvalPlus code task loaders & parsers
+  providers/               OpenRouter API client (cache, spend cap, provider pinning) and local GPU decoding
+  registration/            Pre-registration freeze records, prediction hash guards, archive verification
+  local_gpu/               Study 1 (rounds 1 and 2)
+  api_cost/                Study 2 (local stage, API stages, P1-P8 methods, verdict)
+  code_transfer/           Study 3 (EvalPlus local/API stages, P1-P11 methods, verdict)
+  automix/                 AutoMix self-verification (P10) comparison on Study 2
+  market_map/              OpenRouter price-snapshot regime map
+  deployment_feasibility/  Break-even volume, feasibility gate, fidelity/shift, and prospective R3
+  study4/                  Phase A diagnostics, prospective thinking-LLM gate, closeout, and CLI lock tools
+  paper/                   Paper figures and CSV/LaTeX table exporters
+configs/                   Per-study settings, pinned API endpoints, and price snapshots
+preregistration/           Byte-identical copies of frozen SPECs, deviation logs, and `.ots` proofs
+frozen/                    Exact source archives that produced Studies 1-3 results (`MANIFEST.json`)
+results/                   Frozen results (JSON, CSV, Markdown, PNG/PDF figures, LaTeX tables, `.ots` proofs)
+scripts/                   GPU drivers, Study 4 sync/setup scripts, and dual-mode `build_release.py`
+tests/                     Unit, mock-API, sandbox, lock, naming, frozen-archive, and equivalence tests
+docs/                      ARCHITECTURE.md, HISTORY.md, INTEGRITY.md, advisor-revision/, study4/
+runs/                      (Gitignored) Saved local/API run archives for Tier 2 offline reproduction
+Makefile                   Convenience targets for install, test, lint, lock check, and reproduction
 ```
 
-One command runs every stage: `vte <study> <stage>` (for example `vte study2 analyze`); `vte --help` lists them.
+## CLI Overview (`vte --help`)
 
-## License and citation
+| Command Group | Purpose |
+|---|---|
+| `vte study1 <gpu\|analyze>` | Study 1 local GPU latency rounds 1 & 2 |
+| `vte study2 <local\|api-*\|analyze\|decide>` | Study 2 API-cost benchmark (15 settings) |
+| `vte study3 <local\|relabel\|rebuild-groundtruth\|api-*\|separation\|analyze\|decide>` | Study 3 EvalPlus code transfer |
+| `vte automix <local\|analyze>` | AutoMix (`P10`) vs `V5` comparison |
+| `vte market-map <snapshot\|analyze>` | OpenRouter market regime map |
+| `vte deployment-feasibility <audit\|economics\|regimes\|gate\|fidelity\|predict\|evaluate\|report\|live-latency\|prospective-preflight>` | Break-even volume, fidelity, shift, and R3 |
+| `vte study4 <verify-locks\|closeout\|phase-a\|evaluate>` | Study 4 lock audit, offline closeout, Phase A, and read-only gate evaluation |
+| `vte paper <figures\|tables>` | Export paper figures and CSV/LaTeX tables |
+| `vte frozen verify` | Verify SHA-256 hashes of frozen source archives in `frozen/` |
+| `vte reproduce` | End-to-end CPU reproduction of Studies 1–3, AutoMix, and Market Map from `runs/` |
 
-Code: MIT ([LICENSE](LICENSE)). Model weights, datasets and API outputs have their own terms (REPRODUCE.md).
-Citation: [CITATION.cff](CITATION.cff) (placeholder until the paper is public).
+Global flags `-v` / `--verbose` and `-q` / `--quiet` control structured logging on `stderr` without altering `stdout` output.
+
+## Documentation Map
+
+- [REPRODUCE.md](REPRODUCE.md): Tiered reproduction guide (Tier 1 fast CPU check, Tier 2 full offline replay, Tier 3 GPU + API from scratch).
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Package map, data flow, logging design, and where every reported quantity is computed.
+- [docs/HISTORY.md](docs/HISTORY.md): Chronological map of all studies, working labels, frozen SPECs, SHA-256 hashes, and `.ots` proofs.
+- [docs/INTEGRITY.md](docs/INTEGRITY.md): Cryptographic audit guide (freeze workflow, `L0`/`L1`/manifest locks, `ots verify`, frozen vs. derived files, `B1`/`B2` isolation).
+- [ANONYMOUS_REVIEW.md](ANONYMOUS_REVIEW.md): Double-blind packaging workflow and leak-check verification via `scripts/build_release.py`.
+
+## License and Citation
+
+Code is released under the MIT License ([LICENSE](LICENSE)). Model weights, datasets, and API outputs follow their upstream licenses (listed in [REPRODUCE.md](REPRODUCE.md)). Citation metadata is in [CITATION.cff](CITATION.cff) (placeholders until publication).
