@@ -2,10 +2,11 @@ import math
 from types import SimpleNamespace
 
 import pytest
-import torch
 
-from vte_cascade.deployment_feasibility.r1_judge import judge, separate_stop_ids
-from vte_cascade.tasks.answers import JUDGE_TEXT, MATH_SUFFIX
+torch = pytest.importorskip("torch")
+
+from vte_cascade.deployment_feasibility.r1_judge import judge, separate_stop_ids  # noqa: E402
+from vte_cascade.tasks.answers import JUDGE_TEXT, MATH_SUFFIX  # noqa: E402
 
 
 class FakeTokenizer:

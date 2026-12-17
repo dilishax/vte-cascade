@@ -315,7 +315,10 @@ def advisor_regimes(a: argparse.Namespace) -> None:
 
     settings, out = advisor_common(a)
     res = stage_regimes(a.runs, out, settings)
-    print(f"regimes: {len(res['api_dollar_regime'])} API settings, {len(res['cross_tokenizer'])} cross-tokenizer settings")
+    print(
+        f"regimes: {len(res['api_dollar_regime'])} API settings, "
+        f"{len(res['cross_tokenizer'])} cross-tokenizer settings"
+    )
 
 
 def advisor_gate(a: argparse.Namespace) -> None:

@@ -20,10 +20,9 @@ from pathlib import Path
 
 import numpy as np
 
-
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from vte_cascade.deployment_feasibility.r1_plan import CAL_SIZE, DEV_GATE_SLICE, TEST_SIZE
+from vte_cascade.deployment_feasibility.r1_plan import CAL_SIZE, DEV_GATE_SLICE, TEST_SIZE  # noqa: E402
 
 
 def sha(data):
@@ -89,7 +88,9 @@ def check_unique(sets):
 
 
 def encode_rows(rows):
-    return b"".join((json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode() for r in rows)
+    return b"".join(
+        (json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode() for r in rows
+    )
 
 
 def main():
@@ -131,7 +132,11 @@ def main():
         if not re.fullmatch(r"[0-9a-f]{64}", expected) or policy_hash != expected:
             raise ValueError("policy hash mismatch or invalid policy hash file")
         payload = json.loads(policy_bytes)
-        if not isinstance(payload, dict) or set(payload) != {"policy", "dependencies"} or not isinstance(payload["dependencies"], dict):
+        if (
+            not isinstance(payload, dict)
+            or set(payload) != {"policy", "dependencies"}
+            or not isinstance(payload["dependencies"], dict)
+        ):
             raise ValueError("invalid frozen policy")
         for path, digest in payload["dependencies"].items():
             reject_test_alias(path)

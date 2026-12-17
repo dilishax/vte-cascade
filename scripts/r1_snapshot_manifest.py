@@ -9,12 +9,16 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path, PurePosixPath
 import re
+from pathlib import Path, PurePosixPath
 
 MODELS = (
     ("Qwen/Qwen2.5-0.5B-Instruct", "models--Qwen--Qwen2.5-0.5B-Instruct", "7ae557604adf67be50417f59c2c2f167def9a775"),
-    ("meta-llama/Llama-3.1-8B-Instruct", "models--meta-llama--Llama-3.1-8B-Instruct", "0e9e39f249a16976918f6564b8830bc894c89659"),
+    (
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "models--meta-llama--Llama-3.1-8B-Instruct",
+        "0e9e39f249a16976918f6564b8830bc894c89659",
+    ),
 )
 
 
@@ -42,8 +46,13 @@ def _digest(path, size):
 
 def verify_snapshot(api, snapshot, repo_id, cache_name, revision):
     snapshot = Path(snapshot).absolute()
-    if (snapshot.is_symlink() or not snapshot.is_dir() or snapshot.name != revision or snapshot.parent.name != "snapshots"
-            or snapshot.parent.parent.name != cache_name):
+    if (
+        snapshot.is_symlink()
+        or not snapshot.is_dir()
+        or snapshot.name != revision
+        or snapshot.parent.name != "snapshots"
+        or snapshot.parent.parent.name != cache_name
+    ):
         raise ValueError(f"invalid snapshot path: {snapshot}")
     info = api.model_info(repo_id=repo_id, revision=revision)
     if getattr(info, "sha", None) != revision:
@@ -56,7 +65,14 @@ def verify_snapshot(api, snapshot, repo_id, cache_name, revision):
             continue
         size = getattr(item, "size", None)
         blob = getattr(item, "blob_id", None)
-        if name in remote or type(size) is not int or size < 0 or not isinstance(blob, str) or not re.fullmatch(r"[0-9a-f]{40}", blob) or not hasattr(item, "lfs"):
+        if (
+            name in remote
+            or type(size) is not int
+            or size < 0
+            or not isinstance(blob, str)
+            or not re.fullmatch(r"[0-9a-f]{40}", blob)
+            or not hasattr(item, "lfs")
+        ):
             raise ValueError(f"invalid or duplicate publisher metadata: {name}")
         lfs = item.lfs
         if lfs is not None:
@@ -82,7 +98,8 @@ def verify_snapshot(api, snapshot, repo_id, cache_name, revision):
         elif not path.is_dir():
             raise ValueError(f"unsupported snapshot entry: {path}")
     if local != set(remote):
-        raise ValueError(f"snapshot file list mismatch: missing={sorted(set(remote) - local)}, unexpected={sorted(local - set(remote))}")
+        missing, extra = sorted(set(remote) - local), sorted(local - set(remote))
+        raise ValueError(f"snapshot file list mismatch: missing={missing}, unexpected={extra}")
     files = {}
     for name, (size, blob, lfs) in sorted(remote.items()):
         sha, git = _digest(snapshot / name, size)

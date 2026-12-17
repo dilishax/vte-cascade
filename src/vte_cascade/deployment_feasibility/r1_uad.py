@@ -10,7 +10,11 @@ def eligibility(*, version, target_vocab, assistant_vocab, target_tokenizer,
                 use_cache, cache_implementation, stateful):
     if version != "4.51.3":
         return "N/A", "version must be 4.51.3"
-    if not isinstance(target_vocab, int) or not isinstance(assistant_vocab, int) or min(target_vocab, assistant_vocab) <= 0:
+    if (
+        not isinstance(target_vocab, int)
+        or not isinstance(assistant_vocab, int)
+        or min(target_vocab, assistant_vocab) <= 0
+    ):
         return "N/A", "valid model vocab sizes required"
     if target_vocab == assistant_vocab:
         if assistant_tokenizer:

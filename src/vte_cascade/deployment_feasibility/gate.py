@@ -25,7 +25,7 @@ import functools
 import numpy as np
 
 from ..core.ltt import PRIMARY_EPSILON, accept, clopper_pearson_upper, ltt_threshold
-from ..core.stats import auroc, auroc_ci, bootstrap_indices, percentile_ci
+from ..core.stats import auroc_ci, bootstrap_indices, percentile_ci
 
 DECISION_PROCEED = "proceed to full calibration"
 DECISION_NO_CASE = "no economic case: use the eligible baseline"
@@ -97,7 +97,11 @@ def sample_statistics(
 
     def saving(mask: np.ndarray) -> float:
         mask = mask & finite
-        return float((mask * np.asarray(cost_large, float)).mean() - np.asarray(cost_small, float).mean() - np.asarray(cost_verify, float).mean())
+        return float(
+            (mask * np.asarray(cost_large, float)).mean()
+            - np.asarray(cost_small, float).mean()
+            - np.asarray(cost_verify, float).mean()
+        )
 
     save_point = saving(accepted)
     save_boot = [saving(accepted[i]) for i in resamples]

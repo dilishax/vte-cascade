@@ -1,8 +1,7 @@
--r requirements.txt
+# CPU-only development, test, lint, and OpenTimestamps verification tools.
 pytest==9.2.0
-matplotlib==3.11.2
+ruff==0.17.5
 black==26.10.1
 isort==9.0.2
-ruff==0.17.5
 pre-commit==4.7.0
 opentimestamps-client==0.8.0

@@ -1,7 +1,8 @@
 import pytest
-import torch
 
-from vte_cascade.deployment_feasibility.r1_uad import eligibility, parity, paired_generate
+torch = pytest.importorskip("torch")
+
+from vte_cascade.deployment_feasibility.r1_uad import eligibility, paired_generate, parity  # noqa: E402
 
 
 def config(**changes):

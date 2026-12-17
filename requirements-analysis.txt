@@ -1,4 +1,4 @@
-# CPU-only: enough to reproduce every table, figure and DECISION.md from the released outputs (no torch).
+# CPU-only pinned packages for all offline analyses, figures, and Study 4 closeout (no torch/CUDA).
 numpy==2.2.6
 scipy==1.15.3
 scikit-learn==1.7.2
@@ -10,4 +10,7 @@ antlr4-python3-runtime==4.13.2
 sympy==1.14.0
 mpmath==1.3.0
 matplotlib==3.11.2
-pytest==9.2.0
+requests==2.34.2
+tqdm==4.70.1
+psutil==7.2.2
+datasets==5.0.1
