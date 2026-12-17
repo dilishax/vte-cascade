@@ -1,10 +1,10 @@
 # Reproducing the Results
 
-Reproduction is organized into three tiers. All commands run from the repository root. API keys and Hugging Face tokens are read only from environment variables (`OPENROUTER_API_KEY`, `HF_TOKEN`) and are never written to files or logs.
+Reproduction is organized into three tiers. Run all commands from the repository root. API keys and Hugging Face tokens are read only from environment variables (`OPENROUTER_API_KEY`, `HF_TOKEN`) and are never written to files or logs.
 
 ## Tier 1 — Fast CPU Verification (~2 min, USD 0, No GPU)
 
-Verifies all cryptographic locks, runs unit/naming/frozen/Study 4 tests, and reproduces Study 4's offline gate evaluation and closeout diagnostics against the frozen `results/study4/gate/` outputs.
+Verifies cryptographic locks, runs CPU unit/naming/frozen/Study 4 tests, and reproduces Study 4's offline gate evaluation and closeout outputs against frozen `results/study4/gate/`.
 
 ```bash
 # 1. Create CPU-only Python 3.11 virtual environment (no torch/CUDA)
@@ -16,24 +16,22 @@ make install-dev
 #   uv pip install --python .venv/bin/python -r requirements-dev.txt
 #   uv pip install --python .venv/bin/python --no-deps -e .
 
-# 2. Verify Study 4 SHA-256 locks, hash chains, .ots presence, and untouched B1/B2 blocks
+# 2. Verify Study 4 SHA-256 locks, hash chains, .ots proofs, and untouched B1/B2 blocks
 .venv/bin/vte study4 verify-locks
 
 # 3. Verify frozen Studies 1-3 source archives
 .venv/bin/vte frozen verify
 
 # 4. Run Study 4, naming, and frozen-archive test suites
-.venv/bin/pytest -q tests/test_study4_*.py tests/test_naming.py tests/test_frozen.py
+make test-study4
 
-# 5. Re-evaluate Study 4 GATE and recompute all Phase B9 closeout tables/figures into a non-frozen dir
-.venv/bin/vte study4 evaluate --out results_reproduced/study4/gate_eval --compare-frozen results/study4/gate
-.venv/bin/vte study4 closeout --out results_reproduced/study4/gate --compare-frozen results/study4/gate
+# 5. Re-evaluate Study 4 GATE and recompute closeout outputs into a non-frozen dir
+make reproduce-study4
 ```
 
-Expected Study 4 verification outcomes:
-- `vte study4 verify-locks`: `10/10 checks PASSED` (`SPEC.md`, `teachers.json`, `manifest.json`, `predictions_L0.json`, `predictions_L1.json`, `L1 -> L0`, `evaluation.json`, `evaluation -> L1`, `api_latency.csv`, and untouched `B1`/`B2`).
-- `vte study4 evaluate --compare-frozen`: `verdict: "REGIME-SUPPORTED"`, `H-R1`/`H-R2`/`H-R5` met, `H-R3`/`H-R4` not met, `compare_frozen.ok: true` (`0` mismatches).
-- `vte study4 closeout --compare-frozen`: `9` CSV tables + `closeout_summary.json` + 31-setting `regime_map_all.{csv,png,pdf}` match frozen `results/study4/gate/` with `0` mismatches.
+Expected Tier 1 outcomes:
+- `vte study4 verify-locks`: `10/10 checks PASSED` (`SPEC.md` digest in `preregistration/WITHHELD.md` + `.ots`, `teachers.json`, `manifest.json`, `predictions_L0.json`, `predictions_L1.json`, `L1 -> L0`, `evaluation.json`, `evaluation -> L1`, `api_latency.csv`, and untouched `B1`/`B2`).
+- `make reproduce-study4`: `verdict: "REGIME-SUPPORTED"`, `compare_frozen.ok: true` with `0` mismatches across `evaluation.json`, `closeout_summary.json`, and all 9 closeout CSV tables.
 
 Optional Study 4 Phase A offline replay (~1 min CPU, non-destructive):
 
@@ -41,9 +39,21 @@ Optional Study 4 Phase A offline replay (~1 min CPU, non-destructive):
 .venv/bin/vte study4 phase-a --out results_reproduced/study4/phaseA
 ```
 
+## Cryptographic Verification
+
+- **Study 4 lock chain (`SPEC` -> `manifest` -> `L0` -> `L1` -> `evaluation`)**: Run `.venv/bin/vte study4 verify-locks`. This verifies every SHA-256 lock file, cross-file hash link, `.ots` proof presence, and confirms that reserved confirmation blocks `B1`/`B2` were never drafted, queried, or executed.
+- **Studies 1–3 source archives & pre-TEST rebuild**: Run `.venv/bin/vte frozen verify` and `.venv/bin/pytest -m data tests/test_prediction_rebuild.py` (rebuilds all 5 Studies 1–3 prediction files with TEST file reads blocked).
+- **OpenTimestamps proofs (`.ots`)**: Verify blockchain anchoring with `opentimestamps-client` (installed via `requirements-dev.txt`):
+  ```bash
+  .venv/bin/ots verify preregistration/v8_2/SPEC.md.ots
+  .venv/bin/ots verify docs/study4/SPEC.md.ots
+  .venv/bin/ots verify results/study4/gate/evaluation.json.ots
+  ```
+- **Frozen-output guards**: `vte study4 {closeout,phase-a,evaluate}` refuse to overwrite frozen `results/study4/{gate,phaseA}/` directories.
+
 ## Tier 2 — Full Offline Reproduction from Saved `runs/` (~25–30 min, CPU, USD 0)
 
-Reproduces every table, figure, prediction file, and verdict across **Studies 1, 2, 3, AutoMix, Market Map, R3 / Deployment Feasibility, and Study 4** from the saved `runs/` archive.
+Reproduces all tables, figures, prediction files, and verdicts across **Studies 1–3, AutoMix, Market Map, R3 / Deployment Feasibility, and Study 4** from the saved `runs/` archive.
 
 ### Expected `runs/` Layout
 
@@ -52,12 +62,12 @@ Unpack the release run archive into `runs/` so it contains:
 | Folder | Contents |
 |---|---|
 | `runs/study1/round1/`, `round2/` | Local GPU labels, features, scores (`raw_*.npz`), timings, `predictions_A.json`, `STATUS.txt` |
-| `runs/study2/` | Local Qwen2.5-7B outputs (`small/`), OpenRouter API cache (`api/`), frozen `config_C.json`, `predictions_C*.json` |
+| `runs/study2/` | Local Qwen2.5-7B outputs (`small/`), OpenRouter API cache (`api/`), `config_C.json`, `predictions_C*.json` |
 | `runs/study3/` | EvalPlus splits (`k0/`), small-model outputs, API cache, executed labels (`exec/`, `local/`), `predictions_code*.json`, `.ots` proofs |
 | `runs/automix/` | AutoMix self-verification samples on Study 2 answers, timing, saved results |
 | `runs/market_map/` | Dated OpenRouter price snapshot (`prices_snapshot_2026-11-16.json`) |
-| `runs/advisor-revision/` | `prediction_advisor.json`, R2 live API latency (`live_api_r2/`), prospective R3 (`r3_20261127/`) drafts, API cache, locks, report |
-| `runs/study4/gate/` | Frozen `manifest.json`, `predictions_L0.json`, `predictions_L1.json` (+ `-lock.json` & `.ots`), 12 frozen routers, local drafts, API cache (blocks `probe`, `router_train`, `gate`; `B1`/`B2` absent) |
+| `runs/advisor-revision/` | `prediction_advisor.json`, R2 live API latency (`live_api_r2/`), prospective R3 (`r3_20261127/`) drafts, API cache, locks |
+| `runs/study4/gate/` | Frozen `manifest.json`, `predictions_L0.json`, `predictions_L1.json` (+ `-lock.json` & `.ots`), 12 frozen routers, local drafts, API cache (`probe`, `router_train`, `gate`; `B1`/`B2` absent) |
 
 ### Commands
 
@@ -68,29 +78,28 @@ Unpack the release run archive into `runs/` so it contains:
 # 2. Reproduce Studies 1-3, AutoMix, Market Map, decisions, and paper tables (~20 min CPU)
 .venv/bin/vte reproduce --runs runs --out results_reproduced/studies1_3
 
-# 3. Reproduce Deployment Feasibility / advisor-revision stages into a non-frozen folder
+# 3. Reproduce Deployment Feasibility / R3 stages into a non-frozen folder
 for stage in audit economics regimes gate fidelity report; do
   .venv/bin/vte deployment-feasibility "$stage" --runs runs --out results_reproduced/advisor-revision
 done
 
 # 4. Reproduce Study 4 offline evaluation, closeout, and Phase A
-.venv/bin/vte study4 evaluate --out results_reproduced/study4/gate_eval --compare-frozen results/study4/gate
-.venv/bin/vte study4 closeout --out results_reproduced/study4/gate --compare-frozen results/study4/gate
+make reproduce-study4
 .venv/bin/vte study4 phase-a --out results_reproduced/study4/phaseA
 
 # 5. Run full CPU unit + equivalence + prediction-rebuild test suites
-.venv/bin/pytest -m "not models and not data and not datasets"
+make test
 .venv/bin/pytest -m data
 ```
 
 Notes for Tier 2:
-- **Study 3 sandbox**: Requires Linux (separate child processes, `seccomp`, 4 GB `RLIMIT_AS`).
-- **Study 3 timezone**: `runs/study3/STATUS.txt` records local timestamps (UTC+03:30); `vte reproduce` sets `TZ='<+0330>-3:30'` automatically. If calling `vte study3 analyze` or `vte automix analyze` directly, prefix with `TZ='<+0330>-3:30'`.
-- **Floating-point exactness**: Verified on Linux x86-64 with Python 3.11.15 and the pinned wheels in `requirements-analysis.txt`. Different BLAS implementations may differ in the last ULP without changing printed values or verdicts.
+- **Study 3 sandbox**: Requires Linux (child processes, `seccomp`, 4 GB `RLIMIT_AS`).
+- **Study 3 timezone**: `runs/study3/STATUS.txt` uses UTC+03:30; `vte reproduce` sets `TZ='<+0330>-3:30'` automatically. Prefix direct `vte study3 analyze` or `vte automix analyze` calls with `TZ='<+0330>-3:30'`.
+- **Floating-point exactness**: Verified on Linux x86-64 with Python 3.11.15 and pinned `requirements-analysis.txt` wheels.
 
 ## Tier 3 — From-Scratch GPU + API Reproduction
 
-Re-running GPU inference and live OpenRouter API calls from scratch incurs compute and API costs and produces new samples (GPU kernels and third-party API providers are not bit-reproducible); exact reproduction of reported numbers requires Tier 1/2.
+Re-running GPU inference and live OpenRouter API calls incurs compute and API costs and produces new stochastic samples; exact reproduction of reported numbers requires Tier 1/2.
 
 ### Hardware & Pinned Software
 
@@ -163,7 +172,7 @@ bash scripts/study4_gpu.sh runs/study4/new_run
 
 | Command | Scope |
 |---|---|
-| `.venv/bin/pytest -m "not models and not data and not datasets"` | All CPU unit, mock-API, sandbox, lock, naming, and frozen-archive tests (GPU tests auto-skip via `importorskip`) |
+| `make test` | All CPU unit, mock-API, sandbox, lock, naming, and frozen-archive tests (GPU tests auto-skip) |
 | `.venv/bin/pytest -m data` | Equivalence against `results/` and pre-registered prediction rebuilds (requires `runs/` + rebuilt `groundtruth.pkl`) |
 | `.venv/bin/pytest -m datasets` | Real dataset loader checks (requires local Hugging Face dataset cache) |
-| `.venv/bin/pytest -m models` | End-to-end decoding & pipeline checks with small stand-in models (requires `torch`/`transformers` + model cache) |
+| `.venv/bin/pytest -m models` | End-to-end decoding & pipeline checks with small stand-in models (requires `torch`/`transformers` + cache) |

@@ -38,6 +38,42 @@ LOOSE_MMLU_RE = re.compile(
 # Local commit timestamps of L0 and L1 locks (UTC+03:30), recorded in git log.
 L0_COMMIT_ISO = "2026-12-15T22:07:59+03:30"
 L1_COMMIT_ISO = "2026-12-16T04:04:11+03:30"
+DEFAULT_WITHHELD = Path("preregistration/WITHHELD.md")
+_WITHHELD_ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([0-9a-fA-F]{64})`\s*\|")
+
+
+def parse_withheld_sha256(withheld_path: Path, target_rel: str) -> str | None:
+    """Return the recorded 64-hex SHA-256 for ``target_rel`` from ``WITHHELD.md``, or ``None``."""
+    if not withheld_path.is_file():
+        return None
+    for line in withheld_path.read_text(encoding="utf-8").splitlines():
+        m = _WITHHELD_ROW_RE.match(line.strip())
+        if m and m.group(1) == target_rel:
+            return m.group(2).lower()
+    return None
+
+
+def find_withheld_file(spec: Path) -> Path | None:
+    """Locate ``preregistration/WITHHELD.md`` relative to ``spec``'s repo root or CWD."""
+    candidates: list[Path] = []
+    if len(spec.parts) >= 3 and spec.parent.name == "study4" and spec.parent.parent.name == "docs":
+        candidates.append(spec.parent.parent.parent / DEFAULT_WITHHELD)
+    candidates.append(DEFAULT_WITHHELD)
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    return None
+
+
+def resolve_spec_sha256(spec: Path = Path("docs/study4/SPEC.md")) -> str:
+    """Return SHA-256 of ``spec``, falling back to ``preregistration/WITHHELD.md`` when omitted."""
+    if spec.is_file():
+        return digest(spec)
+    withheld_path = find_withheld_file(spec)
+    recorded = parse_withheld_sha256(withheld_path, "docs/study4/SPEC.md") if withheld_path else None
+    if recorded is not None:
+        return recorded
+    raise FileNotFoundError(f"Missing {spec} and no recorded SHA-256 in {DEFAULT_WITHHELD}")
 
 
 def parse_loose_mmlu(text: str | None, n_options: int = 10) -> str | None:
@@ -107,7 +143,7 @@ def verify_integrity(run: Path = RUN, out: Path = OUT) -> dict:
             "max_ts": max(ts_list),
         }
     return {
-        "spec_sha256": digest(Path("docs/study4/SPEC.md")),
+        "spec_sha256": resolve_spec_sha256(Path("docs/study4/SPEC.md")),
         "teachers_sha256": digest(api.CONFIG),
         "manifest_sha256": digest(run / "manifest.json"),
         "l0_sha256": digest(run / regime.L0_FILE),

@@ -578,18 +578,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--code-predictions", default=None)
     p.add_argument("--out", required=True)
 
-    # advisor revision (break-even volume, feasibility gate, fidelity, shift, prediction)
+    # deployment feasibility / R3 (break-even volume, feasibility gate, fidelity, shift, prediction)
     df = studies.add_parser(
         "deployment-feasibility",
-        help="advisor revision: break-even volume and phase diagram, pre-deployment feasibility gate, "
+        help="deployment feasibility / R3: break-even volume and phase diagram, pre-deployment feasibility gate, "
         "teacher fidelity and distribution shift, predicted versus observed saving",
     ).add_subparsers(dest="stage", required=True)
 
     def advisor_stage(name, handler, help_text):
         p = stage(df, name, handler, help_text)
         p.add_argument("--runs", default="runs", help="saved run outputs (read only)")
-        p.add_argument("--out", default="results/advisor-revision", help="results folder of this revision")
-        p.add_argument("--settings", default=ADVISOR_SETTINGS, help="settings of this revision")
+        p.add_argument("--out", default="results/advisor-revision", help="results folder for deployment feasibility")
+        p.add_argument("--settings", default=ADVISOR_SETTINGS, help="settings JSON for deployment feasibility")
         return p
 
     advisor_stage("audit", advisor_audit, "Inventory of the reused artifacts and the missing inputs.")
@@ -598,9 +598,9 @@ def build_parser() -> argparse.ArgumentParser:
     advisor_stage("gate", advisor_gate, "Pre-deployment feasibility gate on an n0-question pilot.")
     advisor_stage("fidelity", advisor_fidelity, "Teacher fidelity, training-free verifier and shift.")
     p = advisor_stage("predict", advisor_predict, "Write the prediction file from DEV and CAL only.")
-    p.add_argument("--run-dir", default="runs/advisor-revision", help="new run folder of this revision")
+    p.add_argument("--run-dir", default="runs/advisor-revision", help="run folder for deployment feasibility")
     p = advisor_stage("evaluate", advisor_evaluate, "Measure on TEST, guarded by the prediction file hash.")
-    p.add_argument("--run-dir", default="runs/advisor-revision", help="new run folder of this revision")
+    p.add_argument("--run-dir", default="runs/advisor-revision", help="run folder for deployment feasibility")
     advisor_stage("report", advisor_report, "Collect the stage outputs into results/advisor-revision/all.json.")
     p = stage(df, "live-latency", advisor_live_latency, "R2: validate or run the paired Study 2 GSM8K latency check.")
     p.add_argument("--study2-run", default="runs/study2", help="saved Study 2 data (read only)")

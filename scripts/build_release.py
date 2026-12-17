@@ -32,8 +32,9 @@ SPEC_STUDY4 = "docs/study4/SPEC.md"
 WITHHELD = [
     (labels.SPEC_STUDY1_ROUND1, "Study 1 round 1 specification"),
     (labels.SPEC_STUDY2, "Study 1 round 2 and Study 2 specification"),
-    (SPEC_STUDY4, "Study 4 specification (names thesis advisor on line 3)"),
+    (SPEC_STUDY4, "Study 4 protocol document omitted from public companion repo; SHA-256 and .ots proof preserved"),
 ]
+_WITHHELD_ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([0-9a-fA-F]{64})`\s*\|")
 SKIP = {"groundtruth.pkl", "__pycache__"}
 IDENTITY = {"GIT_AUTHOR_NAME": "AUTHOR NAME", "GIT_AUTHOR_EMAIL": "author@example.com"}
 DATE = "2026-12-17T00:00:00+00:00"
@@ -154,19 +155,37 @@ def scan_leaks(tree_root: str, extra_terms: list[str] | None = None) -> list[str
     return hits
 
 
+def _read_existing_withheld(path: Path) -> dict[str, str]:
+    """Read any pre-recorded ``relpath -> sha256`` rows from an existing ``preregistration/WITHHELD.md``."""
+    recorded: dict[str, str] = {}
+    if not path.is_file():
+        return recorded
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = _WITHHELD_ROW_RE.match(line.strip())
+        if m:
+            recorded[m.group(1)] = m.group(2).lower()
+    return recorded
+
+
 def code_tree(out: str) -> list[tuple[str, str, str]]:
     """Export ``git archive HEAD`` into ``out``, withhold identifying SPECs, and sanitize export paths."""
     os.makedirs(out)
     archive = subprocess.run(["git", "archive", "HEAD"], cwd=ROOT, capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", out], input=archive, check=True)
 
+    withheld_md = Path(out, labels.PREREGISTRATION, "WITHHELD.md")
+    pre_recorded = _read_existing_withheld(withheld_md)
+
     withheld_rows = []
     for relpath, reason in WITHHELD:
         target = os.path.join(out, relpath)
-        if not os.path.isfile(target):
+        if os.path.isfile(target):
+            withheld_rows.append(f"| `{relpath}` | `{sha256(target)}` | {reason} |")
+            os.remove(target)
+        elif relpath in pre_recorded:
+            withheld_rows.append(f"| `{relpath}` | `{pre_recorded[relpath]}` | {reason} |")
+        else:
             raise FileNotFoundError(f"Expected frozen SPEC to withhold is missing: {relpath}")
-        withheld_rows.append(f"| `{relpath}` | `{sha256(target)}` | {reason} |")
-        os.remove(target)
 
     sanitized = sanitize_export_paths(out)
 

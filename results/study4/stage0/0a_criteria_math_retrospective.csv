@@ -1,6 +1,0 @@
-setting,model,P2_risk,C1,C1_resplit_violation,C2a_net2000,C2a,labels,best_valid_rival,C2b_margin,C2b_ci95,C2b,margin_vs_best_rival_ignoring_labels
-L1|math,qwen/qwen3-235b-a22b-2507,0.038,met,0.069,2.4545585539712005,not met,P3:valid(0.026) P4:valid(0.030) P6:infeasible(0.056) P7:valid(0.048),P7,2.2008198319292682,"[-4.432366596246336, 8.932277672171095]",not met,-6.0149338421749965
-L2|math,meta-llama/llama-3.3-70b-instruct,0.054,not met,0.079,-54.54511901930863,not met,P3:valid(0.046) P4:valid(0.036) P6:infeasible(0.062) P7:valid(0.012),,,,not met,-43.73112978989322
-L3|math,meta-llama/llama-4-maverick,0.032,met,0.075,-21.139120705028624,not met,P3:valid(0.024) P4:valid(0.038) P6:infeasible(0.058) P7:valid(0.008),P4,-20.85343997339616,"[-25.79324769255651, -15.89632260958194]",not met,-34.53957121461478
-L4|math,qwen/qwen3-32b,0.032,met,0.077,-46.37983954353915,not met,P3:valid(0.026) P4:valid(0.032) P6:infeasible(0.060) P7:valid(0.032),P4,-30.930919841088166,"[-35.40594027319196, -26.547202267832922]",not met,-32.44845330416274
-L5|math,qwen/qwen3-next-80b-a3b-instruct,0.042,met,0.063,15.812583354685884,met,P3:valid(0.024) P4:valid(0.028) P6:infeasible(0.056) P7:valid(0.010),P3,13.46646892275636,"[8.110470153605933, 19.08575679619476]",met,-1.1346478562409779

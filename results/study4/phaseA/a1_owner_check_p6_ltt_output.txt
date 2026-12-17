@@ -1,5 +1,0 @@
-('qwen__qwen3-235b-a22b-2507', 5.25, np.float64(0.036), 0.056, 0.632, np.float64(0.27), np.float64(0.072), np.float64(0.0319))
-('meta-llama__llama-3.3-70b-instruct', 5.938, np.float64(0.036), 0.062, 0.586, np.float64(0.282), np.float64(0.094), np.float64(0.0323))
-('meta-llama__llama-4-maverick', 4.688, np.float64(0.036), 0.058, 0.66, np.float64(0.248), np.float64(0.089), np.float64(0.0325))
-('qwen__qwen3-32b', 5.0, np.float64(0.036), 0.06, 0.648, np.float64(0.262), np.float64(0.082), np.float64(0.0322))
-('qwen__qwen3-next-80b-a3b-instruct', 4.563, np.float64(0.034), 0.056, 0.672, np.float64(0.252), np.float64(0.085), np.float64(0.032))

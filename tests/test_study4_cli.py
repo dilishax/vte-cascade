@@ -173,7 +173,7 @@ def test_verify_locks_accepts_withheld_spec_and_rejects_tampered_or_missing(tmp_
     assert ok
     spec_row = next(r for r in rows if r["artifact"] == "docs/study4/SPEC.md")
     assert spec_row["status"] == "WITHHELD"
-    assert spec_row["note"] == "double-blind withheld; SHA-256 recorded in preregistration/WITHHELD.md"
+    assert spec_row["note"] == "SHA-256 recorded in preregistration/WITHHELD.md"
 
     # Tampered hash in WITHHELD.md -> FAIL.
     withheld.write_text(f"| `docs/study4/SPEC.md` | `{'0' * 64}` | tampered |\n")

@@ -5,7 +5,6 @@ from __future__ import annotations
 import csv
 import json
 import math
-import re
 from pathlib import Path
 
 from ..deployment_feasibility.r3_sample import digest, read_json, write_json
@@ -16,31 +15,9 @@ FROZEN_PHASE_A_DIR = Path("results/study4/phaseA")
 DEFAULT_RUN_DIR = Path("runs/study4/gate")
 DEFAULT_SPEC = Path("docs/study4/SPEC.md")
 DEFAULT_TEACHERS = Path("configs/study4/teachers.json")
-DEFAULT_WITHHELD = Path("preregistration/WITHHELD.md")
-_WITHHELD_ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([0-9a-fA-F]{64})`\s*\|")
-
-
-def _parse_withheld_sha256(withheld_path: Path, target_rel: str) -> str | None:
-    """Return the recorded 64-hex SHA-256 for ``target_rel`` from ``WITHHELD.md``, or ``None``."""
-    if not withheld_path.is_file():
-        return None
-    for line in withheld_path.read_text(encoding="utf-8").splitlines():
-        m = _WITHHELD_ROW_RE.match(line.strip())
-        if m and m.group(1) == target_rel:
-            return m.group(2).lower()
-    return None
-
-
-def _find_withheld_file(spec: Path) -> Path | None:
-    """Locate ``preregistration/WITHHELD.md`` relative to ``spec``'s repo root or CWD."""
-    candidates: list[Path] = []
-    if len(spec.parts) >= 3 and spec.parent.name == "study4" and spec.parent.parent.name == "docs":
-        candidates.append(spec.parent.parent.parent / DEFAULT_WITHHELD)
-    candidates.append(DEFAULT_WITHHELD)
-    for cand in candidates:
-        if cand.is_file():
-            return cand
-    return None
+DEFAULT_WITHHELD = closeout.DEFAULT_WITHHELD
+_parse_withheld_sha256 = closeout.parse_withheld_sha256
+_find_withheld_file = closeout.find_withheld_file
 
 
 def _compare_values(new, old, path: str = "", tol: float = 1e-12) -> list[tuple[str, str]]:
@@ -173,7 +150,7 @@ def verify_locks(
                     "status": "WITHHELD",
                     "sha256": withheld_sha[:16],
                     "ots": "present",
-                    "note": "double-blind withheld; SHA-256 recorded in preregistration/WITHHELD.md",
+                    "note": "SHA-256 recorded in preregistration/WITHHELD.md",
                 }
             )
             spec_sha = withheld_sha
