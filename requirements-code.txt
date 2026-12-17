@@ -1,0 +1,17 @@
+# Additions to requirements.txt for the code task (Study 3). Install WITHOUT dependencies, after requirements.txt:
+#   pip install --no-deps -r requirements-code.txt
+# evalplus 0.3.1 declares openai / anthropic / google-generativeai / vllm as dependencies; the code here uses only
+# evalplus.data, evalplus.sanitize, evalplus.eval and evalplus.evaluate, which need the packages below.
+evalplus==0.3.1
+wget==3.2
+tempdir==0.7.1
+multipledispatch==1.0.0
+appdirs==1.4.4
+termcolor==3.3.0
+fire==0.7.1
+tree-sitter==0.26.1
+tree-sitter-python==0.25.0
+rich==15.0.0
+markdown-it-py==4.3.0
+mdurl==0.1.2
+pygments==2.21.0

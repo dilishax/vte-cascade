@@ -1,0 +1,91 @@
+model,dataset,epsilon,gate_decision,observed_saving_per_query_test,observed_break_even_volume,worth_it_in_truth,false_go,false_no,insufficient
+meta-llama/llama-3.3-70b-instruct,gsm8k,0.03,proceed to full calibration,2.8497007192043383e-05,828.6217847064898,True,False,False,False
+meta-llama/llama-3.3-70b-instruct,gsm8k,0.03,no economic case: use the eligible baseline,2.8497007192043383e-05,4143.10892353245,True,False,True,False
+meta-llama/llama-3.3-70b-instruct,gsm8k,0.05,proceed to full calibration,4.8804573530178335e-05,483.83254376074825,True,False,False,False
+meta-llama/llama-3.3-70b-instruct,gsm8k,0.05,proceed to full calibration,4.8804573530178335e-05,2419.1627188037414,True,False,False,False
+meta-llama/llama-3.3-70b-instruct,gsm8k,0.1,proceed to full calibration,4.8804573530178335e-05,483.83254376074825,True,False,False,False
+meta-llama/llama-3.3-70b-instruct,gsm8k,0.1,proceed to full calibration,4.8804573530178335e-05,2419.1627188037414,True,False,False,False
+meta-llama/llama-3.3-70b-instruct,math,0.03,no economic case: use the eligible baseline,-0.00014839788870470047,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,math,0.03,no economic case: use the eligible baseline,-0.00014839788870470047,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,math,0.05,no economic case: use the eligible baseline,-0.00010480068870470045,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,math,0.05,no economic case: use the eligible baseline,-0.00010480068870470045,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,math,0.1,no economic case: use the eligible baseline,-5.868756870470047e-05,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,math,0.1,no economic case: use the eligible baseline,-5.868756870470047e-05,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,triviaqa,0.03,no economic case: use the eligible baseline,-1.916690366646767e-05,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,triviaqa,0.03,no economic case: use the eligible baseline,-1.916690366646767e-05,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,triviaqa,0.05,no economic case: use the eligible baseline,-1.7064583666467667e-05,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,triviaqa,0.05,no economic case: use the eligible baseline,-1.7064583666467667e-05,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,triviaqa,0.1,no economic case: use the eligible baseline,-1.5014783666467669e-05,,False,False,False,False
+meta-llama/llama-3.3-70b-instruct,triviaqa,0.1,no economic case: use the eligible baseline,-1.5014783666467669e-05,,False,False,False,False
+meta-llama/llama-4-maverick,gsm8k,0.03,proceed to full calibration,0.00011665320127847255,371.79194812434525,True,False,False,False
+meta-llama/llama-4-maverick,gsm8k,0.03,proceed to full calibration,0.00011665320127847255,1858.9597406217263,True,False,False,False
+meta-llama/llama-4-maverick,gsm8k,0.05,proceed to full calibration,0.0001346403506340449,322.12275706372105,True,False,False,False
+meta-llama/llama-4-maverick,gsm8k,0.05,proceed to full calibration,0.0001346403506340449,1610.6137853186053,True,False,False,False
+meta-llama/llama-4-maverick,gsm8k,0.1,proceed to full calibration,0.0001346403506340449,322.12275706372105,True,False,False,False
+meta-llama/llama-4-maverick,gsm8k,0.1,proceed to full calibration,0.0001346403506340449,1610.6137853186053,True,False,False,False
+meta-llama/llama-4-maverick,math,0.03,no economic case: use the eligible baseline,-5.674626870470046e-05,,False,False,False,False
+meta-llama/llama-4-maverick,math,0.03,no economic case: use the eligible baseline,-5.674626870470046e-05,,False,False,False,False
+meta-llama/llama-4-maverick,math,0.05,no economic case: use the eligible baseline,4.868631295299505e-06,21490.080636359366,False,False,False,False
+meta-llama/llama-4-maverick,math,0.05,no economic case: use the eligible baseline,4.868631295299505e-06,107450.40318179685,False,False,False,False
+meta-llama/llama-4-maverick,math,0.1,no economic case: use the eligible baseline,0.00011180303129529955,935.8179104137391,True,False,True,False
+meta-llama/llama-4-maverick,math,0.1,no economic case: use the eligible baseline,0.00011180303129529955,4679.089552068696,True,False,True,False
+meta-llama/llama-4-maverick,triviaqa,0.03,no economic case: use the eligible baseline,-2.7057883666467672e-05,,False,False,False,False
+meta-llama/llama-4-maverick,triviaqa,0.03,no economic case: use the eligible baseline,-2.7057883666467672e-05,,False,False,False,False
+meta-llama/llama-4-maverick,triviaqa,0.05,no economic case: use the eligible baseline,-2.418548366646767e-05,,False,False,False,False
+meta-llama/llama-4-maverick,triviaqa,0.05,no economic case: use the eligible baseline,-2.418548366646767e-05,,False,False,False,False
+meta-llama/llama-4-maverick,triviaqa,0.1,no economic case: use the eligible baseline,-2.0440833666467674e-05,,False,False,False,False
+meta-llama/llama-4-maverick,triviaqa,0.1,no economic case: use the eligible baseline,-2.0440833666467674e-05,,False,False,False,False
+qwen/qwen3-235b-a22b-2507,gsm8k,0.03,proceed to full calibration,0.00011320665086148999,312.84275869618756,True,False,False,False
+qwen/qwen3-235b-a22b-2507,gsm8k,0.03,proceed to full calibration,0.00011320665086148999,1564.213793480938,True,False,False,False
+qwen/qwen3-235b-a22b-2507,gsm8k,0.05,proceed to full calibration,0.00018388554396232392,192.5974179107901,True,False,False,False
+qwen/qwen3-235b-a22b-2507,gsm8k,0.05,proceed to full calibration,0.00018388554396232392,962.9870895539506,True,False,False,False
+qwen/qwen3-235b-a22b-2507,gsm8k,0.1,proceed to full calibration,0.0002055652103762739,172.28538279136907,True,False,False,False
+qwen/qwen3-235b-a22b-2507,gsm8k,0.1,proceed to full calibration,0.0002055652103762739,861.4269139568454,True,False,False,False
+qwen/qwen3-235b-a22b-2507,math,0.03,no economic case: use the eligible baseline,0.00010308515129529956,1429.7351002812127,True,False,True,False
+qwen/qwen3-235b-a22b-2507,math,0.03,no economic case: use the eligible baseline,0.00010308515129529956,7148.675501406064,True,False,True,False
+qwen/qwen3-235b-a22b-2507,math,0.05,no economic case: use the eligible baseline,0.0002167714712952996,679.9070848391891,True,False,True,False
+qwen/qwen3-235b-a22b-2507,math,0.05,no economic case: use the eligible baseline,0.0002167714712952996,3399.535424195946,True,False,True,False
+qwen/qwen3-235b-a22b-2507,math,0.1,no economic case: use the eligible baseline,0.0003784244712952996,389.4686266461853,True,False,True,False
+qwen/qwen3-235b-a22b-2507,math,0.1,no economic case: use the eligible baseline,0.0003784244712952996,1947.3431332309267,True,False,True,False
+qwen/qwen3-235b-a22b-2507,triviaqa,0.03,no economic case: use the eligible baseline,-9.971583666467669e-06,,False,False,False,False
+qwen/qwen3-235b-a22b-2507,triviaqa,0.03,no economic case: use the eligible baseline,-9.971583666467669e-06,,False,False,False,False
+qwen/qwen3-235b-a22b-2507,triviaqa,0.05,no economic case: use the eligible baseline,-8.55798366646767e-06,,False,False,False,False
+qwen/qwen3-235b-a22b-2507,triviaqa,0.05,no economic case: use the eligible baseline,-8.55798366646767e-06,,False,False,False,False
+qwen/qwen3-235b-a22b-2507,triviaqa,0.1,no economic case: use the eligible baseline,-7.076323666467669e-06,,False,False,False,False
+qwen/qwen3-235b-a22b-2507,triviaqa,0.1,no economic case: use the eligible baseline,-7.076323666467669e-06,,False,False,False,False
+qwen/qwen3-32b,gsm8k,0.03,proceed to full calibration,2.796810650970828e-05,680.3421229699522,True,False,False,False
+qwen/qwen3-32b,gsm8k,0.03,no economic case: use the eligible baseline,2.796810650970828e-05,3401.710614849761,True,False,True,False
+qwen/qwen3-32b,gsm8k,0.05,proceed to full calibration,4.8645271028282966e-05,391.1558216460882,True,False,False,False
+qwen/qwen3-32b,gsm8k,0.05,proceed to full calibration,4.8645271028282966e-05,1955.7791082304407,True,False,False,False
+qwen/qwen3-32b,gsm8k,0.1,proceed to full calibration,4.8645271028282966e-05,391.1558216460882,True,False,False,False
+qwen/qwen3-32b,gsm8k,0.1,proceed to full calibration,4.8645271028282966e-05,1955.7791082304407,True,False,False,False
+qwen/qwen3-32b,math,0.03,no economic case: use the eligible baseline,-9.301112870470046e-05,,False,False,False,False
+qwen/qwen3-32b,math,0.03,no economic case: use the eligible baseline,-9.301112870470046e-05,,False,False,False,False
+qwen/qwen3-32b,math,0.05,no economic case: use the eligible baseline,-7.422856870470047e-05,,False,False,False,False
+qwen/qwen3-32b,math,0.05,no economic case: use the eligible baseline,-7.422856870470047e-05,,False,False,False,False
+qwen/qwen3-32b,math,0.1,no economic case: use the eligible baseline,-3.378416870470045e-05,,False,False,False,False
+qwen/qwen3-32b,math,0.1,no economic case: use the eligible baseline,-3.378416870470045e-05,,False,False,False,False
+qwen/qwen3-32b,triviaqa,0.03,no economic case: use the eligible baseline,-1.1061583666467667e-05,,False,False,False,False
+qwen/qwen3-32b,triviaqa,0.03,no economic case: use the eligible baseline,-1.1061583666467667e-05,,False,False,False,False
+qwen/qwen3-32b,triviaqa,0.05,no economic case: use the eligible baseline,-1.0131163666467667e-05,,False,False,False,False
+qwen/qwen3-32b,triviaqa,0.05,no economic case: use the eligible baseline,-1.0131163666467667e-05,,False,False,False,False
+qwen/qwen3-32b,triviaqa,0.1,no economic case: use the eligible baseline,-8.814763666467666e-06,,False,False,False,False
+qwen/qwen3-32b,triviaqa,0.1,no economic case: use the eligible baseline,-8.814763666467666e-06,,False,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,gsm8k,0.03,proceed to full calibration,0.00022392507390925345,206.93225706846508,True,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,gsm8k,0.03,proceed to full calibration,0.00022392507390925345,1034.6612853423253,True,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,gsm8k,0.05,proceed to full calibration,0.0003132207524536052,147.93822119154842,True,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,gsm8k,0.05,proceed to full calibration,0.0003132207524536052,739.6911059577421,True,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,gsm8k,0.1,proceed to full calibration,0.0003132207524536052,147.93822119154842,True,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,gsm8k,0.1,proceed to full calibration,0.0003132207524536052,739.6911059577421,True,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,math,0.03,no economic case: use the eligible baseline,0.0003597310312952996,479.9501964092723,True,False,True,False
+qwen/qwen3-next-80b-a3b-instruct,math,0.03,no economic case: use the eligible baseline,0.0003597310312952996,2399.7509820463615,True,False,True,False
+qwen/qwen3-next-80b-a3b-instruct,math,0.05,no economic case: use the eligible baseline,0.0004384018312952995,393.8235810160044,True,False,True,False
+qwen/qwen3-next-80b-a3b-instruct,math,0.05,no economic case: use the eligible baseline,0.0004384018312952995,1969.1179050800224,True,False,True,False
+qwen/qwen3-next-80b-a3b-instruct,math,0.1,no economic case: use the eligible baseline,0.0005924780312952995,291.4082379514193,True,False,True,False
+qwen/qwen3-next-80b-a3b-instruct,math,0.1,proceed to full calibration,0.0005924780312952995,1457.0411897570966,True,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,triviaqa,0.03,no economic case: use the eligible baseline,-7.117683666467666e-06,,False,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,triviaqa,0.03,no economic case: use the eligible baseline,-7.117683666467666e-06,,False,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,triviaqa,0.05,no economic case: use the eligible baseline,-5.567183666467666e-06,,False,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,triviaqa,0.05,no economic case: use the eligible baseline,-5.567183666467666e-06,,False,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,triviaqa,0.1,no economic case: use the eligible baseline,-3.7979836664676652e-06,,False,False,False,False
+qwen/qwen3-next-80b-a3b-instruct,triviaqa,0.1,no economic case: use the eligible baseline,-3.7979836664676652e-06,,False,False,False,False

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+# saved run outputs, release and export folders, reproduction output and the work report: not in the repository
+/runs/
+/data/
+/release/
+/export/
+/results_reproduced/
+/UNIFY_REPORT.md
+results/study1/round2/scores_A.npz
+results/study2/test_loads.log

@@ -1,0 +1,342 @@
+study,setting,method,cost_ratio,test_risk,n_test,accept_test,status,registered_pred_ratio,note
+Study 2,L1|gsm8k,P1,1.0,0.0,1319,,measured,,cost reference
+Study 2,L1|gsm8k,P2,0.3469767527947027,0.05989385898407885,1319,0.9613343442001516,infeasible,0.2985531686223289,
+Study 2,L1|gsm8k,P3,0.10203837038903577,0.08263836239575435,1319,0.976497346474602,clearly infeasible,0.10508115202381887,
+Study 2,L1|gsm8k,P4,0.0719323184476243,0.09249431387414708,1319,0.9931766489764974,clearly infeasible,0.1017500861663538,
+Study 2,L1|gsm8k,P5,0.43035015344181216,0.07050796057619409,1319,0.976497346474602,clearly infeasible,0.40389372212820035,
+Study 2,L1|gsm8k,P6,0.12056759460576068,0.0758150113722517,1319,0.9734647460197119,clearly infeasible,0.09886536067630448,
+Study 2,L1|gsm8k,P7,0.7228763709829963,0.009855951478392721,1319,0.511751326762699,measured,0.4929674355544826,
+Study 2,L1|gsm8k,P8,0.6673162640316187,0.056103108415466264,1319,0.9598180439727066,infeasible,0.6276307350250119,
+Study 2,L1|gsm8k,ACC-ALL,1.0634118012419158,0.0,1319,0.0,measured,,raw D CAL 0.038 -> not certified: accept nothing; raw D TEST 0.092
+Study 2,L1|gsm8k,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L1|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L1|math,P1,1.0,0.0,500,,measured,,cost reference
+Study 2,L1|math,P2,0.8041686425874965,0.038,500,0.69,measured,0.8121156158605501,
+Study 2,L1|math,P3,0.8627223122313382,0.026,500,0.528,measured,0.8375758621270847,
+Study 2,L1|math,P4,0.8651645633766659,0.03,500,0.376,measured,0.8361163395707916,
+Study 2,L1|math,P5,1.0718152429739192,0.044,500,0.686,measured,1.0302997482114449,
+Study 2,L1|math,P6,0.7440193041657466,0.056,500,0.632,infeasible,0.7566063889811175,
+Study 2,L1|math,P7,0.8261768409067892,0.048,500,0.388,measured,0.9070026190214736,
+Study 2,L1|math,P8,1.1348961630818082,0.042,500,0.728,measured,1.1157770986768334,
+Study 2,L1|math,ACC-ALL,1.0912235016999101,0.0,500,0.0,measured,,raw D CAL 0.278 -> not certified: accept nothing; raw D TEST 0.270
+Study 2,L1|math,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L1|math,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L1|triviaqa,P1,1.0,0.0,1000,,measured,,cost reference
+Study 2,L1|triviaqa,P2,1.6576983178989635,0.043,1000,0.358,measured,1.6185352050105777,
+Study 2,L1|triviaqa,P3,0.871354502373289,0.034,1000,0.258,measured,0.847872274363624,
+Study 2,L1|triviaqa,P4,0.9352314365025726,0.035,1000,0.102,measured,0.9296691797643828,
+Study 2,L1|triviaqa,P5,1.3092450315507154,0.0,1000,0.0,measured,1.2813880467913428,
+Study 2,L1|triviaqa,P6,0.8200373356305388,0.052,1000,0.306,infeasible,0.835858826704627,
+Study 2,L1|triviaqa,P7,1.5870421092549558,0.007,1000,0.483,measured,1.5704012219126813,
+Study 2,L1|triviaqa,P8,1.9192241124313167,0.039,1000,0.348,measured,1.8450670301976722,
+Study 2,L1|triviaqa,ACC-ALL,1.0590364652427269,0.0,1000,0.0,measured,,raw D CAL 0.506 -> not certified: accept nothing; raw D TEST 0.519
+Study 2,L1|triviaqa,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L1|triviaqa,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L2|gsm8k,P1,1.0,0.0,1319,,measured,,cost reference
+Study 2,L2|gsm8k,P2,0.6777650073959393,0.06974981046247157,1319,0.9878695981804397,clearly infeasible,0.6650971434033076,
+Study 2,L2|gsm8k,P3,0.14379196848335982,0.07808946171341925,1319,0.9931766489764974,clearly infeasible,0.13117927164556287,
+Study 2,L2|gsm8k,P4,0.1253992708357534,0.07884761182714177,1319,0.9969673995451099,clearly infeasible,0.11670087995018193,
+Study 2,L2|gsm8k,P5,0.7117050472428508,0.07960576194086429,1319,1.0,clearly infeasible,0.6645846365909095,
+Study 2,L2|gsm8k,P6,0.14242480362646462,0.07505686125852919,1319,0.9954510993176648,clearly infeasible,0.13117927164556287,
+Study 2,L2|gsm8k,P7,0.28323402723604824,0.07960576194086429,1319,1.0,clearly infeasible,0.2793509817092141,
+Study 2,L2|gsm8k,P8,1.2638960851047878,0.07429871114480667,1319,0.9946929492039424,clearly infeasible,1.2173428588674384,
+Study 2,L2|gsm8k,ACC-ALL,0.11789658199622671,0.07960576194086429,1319,1.0,clearly infeasible,,raw D CAL 0.036 -> certified: accept all; raw D TEST 0.080
+Study 2,L2|gsm8k,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L2|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L2|math,P1,1.0,0.0,500,,measured,,cost reference
+Study 2,L2|math,P2,1.2989755496227127,0.054,500,0.576,infeasible,1.368960115033306,
+Study 2,L2|math,P3,0.9788926429991314,0.046,500,0.504,measured,1.0090625357658327,
+Study 2,L2|math,P4,0.8616642517237805,0.036,500,0.404,measured,0.8570979230668262,
+Study 2,L2|math,P5,2.0643498364966955,0.034,500,0.594,measured,2.120309921703528,
+Study 2,L2|math,P6,0.8814124197594354,0.062,500,0.586,infeasible,0.9143648757615254,
+Study 2,L2|math,P7,1.1998048703958082,0.012,500,0.242,measured,1.240953989002352,
+Study 2,L2|math,P8,2.4238381854276256,0.048,500,0.662,measured,2.4860737313424264,
+Study 2,L2|math,ACC-ALL,1.288070088721839,0.0,500,0.0,measured,,raw D CAL 0.284 -> not certified: accept nothing; raw D TEST 0.282
+Study 2,L2|math,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L2|math,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L2|triviaqa,P1,1.0,0.0,1000,,measured,,cost reference
+Study 2,L2|triviaqa,P2,1.9054578001517355,0.04,1000,0.319,measured,1.915149112215288,
+Study 2,L2|triviaqa,P3,0.8274309846554602,0.039,1000,0.258,measured,0.8223076586029454,
+Study 2,L2|triviaqa,P4,0.9233525088700029,0.035,1000,0.1,measured,0.9288395048668379,
+Study 2,L2|triviaqa,P5,1.2135108602105942,0.0,1000,0.0,measured,1.1943554887042118,
+Study 2,L2|triviaqa,P6,0.8738123548510844,0.039,1000,0.212,measured,0.860619908552882,
+Study 2,L2|triviaqa,P7,1.594085206186641,0.004,1000,0.455,measured,1.5530659688383395,
+Study 2,L2|triviaqa,P8,2.0913058296370513,0.033,1000,0.307,measured,2.0625676547182805,
+Study 2,L2|triviaqa,ACC-ALL,1.040760320107844,0.0,1000,0.0,measured,,raw D CAL 0.520 -> not certified: accept nothing; raw D TEST 0.549
+Study 2,L2|triviaqa,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L2|triviaqa,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L3|gsm8k,P1,1.0,0.0,1319,,measured,,cost reference
+Study 2,L3|gsm8k,P2,0.5290100507393679,0.06899166034874905,1319,0.9984836997725549,clearly infeasible,0.5361965400000498,
+Study 2,L3|gsm8k,P3,0.07961963654217506,0.0667172100075815,1319,0.9939347990902199,clearly infeasible,0.07026262750881279,
+Study 2,L3|gsm8k,P4,0.11178515194381285,0.06595905989385899,1319,0.9529946929492039,clearly infeasible,0.06250766874240124,
+Study 2,L3|gsm8k,P5,0.3770719902899746,0.07050796057619409,1319,1.0,clearly infeasible,0.35596677876848276,
+Study 2,L3|gsm8k,P6,0.07734200407058314,0.06595905989385899,1319,0.9954510993176648,clearly infeasible,0.07026262750881279,
+Study 2,L3|gsm8k,P7,0.23481674052890178,0.07050796057619409,1319,1.0,clearly infeasible,0.2334880239372966,
+Study 2,L3|gsm8k,P8,0.8576036429632222,0.058377558756633814,1319,0.9878695981804397,infeasible,0.8319920152473504,
+Study 2,L3|gsm8k,ACC-ALL,0.062463374390730034,0.07050796057619409,1319,1.0,clearly infeasible,,raw D CAL 0.032 -> certified: accept all; raw D TEST 0.071
+Study 2,L3|gsm8k,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L3|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L3|math,P1,1.0,0.0,500,,measured,,cost reference
+Study 2,L3|math,P2,0.9928071961034779,0.032,500,0.65,measured,1.0067578632729612,
+Study 2,L3|math,P3,0.8141562299984398,0.024,500,0.508,measured,0.7914957327435976,
+Study 2,L3|math,P4,0.7842727963695163,0.038,500,0.424,measured,0.7545383747947416,
+Study 2,L3|math,P5,1.2324130575761223,0.04,500,0.686,measured,1.211710996180128,
+Study 2,L3|math,P6,0.6474114839573301,0.058,500,0.66,infeasible,0.6580225666304654,
+Study 2,L3|math,P7,1.123590665377656,0.008,500,0.166,measured,1.1329356266936716,
+Study 2,L3|math,P8,1.5321628046861142,0.042,500,0.732,measured,1.5437207766845868,
+Study 2,L3|math,ACC-ALL,1.1491825284579014,0.0,500,0.0,measured,,raw D CAL 0.266 -> not certified: accept nothing; raw D TEST 0.248
+Study 2,L3|math,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L3|math,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L3|triviaqa,P1,1.0,0.0,1000,,measured,,cost reference
+Study 2,L3|triviaqa,P2,1.9750133116729172,0.033,1000,0.279,measured,1.9532727867130584,
+Study 2,L3|triviaqa,P3,0.8619932635781672,0.019,1000,0.21,measured,0.8617543317343958,
+Study 2,L3|triviaqa,P4,0.9041502040123087,0.041,1000,0.114,measured,0.9033837258423983,
+Study 2,L3|triviaqa,P5,1.1617460692196102,0.0,1000,0.0,measured,1.1469771113073355,
+Study 2,L3|triviaqa,P6,0.8731939678176729,0.036,1000,0.197,measured,0.8666075666873541,
+Study 2,L3|triviaqa,P7,1.5798553602381096,0.001,1000,0.464,measured,1.567543311265191,
+Study 2,L3|triviaqa,P8,2.0994076081758726,0.027,1000,0.286,measured,2.071008880865268,
+Study 2,L3|triviaqa,ACC-ALL,1.030878155570513,0.0,1000,0.0,measured,,raw D CAL 0.538 -> not certified: accept nothing; raw D TEST 0.536
+Study 2,L3|triviaqa,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L3|triviaqa,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L4|gsm8k,P1,1.0,0.0,1319,,measured,,cost reference
+Study 2,L4|gsm8k,P2,0.6105882303434568,0.07733131159969674,1319,0.9931766489764974,clearly infeasible,0.5920354427956336,
+Study 2,L4|gsm8k,P3,0.17267727292463636,0.07884761182714177,1319,0.9931766489764974,clearly infeasible,0.1564048756590504,
+Study 2,L4|gsm8k,P4,0.33145132371116004,0.0576194086429113,1319,0.8051554207733131,infeasible,0.13914230799533,
+Study 2,L4|gsm8k,P5,0.8628917442225001,0.08339651250947688,1319,1.0,clearly infeasible,0.7923834013331503,
+Study 2,L4|gsm8k,P6,0.17166956105206202,0.07884761182714177,1319,0.9954510993176648,clearly infeasible,0.1564048756590504,
+Study 2,L4|gsm8k,P7,0.2699915707226002,0.08339651250947688,1319,1.0,clearly infeasible,0.25931064252695063,
+Study 2,L4|gsm8k,P8,1.339805286136735,0.06974981046247157,1319,0.9863532979529946,clearly infeasible,1.2504772939883044,
+Study 2,L4|gsm8k,ACC-ALL,0.14294121935864493,0.08339651250947688,1319,1.0,clearly infeasible,,raw D CAL 0.034 -> certified: accept all; raw D TEST 0.083
+Study 2,L4|gsm8k,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L4|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L4|math,P1,1.0,0.0,500,,measured,,cost reference
+Study 2,L4|math,P2,1.2232568954857879,0.032,500,0.626,measured,1.2176960239174672,
+Study 2,L4|math,P3,1.0539644921966043,0.026,500,0.492,measured,1.0437314064763517,
+Study 2,L4|math,P4,0.9139476970749062,0.032,500,0.384,measured,0.8873107569730747,
+Study 2,L4|math,P5,2.1007966363585897,0.038,500,0.686,measured,2.0570582689715207,
+Study 2,L4|math,P6,0.8987723624441605,0.06,500,0.648,infeasible,0.9012224070622352,
+Study 2,L4|math,P7,1.175589982549054,0.032,500,0.312,measured,1.1767256571765856,
+Study 2,L4|math,P8,2.3896195725113607,0.05,500,0.728,measured,2.363552062181061,
+Study 2,L4|math,ACC-ALL,1.3037109323117648,0.0,500,0.0,measured,,raw D CAL 0.270 -> not certified: accept nothing; raw D TEST 0.262
+Study 2,L4|math,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L4|math,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L4|triviaqa,P1,1.0,0.0,1000,,measured,,cost reference
+Study 2,L4|triviaqa,P2,1.969895867020595,0.042,1000,0.308,measured,1.9422518530765316,
+Study 2,L4|triviaqa,P3,0.852935700510959,0.039,1000,0.302,measured,0.8404019985852511,
+Study 2,L4|triviaqa,P4,0.948024684547284,0.028,1000,0.099,measured,0.9551757046813821,
+Study 2,L4|triviaqa,P5,1.3852239058513078,0.0,1000,0.0,measured,1.3528178224560647,
+Study 2,L4|triviaqa,P6,0.9322550707350338,0.034,1000,0.222,measured,0.9041733652802777,
+Study 2,L4|triviaqa,P7,1.6011882173071266,0.0,1000,0.485,measured,1.5739519072183832,
+Study 2,L4|triviaqa,P8,2.2414871051635554,0.052,1000,0.349,infeasible,2.2138666274680534,
+Study 2,L4|triviaqa,ACC-ALL,1.0735412226816279,0.0,1000,0.0,measured,,raw D CAL 0.502 -> not certified: accept nothing; raw D TEST 0.514
+Study 2,L4|triviaqa,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L4|triviaqa,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L5|gsm8k,P1,1.0,0.0,1319,,measured,,cost reference
+Study 2,L5|gsm8k,P2,0.16489728743777685,0.0803639120545868,1319,0.9977255496588324,clearly infeasible,0.16880482118260567,
+Study 2,L5|gsm8k,P3,0.06935853793766426,0.07884761182714177,1319,0.9931766489764974,clearly infeasible,0.05684064531960387,
+Study 2,L5|gsm8k,P4,0.052249458105181314,0.08188021228203184,1319,0.9962092494313874,clearly infeasible,0.05056708458983378,
+Study 2,L5|gsm8k,P5,0.28739369328133973,0.08188021228203184,1319,1.0,clearly infeasible,0.28796790178396653,
+Study 2,L5|gsm8k,P6,0.0643688004037205,0.07733131159969674,1319,0.9954510993176648,clearly infeasible,0.05684064531960387,
+Study 2,L5|gsm8k,P7,0.09462476307326345,0.08188021228203184,1319,1.0,clearly infeasible,0.09842357233566451,
+Study 2,L5|gsm8k,P8,0.41542285914114513,0.07278241091736164,1319,0.9909021986353298,clearly infeasible,0.4080956973111231,
+Study 2,L5|gsm8k,ACC-ALL,0.04760783172243023,0.08188021228203184,1319,1.0,clearly infeasible,,raw D CAL 0.034 -> certified: accept all; raw D TEST 0.082
+Study 2,L5|gsm8k,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L5|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L5|math,P1,1.0,0.0,500,,measured,,cost reference
+Study 2,L5|math,P2,0.6839019436089626,0.042,500,0.738,measured,0.6829110115987429,
+Study 2,L5|math,P3,0.8185666328365262,0.024,500,0.546,measured,0.7983440447783905,
+Study 2,L5|math,P4,0.8584264679884965,0.028,500,0.39,measured,0.8204957203790381,
+Study 2,L5|math,P5,0.9572614414694368,0.038,500,0.686,measured,0.9500128778249047,
+Study 2,L5|math,P6,0.6725554650465528,0.056,500,0.672,infeasible,0.6812805363536099,
+Study 2,L5|math,P7,1.0058659368451848,0.01,500,0.154,measured,0.990133543524723,
+Study 2,L5|math,P8,0.9421425865010217,0.04,500,0.756,measured,0.9698210737843518,
+Study 2,L5|math,ACC-ALL,1.072807496153844,0.0,500,0.0,measured,,raw D CAL 0.260 -> not certified: accept nothing; raw D TEST 0.252
+Study 2,L5|math,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L5|math,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 2,L5|triviaqa,P1,1.0,0.0,1000,,measured,,cost reference
+Study 2,L5|triviaqa,P2,1.4049773888271297,0.033,1000,0.341,measured,1.3938177744403601,
+Study 2,L5|triviaqa,P3,0.8684126757284394,0.028,1000,0.253,measured,0.8472876072911866,
+Study 2,L5|triviaqa,P4,0.942746374533099,0.031,1000,0.091,measured,0.9486975032247572,
+Study 2,L5|triviaqa,P5,1.2927134507007787,0.0,1000,0.0,measured,1.2664825474454564,
+Study 2,L5|triviaqa,P6,0.8124218705287217,0.047,1000,0.306,measured,0.8274105790602567,
+Study 2,L5|triviaqa,P7,1.5788129444796764,0.006,1000,0.487,measured,1.542260180714549,
+Study 2,L5|triviaqa,P8,1.609403031624478,0.039,1000,0.375,measured,1.5810098655801408,
+Study 2,L5|triviaqa,ACC-ALL,1.0558805015289023,0.0,1000,0.0,measured,,raw D CAL 0.498 -> not certified: accept nothing; raw D TEST 0.517
+Study 2,L5|triviaqa,P9,,,,,not measured: Study 2 short answers were requested without logprobs,,
+Study 2,L5|triviaqa,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 3,L1|code,P1,1.0,0.0,240,,measured,,cost reference
+Study 3,L1|code,P2,0.8945177395574495,0.05416666666666667,240,0.458,infeasible,0.851,
+Study 3,L1|code,P3,0.884249664483106,0.0375,240,0.254,measured,0.85,
+Study 3,L1|code,P4,0.8193620787356417,0.05,240,0.188,measured,0.8,
+Study 3,L1|code,P5,1.3918973508455568,0.0,240,0.0,measured,1.369,
+Study 3,L1|code,P6,0.8073942997244681,0.0375,240,0.35,measured,0.817,
+Study 3,L1|code,P8,1.1969442533536236,0.05,240,0.483,measured,1.185,
+Study 3,L1|code,ACC-ALL,,0.0,240,0.0,measured,,raw D CAL 0.260 -> not certified: accepts nothing (cost = P1 + draft); raw D TEST 0.275
+Study 3,L1|code,P7,,,,,not measured: not run in Study 3,,
+Study 3,L1|code,P9,,,,,not measured: no teacher short answer with logprobs (Study 3 'P9' is a different method: visible-example check),,
+Study 3,L1|code,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 3,L2|code,P1,1.0,0.0,240,,measured,,cost reference
+Study 3,L2|code,P2,1.3704204316927455,0.008333333333333333,240,0.304,measured,1.31,
+Study 3,L2|code,P3,0.8871909716666467,0.0375,240,0.254,measured,0.868,
+Study 3,L2|code,P4,0.8745428296943479,0.025,240,0.104,measured,0.926,
+Study 3,L2|code,P5,1.7064524532874992,0.0,240,0.0,measured,1.641,
+Study 3,L2|code,P6,0.8468386454332941,0.029166666666666667,240,0.35,measured,0.847,
+Study 3,L2|code,P8,1.94877139172687,0.008333333333333333,240,0.3,measured,1.854,
+Study 3,L2|code,ACC-ALL,,0.0,240,0.0,measured,,raw D CAL 0.290 -> not certified: accepts nothing (cost = P1 + draft); raw D TEST 0.296
+Study 3,L2|code,P7,,,,,not measured: not run in Study 3,,
+Study 3,L2|code,P9,,,,,not measured: no teacher short answer with logprobs (Study 3 'P9' is a different method: visible-example check),,
+Study 3,L2|code,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 3,L5|code,P1,1.0,0.0,240,,measured,,cost reference
+Study 3,L5|code,P2,0.9614828901296774,0.020833333333333332,240,0.392,measured,0.833,
+Study 3,L5|code,P3,0.8896877236213344,0.03333333333333333,240,0.279,measured,0.875,
+Study 3,L5|code,P4,0.9054999326249072,0.03333333333333333,240,0.113,measured,0.854,
+Study 3,L5|code,P5,1.2924777094065365,0.0,240,0.0,measured,1.278,
+Study 3,L5|code,P6,0.8563099614851576,0.04583333333333333,240,0.375,measured,0.81,
+Study 3,L5|code,P8,1.156875012727964,0.025,240,0.442,measured,1.11,
+Study 3,L5|code,ACC-ALL,,0.0,240,0.0,measured,,raw D CAL 0.250 -> not certified: accepts nothing (cost = P1 + draft); raw D TEST 0.287
+Study 3,L5|code,P7,,,,,not measured: not run in Study 3,,
+Study 3,L5|code,P9,,,,,not measured: no teacher short answer with logprobs (Study 3 'P9' is a different method: visible-example check),,
+Study 3,L5|code,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,P1,1.0,0.0,500,,measured,,M1 large greedy
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,P2,0.446,0.04,500,,measured,,M6 VtE-R (local verify + rollback); cost = latency ratio on TIME (200 q); risk on TEST 500
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,SD,0.396,0.0,500,,measured,,"M3 SD K*=8, lossless (risk 0 by construction)"
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,ACC-ALL,,0.0,500,0.0,measured,,raw D TEST 0.436 >> 0.05: LTT certifies nothing (M2 accept-all would have risk 0.436)
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,P3,,,,,"not measured: small-combined score: accept reported, latency not timed",,
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,P4,,,,,not measured: not run as a latency method,,
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,P5,,,,,"not measured: SC-5 score: accept reported, latency not timed",,
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,P6,,,,,"not measured: small self-verify score: accept reported, latency not timed",,
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,P7,,,,,not measured: not run (no teacher short answer),,
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,P8,,,,,not measured: not run,,
+Study 1,round 1 (Qwen2.5 0.5B->7B)|gsm8k,P9,,,,,not measured: not run (no teacher short answer),,
+Study 1,round 2 (Llama 1B->8B)|gsm8k,P1,1.0,0.0,500,,measured,,M1 large greedy
+Study 1,round 2 (Llama 1B->8B)|gsm8k,P2,0.561,0.034,500,,measured,0.529,M6 VtE-R (local verify + rollback); cost = latency ratio on TIME (200 q); risk on TEST 500
+Study 1,round 2 (Llama 1B->8B)|gsm8k,SD,0.475,0.0,500,,measured,0.471,"M3 SD K*=8, lossless (risk 0 by construction)"
+Study 1,round 2 (Llama 1B->8B)|gsm8k,ACC-ALL,,0.0,500,0.0,measured,,raw D TEST 0.424 >> 0.05: LTT certifies nothing (M2 accept-all would have risk 0.424)
+Study 1,round 2 (Llama 1B->8B)|gsm8k,P3,,,,,"not measured: small-combined score: accept reported, latency not timed",,
+Study 1,round 2 (Llama 1B->8B)|gsm8k,P4,,,,,not measured: not run as a latency method,,
+Study 1,round 2 (Llama 1B->8B)|gsm8k,P5,,,,,"not measured: SC-5 score: accept reported, latency not timed",,
+Study 1,round 2 (Llama 1B->8B)|gsm8k,P6,,,,,"not measured: small self-verify score: accept reported, latency not timed",,
+Study 1,round 2 (Llama 1B->8B)|gsm8k,P7,,,,,not measured: not run (no teacher short answer),,
+Study 1,round 2 (Llama 1B->8B)|gsm8k,P8,,,,,not measured: not run,,
+Study 1,round 2 (Llama 1B->8B)|gsm8k,P9,,,,,not measured: not run (no teacher short answer),,
+R3,L1|gsm8k,P1,1.0,0.0,2000,,measured,,direct teacher
+R3,L1|gsm8k,P2,0.3798434769900617,0.035,2000,0.971,measured,0.34781181548091067,
+R3,L1|gsm8k,P4,0.28381534246783235,0.04,2000,0.801,measured,,R3 secondary comparison (frozen Study 2 GSM8K DEV scorer)
+R3,L1|gsm8k,ACC-ALL,1.0919251785998898,0.0,2000,0.0,measured,,raw D CAL 0.045 (CP90 upper 0.070) -> not certified: accepts nothing; accept-all would have TEST risk 0.0520 and cost ratio 0.092
+R3,L1|gsm8k,P3,,,,,not measured: needs S1-S6 from a small-model forward pass on the saved drafts (optional GPU step B-R3),,
+R3,L1|gsm8k,P5,,,,,not measured: not run in R3 (no SC samples),,
+R3,L1|gsm8k,P6,,,,,not measured: needs the small self-verify log-odds from a forward pass (optional GPU step B-R3),,
+R3,L1|gsm8k,P7,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L1|gsm8k,P8,,,,,not measured: not run in R3,,
+R3,L1|gsm8k,P9,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L1|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+R3,L2|gsm8k,P1,1.0,0.0,2000,,measured,,direct teacher
+R3,L2|gsm8k,P2,0.8291113859508255,0.0165,2000,0.9195,measured,0.8191270173169045,
+R3,L2|gsm8k,P4,0.47764609172333716,0.024,2000,0.637,measured,,R3 secondary comparison (frozen Study 2 GSM8K DEV scorer)
+R3,L2|gsm8k,ACC-ALL,1.1666958917163377,0.0,2000,0.0,measured,,raw D CAL 0.055 (CP90 upper 0.082) -> not certified: accepts nothing; accept-all would have TEST risk 0.0445 and cost ratio 0.167
+R3,L2|gsm8k,P3,,,,,not measured: needs S1-S6 from a small-model forward pass on the saved drafts (optional GPU step B-R3),,
+R3,L2|gsm8k,P5,,,,,not measured: not run in R3 (no SC samples),,
+R3,L2|gsm8k,P6,,,,,not measured: needs the small self-verify log-odds from a forward pass (optional GPU step B-R3),,
+R3,L2|gsm8k,P7,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L2|gsm8k,P8,,,,,not measured: not run in R3,,
+R3,L2|gsm8k,P9,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L2|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+R3,L3|gsm8k,P1,1.0,0.0,2000,,measured,,direct teacher
+R3,L3|gsm8k,P2,0.645830059387964,0.019,2000,0.9385,measured,0.604427229623931,
+R3,L3|gsm8k,P4,0.5566608398875875,0.02,2000,0.4815,measured,,R3 secondary comparison (frozen Study 2 GSM8K DEV scorer)
+R3,L3|gsm8k,ACC-ALL,1.0877847671164003,0.0,2000,0.0,measured,,raw D CAL 0.055 (CP90 upper 0.082) -> not certified: accepts nothing; accept-all would have TEST risk 0.0450 and cost ratio 0.088
+R3,L3|gsm8k,P3,,,,,not measured: needs S1-S6 from a small-model forward pass on the saved drafts (optional GPU step B-R3),,
+R3,L3|gsm8k,P5,,,,,not measured: not run in R3 (no SC samples),,
+R3,L3|gsm8k,P6,,,,,not measured: needs the small self-verify log-odds from a forward pass (optional GPU step B-R3),,
+R3,L3|gsm8k,P7,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L3|gsm8k,P8,,,,,not measured: not run in R3,,
+R3,L3|gsm8k,P9,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L3|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+R3,L4|gsm8k,P1,1.0,0.0,2000,,measured,,direct teacher
+R3,L4|gsm8k,P2,0.8194819327391591,0.0165,2000,0.8805,measured,0.7753621455419442,
+R3,L4|gsm8k,P4,0.6841101882805837,0.0145,2000,0.372,measured,,R3 secondary comparison (frozen Study 2 GSM8K DEV scorer)
+R3,L4|gsm8k,ACC-ALL,1.199877390354694,0.0,2000,0.0,measured,,raw D CAL 0.060 (CP90 upper 0.088) -> not certified: accepts nothing; accept-all would have TEST risk 0.0385 and cost ratio 0.200
+R3,L4|gsm8k,P3,,,,,not measured: needs S1-S6 from a small-model forward pass on the saved drafts (optional GPU step B-R3),,
+R3,L4|gsm8k,P5,,,,,not measured: not run in R3 (no SC samples),,
+R3,L4|gsm8k,P6,,,,,not measured: needs the small self-verify log-odds from a forward pass (optional GPU step B-R3),,
+R3,L4|gsm8k,P7,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L4|gsm8k,P8,,,,,not measured: not run in R3,,
+R3,L4|gsm8k,P9,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L4|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+R3,L5|gsm8k,P1,1.0,0.0,2000,,measured,,direct teacher
+R3,L5|gsm8k,P2,0.24775581936073665,0.033,2000,0.9765,measured,0.21984093794318726,
+R3,L5|gsm8k,P4,0.3431542865404131,0.0315,2000,0.7235,measured,,R3 secondary comparison (frozen Study 2 GSM8K DEV scorer)
+R3,L5|gsm8k,ACC-ALL,1.0678662408167179,0.0,2000,0.0,measured,,raw D CAL 0.035 (CP90 upper 0.058) -> not certified: accepts nothing; accept-all would have TEST risk 0.0480 and cost ratio 0.068
+R3,L5|gsm8k,P3,,,,,not measured: needs S1-S6 from a small-model forward pass on the saved drafts (optional GPU step B-R3),,
+R3,L5|gsm8k,P5,,,,,not measured: not run in R3 (no SC samples),,
+R3,L5|gsm8k,P6,,,,,not measured: needs the small self-verify log-odds from a forward pass (optional GPU step B-R3),,
+R3,L5|gsm8k,P7,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L5|gsm8k,P8,,,,,not measured: not run in R3,,
+R3,L5|gsm8k,P9,,,,,not measured: R3 made no teacher short-answer call,,
+R3,L5|gsm8k,SD,,,,,"not applicable: API teacher, no local large model",,
+Study 4 (gate),math|T1,P1,1.0,0.0,200,,measured,1.0,cost reference
+Study 4 (gate),math|T1,P2,1.205311595833227,,200,0.055,"projected (gate, n_cal=300)",1.0238534143403815,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T1,P3,1.1535645284993095,,200,0.09,"projected (gate, n_cal=300)",1.0891576334082607,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T1,P4,0.985180922384532,,200,0.205,"projected (gate, n_cal=300)",1.0044336956305768,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T1,P5,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),math|T1,P6,1.0975011981479779,,200,0.26,"projected (gate, n_cal=300)",1.0483079829697237,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T1,P7,1.1858441308411911,,200,0.0,"projected (gate, n_cal=300)",1.158222407677766,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T1,P8,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),math|T1,P9,1.0251918319782565,,200,0.005,"projected (gate, n_cal=300)",0.9920791944826207,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T1,ACC-ALL,1.1601887667660178,,200,0.0,"projected (gate, n_cal=300)",1.1367797486982871,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T1,SD,,,200,,"not applicable: API teacher, no local large model",,
+Study 4 (gate),math|T2,P1,1.0,0.0,200,,measured,1.0,cost reference
+Study 4 (gate),math|T2,P2,1.3183655289470106,,200,0.005,"projected (gate, n_cal=300)",1.2812259051907806,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T2,P3,1.0695979783480334,,200,0.38,"projected (gate, n_cal=300)",1.1078285638799021,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T2,P4,0.9725840422887627,,200,0.2,"projected (gate, n_cal=300)",1.005569354615299,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T2,P5,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),math|T2,P6,1.1138660526103141,,200,0.275,"projected (gate, n_cal=300)",1.0406944912576543,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T2,P7,1.2340862464269702,,200,0.025,"projected (gate, n_cal=300)",1.207770824400543,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T2,P8,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),math|T2,P9,1.048249277711092,,200,0.0,"projected (gate, n_cal=300)",1.041788473885502,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T2,ACC-ALL,1.1923256411810512,,200,0.0,"projected (gate, n_cal=300)",1.1718148894657252,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T2,SD,,,200,,"not applicable: API teacher, no local large model",,
+Study 4 (gate),math|T4,P1,1.0,0.0,200,,measured,1.0,cost reference
+Study 4 (gate),math|T4,P2,1.034135197032016,,200,0.145,"projected (gate, n_cal=300)",0.8990809674715424,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T4,P3,0.9516279874056814,,200,0.185,"projected (gate, n_cal=300)",0.8409275862659665,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T4,P4,0.9221273154342364,,200,0.185,"projected (gate, n_cal=300)",0.9999121417141011,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T4,P5,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),math|T4,P6,0.8401703703386257,,200,0.39,"projected (gate, n_cal=300)",0.9266777974339427,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T4,P7,1.048132565352222,,200,0.0,"projected (gate, n_cal=300)",1.0453734603196394,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T4,P8,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),math|T4,P9,0.9951320351030459,,200,0.015,"projected (gate, n_cal=300)",1.0082139186635413,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T4,ACC-ALL,1.0368174247172122,,200,0.0,"projected (gate, n_cal=300)",1.0353103938014372,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),math|T4,SD,,,200,,"not applicable: API teacher, no local large model",,
+Study 4 (gate),mmlu_pro|T1,P1,1.0,0.0,200,,measured,1.0,cost reference
+Study 4 (gate),mmlu_pro|T1,P2,1.1151873263083616,,200,0.18,"projected (gate, n_cal=300)",1.102734319459865,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T1,P3,1.1019431464591507,,200,0.04,"projected (gate, n_cal=300)",1.1323873104835394,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T1,P4,1.005807673685256,,200,0.05,"projected (gate, n_cal=300)",1.007298462170077,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T1,P5,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),mmlu_pro|T1,P6,1.1034933464814147,,200,0.03,"projected (gate, n_cal=300)",1.1317234698683383,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T1,P7,1.1136150549884591,,200,0.0,"projected (gate, n_cal=300)",1.1431693737572082,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T1,P8,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),mmlu_pro|T1,P9,0.9594768867594587,,200,0.295,"projected (gate, n_cal=300)",0.9134601115783668,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T1,ACC-ALL,1.0948709226640139,,200,0.0,"projected (gate, n_cal=300)",1.1182481410283047,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T1,SD,,,200,,"not applicable: API teacher, no local large model",,
+Study 4 (gate),mmlu_pro|T2,P1,1.0,0.0,200,,measured,1.0,cost reference
+Study 4 (gate),mmlu_pro|T2,P2,1.1975616779569431,,200,0.17,"projected (gate, n_cal=300)",1.1789781112865563,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T2,P3,1.1469319167141618,,200,0.055,"projected (gate, n_cal=300)",1.1351610983950726,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T2,P4,0.9978798847877101,,200,0.085,"projected (gate, n_cal=300)",1.0069038092589022,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T2,P5,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),mmlu_pro|T2,P6,1.1512785468103457,,200,0.03,"projected (gate, n_cal=300)",1.1335885725369081,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T2,P7,1.1800599312457223,,200,0.0,"projected (gate, n_cal=300)",1.1582214596631073,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T2,P8,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),mmlu_pro|T2,P9,0.9705839843398762,,200,0.205,"projected (gate, n_cal=300)",0.9728124303111257,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T2,ACC-ALL,1.139901891345443,,200,0.0,"projected (gate, n_cal=300)",1.1207256841020903,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T2,SD,,,200,,"not applicable: API teacher, no local large model",,
+Study 4 (gate),mmlu_pro|T4,P1,1.0,0.0,200,,measured,1.0,cost reference
+Study 4 (gate),mmlu_pro|T4,P2,1.100764036416179,,200,0.005,"projected (gate, n_cal=300)",1.1045363764557192,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T4,P3,1.039899143926303,,200,0.01,"projected (gate, n_cal=300)",1.044917186736897,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T4,P4,0.9985611840714494,,200,0.025,"projected (gate, n_cal=300)",0.9984967520574028,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T4,P5,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),mmlu_pro|T4,P6,1.0360649280716987,,200,0.025,"projected (gate, n_cal=300)",1.0444696369893873,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T4,P7,1.058038494463042,,200,0.0,"projected (gate, n_cal=300)",1.065826198417238,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T4,P8,,,200,,not measured: excluded by SPEC 4,,
+Study 4 (gate),mmlu_pro|T4,P9,1.0064480200921913,,200,0.075,"projected (gate, n_cal=300)",1.005517325059704,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T4,ACC-ALL,1.0371262930452814,,200,0.0,"projected (gate, n_cal=300)",1.0407132110042594,SPEC gate projection on n=200 (no separate CAL/TEST split)
+Study 4 (gate),mmlu_pro|T4,SD,,,200,,"not applicable: API teacher, no local large model",,

@@ -1,0 +1,19 @@
+artifact,path,exists,sha256
+study2 small outputs,runs/study2/small,True,
+study2 api cache,runs/study2/api,True,
+study2 config,runs/study2/config_C.json,True,491a4e71ec66fba2d570b0c59c8b91487e19edf009b993ed25952d1aefa9d80e
+study1 round 1,runs/study1/round1,True,
+study1 round 2,runs/study1/round2,True,
+study3 code,runs/study3,True,
+automix,runs/automix,True,
+market map,runs/market_map,True,
+price snapshot,runs/market_map/prices_snapshot_2026-11-16.json,True,bcd70bb3703e78076446004760559714ee8b0af4c5700f2edf7210f77828f306
+config_C.json,runs/study2/config_C.json,True,491a4e71ec66fba2d570b0c59c8b91487e19edf009b993ed25952d1aefa9d80e
+models_resolved.json,runs/study2/models_resolved.json,True,38977afd7771622dce1b3494f59862db0a4390c07f85c519356a06bded4133e2
+predictions_C.json,runs/study2/predictions_C.json,True,714bfa7b7977659248f7fd24df5e74957d6c994a8e64ecab5c5d37b45330374c
+predictions_C_L5.json,runs/study2/predictions_C_L5.json,True,32586f9279c4457284802636fe40375d3397d2d37ed15debe9d1961cb6fdefb4
+scorer.json,runs/study1/round1/scorer.json,True,5904ae46a6eed240649e3cd0da5fa1022202ea993b52cf611ff63e5e0e15d155
+scorer.json,runs/study1/round2/scorer.json,True,3a68b5a7b72f5bbdb47af1e9db998ae13f6c055c650e43d7e1378c958561a232
+kstar.json,runs/study1/round2/kstar.json,True,780bd1a03df625b62ef08beb361e9960500f53ede7ebf5394a5ccd7094fa4d59
+config_code.json,runs/study3/config_code.json,True,8b1c12715d57a6a761adae4be0e875009e365ff866df1856e905dbcda136fe6e
+predictions_code.json,runs/study3/predictions_code.json,True,07f0d7ebba530f752e4b5ee961f3151881158b1765a7fbcceae389b9ba6e6d75

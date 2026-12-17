@@ -1,0 +1,84 @@
+{
+ "_README": "DRAFT (Phase A, 2026-12-14). Frozen with docs/study4/SPEC.md at the gate freeze. T3 dropped (advisor D6). Prices = OpenRouter list prices of the pinned endpoint (USD per 1M tokens), snapshot in results/study4/phaseA/prices/. Every request: provider order [tag], allow_fallbacks false, require_parameters true. No API key in this file.",
+ "provider": "OpenRouter",
+ "api_base": "https://openrouter.ai/api/v1",
+ "prices_verified_on": "2026-12-14",
+ "RENT_USD_PER_HOUR": 0.09,
+ "caps_usd": {
+  "gate_key_hard_limit": 10.0,
+  "client_stop": 9.5,
+  "requote_stop": 8.5
+ },
+ "G_reasoning": {
+  "effort": "medium"
+ },
+ "draft": {
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "max_new_tokens": {
+   "math": 1024,
+   "mmlu_pro": 768
+  }
+ },
+ "teachers": {
+  "T1": {
+   "id": "deepseek/deepseek-v4.1-flash-1017",
+   "pinned": {
+    "tag": "wafer/us",
+    "provider_name": "Wafer",
+    "in": 0.036,
+    "out": 0.5,
+    "quantization": "mxfp4",
+    "max_completion_tokens": 943718,
+    "context_length": 1048576
+   },
+   "fallback": {
+    "tag": "morph/fp8",
+    "provider_name": "Morph",
+    "in": 0.059,
+    "out": 0.52,
+    "quantization": "fp8",
+    "max_completion_tokens": 943718,
+    "context_length": 1048576,
+    "_note": "Owner decision E11, 2026-12-14: morph/fp8 (r 8.8, closest to the pinned endpoint), lists logprobs + top_logprobs in the 2026-12-14 snapshot."
+   },
+   "min_effort": "none"
+  },
+  "T2": {
+   "id": "qwen/qwen4-35b-a3b",
+   "pinned": {
+    "tag": "akashml/fp8",
+    "provider_name": "AkashML",
+    "in": 0.06,
+    "out": 0.36,
+    "quantization": "fp8",
+    "max_completion_tokens": 262144,
+    "context_length": 1048576
+   },
+   "fallback": {
+    "tag": "alibaba",
+    "provider_name": "Alibaba",
+    "in": 0.06,
+    "out": 0.36,
+    "quantization": "unknown",
+    "max_completion_tokens": 131072,
+    "context_length": 1000000
+   },
+   "min_effort": "none"
+  },
+  "T4": {
+   "id": "qwen/qwen3-32b",
+   "pinned": {
+    "tag": "tenstorrent/fp8",
+    "provider_name": "Tenstorrent",
+    "in": 0.14,
+    "out": 0.4,
+    "quantization": "fp8",
+    "max_completion_tokens": 16400,
+    "context_length": 20000
+   },
+   "fallback": null,
+   "min_effort": "none"
+  }
+ }
+}

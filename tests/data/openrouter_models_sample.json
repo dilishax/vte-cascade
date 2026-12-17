@@ -1,0 +1,9 @@
+{"data": [
+ {"id": "qwen/qwen3-235b-a22b-2507", "architecture": {"modality": "text->text", "input_modalities": ["text"], "output_modalities": ["text"]}, "pricing": {"prompt": "0.00000014", "completion": "0.0000008"}, "supported_parameters": ["max_tokens", "temperature", "logprobs", "top_logprobs"]},
+ {"id": "a/cheap-reader", "architecture": {"modality": "text->text", "input_modalities": ["text"], "output_modalities": ["text"]}, "pricing": {"prompt": "0.00000005", "completion": "0.000002", "input_cache_read": "0.00000001"}, "supported_parameters": ["max_tokens", "logprobs", "top_logprobs"]},
+ {"id": "b/flat", "architecture": {"modality": "text->text", "input_modalities": ["text"], "output_modalities": ["text"]}, "pricing": {"prompt": "0.000001", "completion": "0.000001"}, "supported_parameters": ["max_tokens"]},
+ {"id": "c/vision", "architecture": {"modality": "text+image->text", "input_modalities": ["text", "image"], "output_modalities": ["text"]}, "pricing": {"prompt": "0.000001", "completion": "0.000004"}, "supported_parameters": ["logprobs", "top_logprobs"]},
+ {"id": "d/free:free", "architecture": {"modality": "text->text", "input_modalities": ["text"], "output_modalities": ["text"]}, "pricing": {"prompt": "0", "completion": "0"}, "supported_parameters": []},
+ {"id": "e/router", "architecture": {"modality": "text->text", "input_modalities": ["text"], "output_modalities": ["text"]}, "pricing": {"prompt": "-1", "completion": "-1"}},
+ {"id": "f/no-params", "architecture": {"modality": "text->text", "input_modalities": ["text"], "output_modalities": ["text"]}, "pricing": {"prompt": "0.0000002", "completion": "0.0000012"}}
+]}

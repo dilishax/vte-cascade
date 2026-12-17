@@ -1,0 +1,82 @@
+{
+ "study": "study3",
+ "name": "code-transfer",
+ "note": "Registered settings of Study 3 (code generation, EvalPlus HumanEval+ and MBPP+), including the AutoMix settings. The code holds the same values as constants; tests/test_configs.py checks that they agree. API prices and endpoints: api.json.",
+ "statistics": {
+  "delta": 0.1,
+  "epsilons": [
+   0.03,
+   0.05,
+   0.1
+  ],
+  "primary_epsilon": 0.05,
+  "ltt_grid": {
+   "kind": "CAL quantiles",
+   "points": 201
+  },
+  "resplit": {
+   "n_splits": 1000,
+   "seed0": 5000,
+   "n_cal": [
+    100,
+    200
+   ]
+  },
+  "bootstrap": {
+   "resamples": 1000,
+   "seed_signal": 0,
+   "seed_latency_diff": 0,
+   "seed_latency_ratio": 1
+  }
+ },
+ "models": {
+  "small": {
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "max_new_tokens": 768
+  },
+  "large_api": {
+   "max_tokens_generate": 1024,
+   "top_logprobs": 20,
+   "temperature": 0
+  }
+ },
+ "splits": {
+  "code": {
+   "pool": "EvalPlus HumanEval+ and MBPP+ after the canonical-solution check, fixed order",
+   "dev": [
+    0,
+    100
+   ],
+   "cal": [
+    100,
+    300
+   ],
+   "test": [
+    300,
+    null
+   ]
+  }
+ },
+ "automix": {
+  "k": 8,
+  "k_sensitivity_code": 32,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_new_tokens": 250
+ },
+ "rent_sensitivity_usd_per_hour": [
+  0.2,
+  0.4
+ ],
+ "price_sweep_r": [
+  0.5,
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12,
+  16
+ ]
+}

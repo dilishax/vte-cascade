@@ -1,0 +1,132 @@
+{
+ "source": "GET https://openrouter.ai/api/v1/models/<id>/endpoints (public, no key)",
+ "read_at_utc": "2026-12-14T12:42Z (T2, T4) / 12:42:56Z (T1, re-read after a cut-off transfer)",
+ "note": "USD per 1M tokens, list prices; status 0 = normal on OpenRouter. T3 dropped (advisor D6).",
+ "teachers": {
+  "T1": {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "pinned": {
+    "tag": "wafer/us",
+    "exists": true,
+    "provider_name": "Wafer",
+    "in": 0.036,
+    "out": 0.5,
+    "quantization": "mxfp4",
+    "context_length": 1048576,
+    "max_completion_tokens": 943718,
+    "logprobs": true,
+    "top_logprobs": true,
+    "reasoning": true,
+    "status": 0,
+    "uptime_last_30m": 100
+   },
+   "fallback": {
+    "tag": "morph/fp8",
+    "exists": true,
+    "provider_name": "Morph",
+    "in": 0.059,
+    "out": 0.52,
+    "quantization": "fp8",
+    "context_length": 1048576,
+    "max_completion_tokens": 943718,
+    "logprobs": true,
+    "top_logprobs": true,
+    "reasoning": true,
+    "status": 0,
+    "uptime_last_30m": 100
+   },
+   "n_endpoints": 63,
+   "n_with_logprobs_and_top": 46,
+   "cheapest_with_logprobs": {
+    "tag": "ambient/fp4",
+    "in": 0.045,
+    "out": 0.25
+   },
+   "raw_file": "deepseek_deepseek-v4.1-flash-1017.json",
+   "raw_sha256": "d3cdaf6a3572ce23205244d28da0c9310fb801b3b21393b30a17ce87b39d1f12",
+   "fallback_chosen": {
+    "tag": "morph/fp8",
+    "provider_name": "Morph",
+    "in": 0.059,
+    "out": 0.52,
+    "quantization": "fp8",
+    "logprobs": true,
+    "top_logprobs": true,
+    "reasoning": true,
+    "status": 0,
+    "uptime_last_30m": 100,
+    "decided_by": "owner, 2026-12-14 (E11)"
+   }
+  },
+  "T2": {
+   "model": "qwen/qwen4-35b-a3b",
+   "pinned": {
+    "tag": "akashml/fp8",
+    "exists": true,
+    "provider_name": "AkashML",
+    "in": 0.06,
+    "out": 0.36,
+    "quantization": "fp8",
+    "context_length": 1048576,
+    "max_completion_tokens": 262144,
+    "logprobs": true,
+    "top_logprobs": true,
+    "reasoning": true,
+    "status": 0,
+    "uptime_last_30m": 100
+   },
+   "fallback": {
+    "tag": "alibaba",
+    "exists": true,
+    "provider_name": "Alibaba",
+    "in": 0.06,
+    "out": 0.36,
+    "quantization": "unknown",
+    "context_length": 1000000,
+    "max_completion_tokens": 131072,
+    "logprobs": true,
+    "top_logprobs": true,
+    "reasoning": true,
+    "status": 0,
+    "uptime_last_30m": 100
+   },
+   "n_endpoints": 14,
+   "n_with_logprobs_and_top": 9,
+   "cheapest_with_logprobs": {
+    "tag": "darkbloom/int4",
+    "in": 0.024,
+    "out": 0.144
+   },
+   "raw_file": "qwen_qwen4-35b-a3b.json",
+   "raw_sha256": "838e50345ef329cd845873c7d43517be4eb3304bc9230bc4e0fb7f80549d6983"
+  },
+  "T4": {
+   "model": "qwen/qwen3-32b",
+   "pinned": {
+    "tag": "tenstorrent/fp8",
+    "exists": true,
+    "provider_name": "Tenstorrent",
+    "in": 0.14,
+    "out": 0.4,
+    "quantization": "fp8",
+    "context_length": 20000,
+    "max_completion_tokens": 16400,
+    "logprobs": true,
+    "top_logprobs": true,
+    "reasoning": true,
+    "status": 0,
+    "uptime_last_30m": 100
+   },
+   "fallback": null,
+   "n_endpoints": 5,
+   "n_with_logprobs_and_top": 1,
+   "cheapest_with_logprobs": {
+    "tag": "tenstorrent/fp8",
+    "in": 0.14,
+    "out": 0.4
+   },
+   "raw_file": "qwen_qwen3-32b.json",
+   "raw_sha256": "4585977ad1072e53ba6d2a3b3554a3673c2cf77995051c00f947be3bbd74d05d"
+  }
+ }
+}

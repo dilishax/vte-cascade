@@ -1,0 +1,38 @@
+{
+  "cost_unit": "usd",
+  "primary_epsilon": 0.05,
+  "epsilons": [
+    0.03,
+    0.05,
+    0.1
+  ],
+  "delta": 0.1,
+  "n0_pilot": 50,
+  "calibration_sizes": [
+    100,
+    500
+  ],
+  "traffic_horizons": [
+    100,
+    500,
+    1000,
+    10000
+  ],
+  "fidelity_targets": [
+    0.03,
+    0.05,
+    0.1
+  ],
+  "margin_pp": 2.0,
+  "baselines": [
+    "large_alone",
+    "small_only_cascade",
+    "speculative_decoding"
+  ],
+  "rent_usd_per_hour": 0.09,
+  "price_snapshot": "runs/market_map/prices_snapshot_2026-11-16.json",
+  "price_snapshot_date": "2026-11-16",
+  "pilot_is_subset_of_calibration": true,
+  "small_api_model": "mistralai/mistral-small-3.2-24b-instruct",
+  "prospective_spec": "preregistration/advisor-revision/SPEC_DRAFT.md"
+}

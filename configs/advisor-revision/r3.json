@@ -1,0 +1,18 @@
+{
+  "api_base": "https://openrouter.ai/api/v1",
+  "RENT_USD_PER_HOUR": 0.09,
+  "models": {
+    "L1": {"id": "qwen/qwen3-235b-a22b-2507", "no_think": false},
+    "L2": {"id": "meta-llama/llama-3.3-70b-instruct", "no_think": false},
+    "L3": {"id": "meta-llama/llama-4-maverick", "no_think": false},
+    "L4": {"id": "qwen/qwen3-32b", "no_think": true},
+    "L5": {"id": "qwen/qwen3-next-80b-a3b-instruct", "no_think": false}
+  },
+  "prices": {
+    "qwen/qwen3-235b-a22b-2507": {"provider": "Parasail", "provider_tag": "parasail/fp8", "in": 0.14, "out": 0.8},
+    "meta-llama/llama-3.3-70b-instruct": {"provider": "AkashML", "provider_tag": "akashml/fp8", "in": 0.2, "out": 0.52},
+    "meta-llama/llama-4-maverick": {"provider": "Parasail", "provider_tag": "parasail/fp8", "in": 0.35, "out": 1.0},
+    "qwen/qwen3-32b": {"provider": "Tenstorrent", "provider_tag": "tenstorrent/fp8", "in": 0.14, "out": 0.4},
+    "qwen/qwen3-next-80b-a3b-instruct": {"provider": "Parasail", "provider_tag": "parasail/fp8", "in": 0.1, "out": 1.1}
+  }
+}

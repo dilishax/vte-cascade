@@ -1,0 +1,97 @@
+{
+ "study": "study1",
+ "name": "local-gpu",
+ "note": "Registered settings of Study 1 (one GPU; round 1: Qwen pair, round 2: Llama pair). The code holds the same values as constants; tests/test_configs.py checks that they agree.",
+ "statistics": {
+  "delta": 0.1,
+  "epsilons": [
+   0.03,
+   0.05,
+   0.1
+  ],
+  "primary_epsilon": 0.05,
+  "ltt_grid": {
+   "round1": {
+    "kind": "fixed grid 1.00, 0.99, ..., 0.00",
+    "points": 101
+   },
+   "round2": {
+    "kind": "CAL quantiles",
+    "points": 201
+   }
+  },
+  "resplit": {
+   "n_splits": 1000,
+   "seed0": 5000,
+   "n_cal": [
+    100,
+    300
+   ]
+  },
+  "bootstrap": {
+   "resamples": 1000,
+   "seed_signal": 0,
+   "seed_latency_diff": 0,
+   "seed_latency_ratio": 1
+  }
+ },
+ "models": {
+  "round1": {
+   "small": "Qwen/Qwen2.5-0.5B-Instruct",
+   "large": "Qwen/Qwen2.5-7B-Instruct",
+   "max_new_tokens": 512
+  },
+  "round2": {
+   "small": "meta-llama/Llama-3.2-1B-Instruct",
+   "large": "meta-llama/Llama-3.1-8B-Instruct",
+   "max_new_tokens": 1024,
+   "llama_date_string": "26 Jul 2024"
+  }
+ },
+ "splits": {
+  "round1_and_round2": {
+   "dataset": "openai/gsm8k main, split train (7473 rows)",
+   "permutation_seed": 0,
+   "dev": [
+    0,
+    300
+   ],
+   "cal": [
+    300,
+    800
+   ],
+   "test": [
+    800,
+    1300
+   ],
+   "time": "first 200 of test"
+  }
+ },
+ "sc5": {
+  "samples": 5,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "seed": "int(sha256('<question key>|<k>')[:8], 16)"
+ },
+ "fixed_test_subset_simulation": {
+  "n": 1000,
+  "seed0": 2000
+ },
+ "sd_block_sizes": [
+  3,
+  5,
+  8
+ ],
+ "speccascade_v3_alphas": [
+  0.1,
+  0.2,
+  0.3,
+  0.5
+ ],
+ "speccascade_diff_alphas": [
+  0.05,
+  0.1,
+  0.2,
+  0.3
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "study": "study2",
+ "name": "api-cost",
+ "note": "Registered settings of Study 2 (small model on one GPU, five large models by API). The code holds the same values as constants; tests/test_configs.py checks that they agree. API prices and endpoints: api.json.",
+ "statistics": {
+  "delta": 0.1,
+  "epsilons": [
+   0.03,
+   0.05,
+   0.1
+  ],
+  "primary_epsilon": 0.05,
+  "ltt_grid": {
+   "kind": "CAL quantiles",
+   "points": 201
+  },
+  "resplit": {
+   "n_splits": 1000,
+   "seed0": 5000,
+   "n_cal": [
+    100,
+    300
+   ]
+  },
+  "bootstrap": {
+   "resamples": 1000,
+   "seed_signal": 0,
+   "seed_latency_diff": 0,
+   "seed_latency_ratio": 1
+  }
+ },
+ "models": {
+  "small": {
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "max_new_tokens": {
+    "gsm8k": 1024,
+    "math": 2048,
+    "triviaqa": 64
+   }
+  },
+  "large_api": {
+   "max_tokens_generate": {
+    "gsm8k": 2048,
+    "math": 4096,
+    "triviaqa": 64
+   },
+   "max_tokens_short": 32,
+   "top_logprobs": 20,
+   "temperature": 0
+  }
+ },
+ "splits": {
+  "gsm8k": {
+   "dev_cal": "train, permutation seed 0, dev 0:300, cal 300:800",
+   "test": "official test (1319)"
+  },
+  "math": {
+   "dev_cal": "EleutherAI/hendrycks_math test (7 subjects) minus HuggingFaceH4/MATH-500 = 4500, permutation seed 0, dev 0:300, cal 300:800",
+   "test": "HuggingFaceH4/MATH-500 (500)"
+  },
+  "triviaqa": {
+   "dev_cal": "mandarjoshi/trivia_qa rc.nocontext train, permutation seed 0, dev 0:300, cal 300:800",
+   "test": "validation, first 1000 after permutation seed 0"
+  }
+ },
+ "sc5": {
+  "samples": 5,
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "seed": "int(sha256('<question key>|<k>')[:8], 16)"
+ },
+ "rent_sensitivity_usd_per_hour": [
+  0.2,
+  0.4
+ ],
+ "price_sweep_r": [
+  0.5,
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12,
+  16
+ ],
+ "gsm8k_robustness_resplit_post_hoc": {
+  "n_splits": 1000,
+  "seed0": 7000,
+  "n_cal": 500
+ }
+}
