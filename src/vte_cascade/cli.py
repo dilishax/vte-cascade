@@ -679,7 +679,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
-    configure_logging(verbose=args.verbose, quiet=args.quiet)
+    # Emit INFO stage banners on interactive terminals, for all `study4` commands, or when `-v` is passed;
+    # non-TTY legacy Study 1-3 invocations stay silent on stderr unless `-v` is requested.
+    quiet = args.quiet or (not args.verbose and args.study != "study4" and not sys.stderr.isatty())
+    configure_logging(verbose=args.verbose, quiet=quiet)
     stage_name = f"{args.study}.{args.stage}"
     fields = {k: getattr(args, k, None) for k in ("run", "runs", "out", "compare_frozen") if hasattr(args, k)}
     with stage_timer(stage_name, **fields):
