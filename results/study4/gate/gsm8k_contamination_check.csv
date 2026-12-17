@@ -1,0 +1,13 @@
+split,teacher,model,n,small_acc,teacher_acc,raw_D
+Study 2 GSM8K official test (retrospective),L1,qwen/qwen3-235b-a22b-2507,1319,0.9196360879454132,0.9438968915845337,0.09249431387414708
+Study 2 GSM8K official test (retrospective),L2,meta-llama/llama-3.3-70b-instruct,1319,0.9196360879454132,0.9552691432903715,0.07960576194086429
+Study 2 GSM8K official test (retrospective),L3,meta-llama/llama-4-maverick,1319,0.9196360879454132,0.9651250947687642,0.07050796057619409
+Study 2 GSM8K official test (retrospective),L4,qwen/qwen3-32b,1319,0.9196360879454132,0.9499620924943138,0.08339651250947688
+Study 2 GSM8K official test (retrospective),L5,qwen/qwen3-next-80b-a3b-instruct,1319,0.9196360879454132,0.9575435936315391,0.08188021228203184
+Study 2 GSM8K official test (retrospective),MEAN (L1-L5),5 teachers,1319,0.9196360879454131,0.9543593631539045,0.08157695223654284
+R3 GSM8K train pool (prospective),L1,qwen/qwen3-235b-a22b-2507,2000,0.9545,0.964,0.052
+R3 GSM8K train pool (prospective),L2,meta-llama/llama-3.3-70b-instruct,2000,0.9545,0.983,0.0445
+R3 GSM8K train pool (prospective),L3,meta-llama/llama-4-maverick,2000,0.9545,0.9785,0.045
+R3 GSM8K train pool (prospective),L4,qwen/qwen3-32b,2000,0.9545,0.9655,0.0385
+R3 GSM8K train pool (prospective),L5,qwen/qwen3-next-80b-a3b-instruct,2000,0.9545,0.9665,0.048
+R3 GSM8K train pool (prospective),MEAN (L1-L5),5 teachers,2000,0.9545,0.9715,0.04560000000000001

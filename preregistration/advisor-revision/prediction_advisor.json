@@ -1,0 +1,424 @@
+{
+ "cost_unit": "usd",
+ "epsilon": 0.05,
+ "predictions": {
+  "meta-llama/llama-3.3-70b-instruct|code": {
+   "accept_rate": 0.3,
+   "break_even_volume": null,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.0001329416,
+   "n": 200,
+   "net_saving_at_horizons": {
+    "100": -0.025552708230354694,
+    "1000": -0.06466737526695081,
+    "10000": -0.455814045632912,
+    "500": -0.04293700469106408
+   },
+   "r_s": 0.12463172665120213,
+   "r_v": 0.4705524831956289,
+   "saving_per_query": -4.3460741151773465e-05,
+   "saving_percent": -32.691603795782115,
+   "setup_cost": 0.021206634115177345,
+   "t_hat": 0.9999885212427669,
+   "unit": "usd"
+  },
+  "meta-llama/llama-3.3-70b-instruct|gsm8k": {
+   "accept_rate": 1.0,
+   "break_even_volume": 497.18809816200076,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.00014796632000000002,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.019682395350379942,
+    "1000": 0.02491651357291033,
+    "10000": 0.4709056028058131,
+    "500": 0.0001393419488601791
+   },
+   "r_s": 0.11233892112677883,
+   "r_v": 0.5527582222765288,
+   "saving_per_query": 4.9554343248100306e-05,
+   "saving_percent": 33.49028565966924,
+   "setup_cost": 0.024637829675189973,
+   "t_hat": 4.450852628291624e-07,
+   "unit": "usd"
+  },
+  "meta-llama/llama-3.3-70b-instruct|math": {
+   "accept_rate": 0.556,
+   "break_even_volume": null,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.00032835616,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.0697135373130989,
+    "1000": -0.17874883122204396,
+    "10000": -1.2691017703114946,
+    "500": -0.1181736679392967
+   },
+   "r_s": 0.3057414441851632,
+   "r_v": 0.4484057798702482,
+   "saving_per_query": -0.00012115032656549451,
+   "saving_percent": -36.89601150333057,
+   "setup_cost": 0.05759850465654945,
+   "t_hat": 0.8519528023988125,
+   "unit": "usd"
+  },
+  "meta-llama/llama-3.3-70b-instruct|triviaqa": {
+   "accept_rate": 0.302,
+   "break_even_volume": null,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 1.877624e-05,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.005875771873348236,
+    "1000": -0.0213405253034153,
+    "10000": -0.17598805960408592,
+    "500": -0.012748995620044709
+   },
+   "r_s": 0.0335540750832531,
+   "r_v": 1.180662369036612,
+   "saving_per_query": -1.718305936674118e-05,
+   "saving_percent": -91.51491122152879,
+   "setup_cost": 0.004157465936674118,
+   "t_hat": 0.9999998362623036,
+   "unit": "usd"
+  },
+  "meta-llama/llama-4-maverick|gsm8k": {
+   "accept_rate": 1.0,
+   "break_even_volume": 331.2171366725499,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.00027625089999999995,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.029624955350379952,
+    "1000": 0.08568855557291022,
+    "10000": 1.2388236648058117,
+    "500": 0.021625493948860125
+   },
+   "r_s": 0.06017130352118209,
+   "r_v": 0.4760252364788678,
+   "saving_per_query": 0.00012812612324810017,
+   "saving_percent": 46.380345999995,
+   "setup_cost": 0.04243756767518997,
+   "t_hat": 4.658883365547568e-15,
+   "unit": "usd"
+  },
+  "meta-llama/llama-4-maverick|math": {
+   "accept_rate": 0.652,
+   "break_even_volume": null,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.0006503958999999999,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.0990756073130989,
+    "1000": -0.10303136522204397,
+    "10000": -0.14258894431149452,
+    "500": -0.10083372193929671
+   },
+   "r_s": 0.15435534966547995,
+   "r_v": 0.3621990852033355,
+   "saving_per_query": -4.395286565494507e-06,
+   "saving_percent": -0.6757863272961142,
+   "setup_cost": 0.09863607865654946,
+   "t_hat": 0.9959298624162678,
+   "unit": "usd"
+  },
+  "meta-llama/llama-4-maverick|triviaqa": {
+   "accept_rate": 0.292,
+   "break_even_volume": null,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 2.48288e-05,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.007913053873348235,
+    "1000": -0.029214811303415293,
+    "10000": -0.2422323856040859,
+    "500": -0.017380501620044706
+   },
+   "r_s": 0.025374539516254523,
+   "r_v": 1.2083991171542725,
+   "saving_per_query": -2.3668619366741178e-05,
+   "saving_percent": -95.32727867130582,
+   "setup_cost": 0.005546191936674117,
+   "t_hat": 0.9999999999622486,
+   "unit": "usd"
+  },
+  "qwen/qwen3-235b-a22b-2507|code": {
+   "accept_rate": 0.465,
+   "break_even_volume": 898.3859866668928,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.00023088940000000002,
+   "n": 200,
+   "net_saving_at_horizons": {
+    "100": -0.02566727823035469,
+    "1000": 0.0032667847330492064,
+    "10000": 0.29260741436708815,
+    "500": -0.012807694691064068
+   },
+   "r_s": 0.07176051023465543,
+   "r_v": 0.17914897782228198,
+   "saving_per_query": 3.214895884822655e-05,
+   "saving_percent": 13.923964828279924,
+   "setup_cost": 0.028882174115177343,
+   "t_hat": 0.9940889699869376,
+   "unit": "usd"
+  },
+  "qwen/qwen3-235b-a22b-2507|gsm8k": {
+   "accept_rate": 0.996,
+   "break_even_volume": 184.52312054597127,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.00024908172000000006,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.014767675350379952,
+    "1000": 0.1424781495729103,
+    "10000": 1.7149363988058128,
+    "500": 0.05511935794886016
+   },
+   "r_s": 0.06673463131658042,
+   "r_v": 0.2275969509123351,
+   "saving_per_query": 0.00017471758324810028,
+   "saving_percent": 70.14468313776709,
+   "setup_cost": 0.03223943367518998,
+   "t_hat": 0.0019267338486539597,
+   "unit": "usd"
+  },
+  "qwen/qwen3-235b-a22b-2507|math": {
+   "accept_rate": 0.666,
+   "break_even_volume": 634.878513104433,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.00105966504,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.10649137731309889,
+    "1000": 0.0726936847779561,
+    "10000": 1.864544305688506,
+    "500": -0.026853571939296675
+   },
+   "r_s": 0.09473945329506625,
+   "r_v": 0.09809813108489454,
+   "saving_per_query": 0.00019909451343450555,
+   "saving_percent": 18.788438413944988,
+   "setup_cost": 0.12640082865654945,
+   "t_hat": 0.7310589708176951,
+   "unit": "usd"
+  },
+  "qwen/qwen3-235b-a22b-2507|triviaqa": {
+   "accept_rate": 0.386,
+   "break_even_volume": null,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 1.2968800000000002e-05,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.0033899358733482368,
+    "1000": -0.010609429303415302,
+    "10000": -0.08280436360408594,
+    "500": -0.00659859962004471
+   },
+   "r_s": 0.04857961929717323,
+   "r_v": 0.9468015545000309,
+   "saving_per_query": -8.021659366741183e-06,
+   "saving_percent": -61.85352050105778,
+   "setup_cost": 0.0025877699366741187,
+   "t_hat": 0.9998204720616076,
+   "unit": "usd"
+  },
+  "qwen/qwen3-32b|gsm8k": {
+   "accept_rate": 1.0,
+   "break_even_volume": 390.23866526672714,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.00012410172,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.014694523350379945,
+    "1000": 0.0308716695729103,
+    "10000": 0.48653359880581276,
+    "500": 0.005557117948860164
+   },
+   "r_s": 0.1339415501404793,
+   "r_v": 0.4580938926551542,
+   "saving_per_query": 5.0629103248100275e-05,
+   "saving_percent": 40.796455720436654,
+   "setup_cost": 0.01975743367518997,
+   "t_hat": 0.029312391716215448,
+   "unit": "usd"
+  },
+  "qwen/qwen3-32b|math": {
+   "accept_rate": 0.616,
+   "break_even_volume": null,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.00032866584,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.06047183331309891,
+    "1000": -0.12486615522204397,
+    "10000": -0.7688093743114945,
+    "500": -0.08909153193929671
+   },
+   "r_s": 0.3054533643213256,
+   "r_v": 0.3167690320356992,
+   "saving_per_query": -7.15492465654945e-05,
+   "saving_percent": -21.769602391746737,
+   "setup_cost": 0.05331690865654946,
+   "t_hat": 0.7310591119927474,
+   "unit": "usd"
+  },
+  "qwen/qwen3-32b|triviaqa": {
+   "accept_rate": 0.326,
+   "break_even_volume": null,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 1.03432e-05,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.003315799873348236,
+    "1000": -0.012087109303415298,
+    "10000": -0.09980020360408594,
+    "500": -0.007214159620044709
+   },
+   "r_s": 0.06091145552064934,
+   "r_v": 1.2026142779797355,
+   "saving_per_query": -9.745899366741182e-06,
+   "saving_percent": -94.22518530765316,
+   "setup_cost": 0.002341209936674118,
+   "t_hat": 0.9820137958745644,
+   "unit": "usd"
+  },
+  "qwen/qwen3-next-80b-a3b-instruct|code": {
+   "accept_rate": 0.47,
+   "break_even_volume": 722.1764322138602,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.0003067345,
+   "n": 200,
+   "net_saving_at_horizons": {
+    "100": -0.030444498230354687,
+    "1000": 0.01359453473304921,
+    "10000": 0.4539848643670882,
+    "500": -0.010871594691064065
+   },
+   "r_s": 0.05401655552855467,
+   "r_v": 0.0980457040209041,
+   "saving_per_query": 4.893225884822655e-05,
+   "saving_percent": 15.952642708344365,
+   "setup_cost": 0.03533772411517734,
+   "t_hat": 0.9999151889640173,
+   "unit": "usd"
+  },
+  "qwen/qwen3-next-80b-a3b-instruct|gsm8k": {
+   "accept_rate": 1.0,
+   "break_even_volume": 140.61737254606732,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.00034148299999999996,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.011528795350379949,
+    "1000": 0.24392632557291022,
+    "10000": 2.798477534805812,
+    "500": 0.10200681394886012
+   },
+   "r_s": 0.04867702565544909,
+   "r_v": 0.12012779552715659,
+   "saving_per_query": 0.0002838390232481002,
+   "saving_percent": 83.11951788173943,
+   "setup_cost": 0.03991269767518997,
+   "t_hat": 3.4663273138316963e-07,
+   "unit": "usd"
+  },
+  "qwen/qwen3-next-80b-a3b-instruct|math": {
+   "accept_rate": 0.716,
+   "break_even_volume": 358.34472838834034,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 0.0012854578,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.10530247731309891,
+    "1000": 0.26154158477795597,
+    "10000": 3.9299822056885043,
+    "500": 0.057739328060703254
+   },
+   "r_s": 0.07809831374121695,
+   "r_v": 0.05817336049460355,
+   "saving_per_query": 0.0004076045134345054,
+   "saving_percent": 31.708898840125702,
+   "setup_cost": 0.14606292865654946,
+   "t_hat": 0.679178816077172,
+   "unit": "usd"
+  },
+  "qwen/qwen3-next-80b-a3b-instruct|triviaqa": {
+   "accept_rate": 0.336,
+   "break_even_volume": null,
+   "cost_basis": "logged component replay",
+   "epsilon": 0.05,
+   "mean_cost_large": 1.3694200000000002e-05,
+   "n": 500,
+   "net_saving_at_horizons": {
+    "100": -0.0029016438733482364,
+    "1000": -0.007755361303415299,
+    "10000": -0.05629253560408592,
+    "500": -0.005058851620044708
+   },
+   "r_s": 0.046006292207005896,
+   "r_v": 0.6790612083947949,
+   "saving_per_query": -5.39301936674118e-06,
+   "saving_percent": -39.38177744403601,
+   "setup_cost": 0.0023623419366741185,
+   "t_hat": 0.9999993524053606,
+   "unit": "usd"
+  }
+ },
+ "settings": {
+  "baselines": [
+   "large_alone",
+   "small_only_cascade",
+   "speculative_decoding"
+  ],
+  "calibration_sizes": [
+   100,
+   500
+  ],
+  "cost_unit": "usd",
+  "delta": 0.1,
+  "epsilons": [
+   0.03,
+   0.05,
+   0.1
+  ],
+  "fidelity_targets": [
+   0.03,
+   0.05,
+   0.1
+  ],
+  "margin_pp": 2.0,
+  "n0_pilot": 50,
+  "pilot_is_subset_of_calibration": true,
+  "price_snapshot": "runs/market_map/prices_snapshot_2026-11-16.json",
+  "price_snapshot_date": "2026-11-16",
+  "primary_epsilon": 0.05,
+  "prospective_spec": "preregistration/advisor-revision/SPEC_DRAFT.md",
+  "rent_usd_per_hour": 0.09,
+  "small_api_model": "mistralai/mistral-small-3.2-24b-instruct",
+  "traffic_horizons": [
+   100,
+   500,
+   1000,
+   10000
+  ]
+ },
+ "written_at": "2026-11-25 23:16:17",
+ "written_at_unix": 1795635977.5180185
+}

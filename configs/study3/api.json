@@ -1,0 +1,59 @@
+{
+ "_note": "Study 3 API configuration (copied into the run folder as config_code.json at the first API stage and used from then on). Prices: USD per 1M tokens (input / output) of ONE pinned OpenRouter provider endpoint per model, list prices without discounts or caching. The Study 2 endpoints and prices were filled in; before the freeze every price was checked on OpenRouter for the pinned endpoint (the Study 2 values are kept in prices_study2) and the date was written into prices_verified_on. No API key belongs in this file: it is read from OPENROUTER_API_KEY.",
+ "provider": "OpenRouter",
+ "api_base": "https://openrouter.ai/api/v1",
+ "prices_verified_on": "2026-11-16",
+ "RENT_USD_PER_HOUR": 0.09,
+ "MAX_USD": 15,
+ "models": {
+  "L1": {
+   "id": "qwen/qwen3-235b-a22b-2507"
+  },
+  "L2": {
+   "id": "meta-llama/llama-3.3-70b-instruct"
+  },
+  "L5": {
+   "id": "qwen/qwen3-next-80b-a3b-instruct"
+  }
+ },
+ "prices": {
+  "qwen/qwen3-235b-a22b-2507": {
+   "provider": "Parasail",
+   "provider_tag": "parasail/fp8",
+   "quantization": "fp8",
+   "in": 0.14,
+   "out": 0.8
+  },
+  "meta-llama/llama-3.3-70b-instruct": {
+   "provider": "AkashML",
+   "provider_tag": "akashml/fp8",
+   "quantization": "fp8",
+   "in": 0.2,
+   "out": 0.52
+  },
+  "qwen/qwen3-next-80b-a3b-instruct": {
+   "provider": "Parasail",
+   "provider_tag": "parasail/fp8",
+   "quantization": "fp8",
+   "in": 0.1,
+   "out": 1.1
+  }
+ },
+ "prices_study2": {
+  "verified_on": "2026-11-12",
+  "prices": {
+   "qwen/qwen3-235b-a22b-2507": {
+    "in": 0.14,
+    "out": 0.8
+   },
+   "meta-llama/llama-3.3-70b-instruct": {
+    "in": 0.2,
+    "out": 0.52
+   },
+   "qwen/qwen3-next-80b-a3b-instruct": {
+    "in": 0.1,
+    "out": 1.1
+   }
+  }
+ }
+}

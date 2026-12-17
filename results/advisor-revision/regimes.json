@@ -1,0 +1,1152 @@
+{
+ "api_dollar_regime": [
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "gsm8k",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.07398315999999995,
+   "G_usd_billed": 0.07307115999999991,
+   "G_usd_repriced_snapshot": 0.12434017,
+   "V_usd_list": 0.040894800000000016,
+   "V_usd_billed": 0.03889000000000003,
+   "V_usd_repriced_snapshot": 0.14460853999999998,
+   "G_latency_s": 3235.712368249893,
+   "V_latency_s": 598.4978604316711,
+   "G_prompt_tokens": 53384,
+   "G_completion_tokens": 121743,
+   "V_prompt_tokens": 203174,
+   "V_completion_tokens": 500,
+   "alpha": 1.0,
+   "r_s_local": 0.11233892112677883,
+   "r_v": 0.5527582222765288,
+   "small_model_as_api_usd_per_q": 9.703719999999999e-05,
+   "sd_eligible": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "math",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.16417808000000003,
+   "G_usd_billed": 0.16316847999999998,
+   "G_usd_repriced_snapshot": 0.24925828,
+   "V_usd_list": 0.07361839999999996,
+   "V_usd_billed": 0.07239120000000009,
+   "V_usd_repriced_snapshot": 0.26077732,
+   "G_latency_s": 10787.593675613403,
+   "V_latency_s": 667.2371468544006,
+   "G_prompt_tokens": 57429,
+   "G_completion_tokens": 293639,
+   "V_prompt_tokens": 366792,
+   "V_completion_tokens": 500,
+   "alpha": 0.556,
+   "r_s_local": 0.3057414441851632,
+   "r_v": 0.4484057798702482,
+   "small_model_as_api_usd_per_q": 0.00019670699999999996,
+   "sd_eligible": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "triviaqa",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.009388119999999998,
+   "G_usd_billed": 0.006988119999999998,
+   "G_usd_repriced_snapshot": 0.02886221,
+   "V_usd_list": 0.011084200000000008,
+   "V_usd_billed": 0.008273000000000004,
+   "V_usd_repriced_snapshot": 0.03878091,
+   "G_latency_s": 719.9549579620361,
+   "V_latency_s": 663.8478348255157,
+   "G_prompt_tokens": 36720,
+   "G_completion_tokens": 3931,
+   "V_prompt_tokens": 54121,
+   "V_completion_tokens": 500,
+   "alpha": 0.302,
+   "r_s_local": 0.0335540750832531,
+   "r_v": 1.180662369036612,
+   "small_model_as_api_usd_per_q": 8.866800000000001e-06,
+   "sd_eligible": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "gsm8k",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.13812545000000004,
+   "G_usd_billed": 0.13812545000000004,
+   "G_usd_repriced_snapshot": 0.13812544999999998,
+   "V_usd_list": 0.06575119999999998,
+   "V_usd_billed": 0.06478063999999992,
+   "V_usd_repriced_snapshot": 0.0657512,
+   "G_latency_s": 2059.8135097026825,
+   "V_latency_s": 555.4695906639099,
+   "G_prompt_tokens": 41287,
+   "G_completion_tokens": 123675,
+   "V_prompt_tokens": 186432,
+   "V_completion_tokens": 500,
+   "alpha": 1.0,
+   "r_s_local": 0.06017130352118209,
+   "r_v": 0.4760252364788678,
+   "small_model_as_api_usd_per_q": 9.703719999999999e-05,
+   "sd_eligible": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "math",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.3251979499999999,
+   "G_usd_billed": 0.3251921899999999,
+   "G_usd_repriced_snapshot": 0.32519794999999996,
+   "V_usd_list": 0.11778640000000012,
+   "V_usd_billed": 0.11768560000000015,
+   "V_usd_repriced_snapshot": 0.1177864,
+   "G_latency_s": 4558.472587823868,
+   "V_latency_s": 574.9620323181152,
+   "G_prompt_tokens": 44237,
+   "G_completion_tokens": 309715,
+   "V_prompt_tokens": 335104,
+   "V_completion_tokens": 500,
+   "alpha": 0.652,
+   "r_s_local": 0.15435534966547995,
+   "r_v": 0.3621990852033355,
+   "small_model_as_api_usd_per_q": 0.00019670699999999996,
+   "sd_eligible": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "triviaqa",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.012414399999999983,
+   "G_usd_billed": 0.010971519999999981,
+   "G_usd_repriced_snapshot": 0.012414399999999999,
+   "V_usd_list": 0.015001549999999978,
+   "V_usd_billed": 0.012326029999999995,
+   "V_usd_repriced_snapshot": 0.01500155,
+   "G_latency_s": 599.8664014339447,
+   "V_latency_s": 537.016321182251,
+   "G_prompt_tokens": 24164,
+   "G_completion_tokens": 3957,
+   "V_prompt_tokens": 41433,
+   "V_completion_tokens": 500,
+   "alpha": 0.292,
+   "r_s_local": 0.025374539516254523,
+   "r_v": 1.2083991171542725,
+   "small_model_as_api_usd_per_q": 8.866800000000001e-06,
+   "sd_eligible": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "gsm8k",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.12454085999999995,
+   "G_usd_billed": 0.12454085999999992,
+   "G_usd_repriced_snapshot": 0.12454086,
+   "V_usd_list": 0.02834511999999998,
+   "V_usd_billed": 0.027846879999999973,
+   "V_usd_repriced_snapshot": 0.02834512,
+   "G_latency_s": 3701.7690863609314,
+   "V_latency_s": 550.430018901825,
+   "G_prompt_tokens": 41069,
+   "G_completion_tokens": 148489,
+   "V_prompt_tokens": 199608,
+   "V_completion_tokens": 500,
+   "alpha": 0.996,
+   "r_s_local": 0.06673463131658042,
+   "r_v": 0.2275969509123351,
+   "small_model_as_api_usd_per_q": 9.703719999999999e-05,
+   "sd_eligible": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "math",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.52983252,
+   "G_usd_billed": 0.52982964,
+   "G_usd_repriced_snapshot": 0.52983252,
+   "V_usd_list": 0.051975580000000035,
+   "V_usd_billed": 0.05196118000000004,
+   "V_usd_repriced_snapshot": 0.05197558,
+   "G_latency_s": 17353.364505767822,
+   "V_latency_s": 561.1984057426453,
+   "G_prompt_tokens": 45078,
+   "G_completion_tokens": 654402,
+   "V_prompt_tokens": 368397,
+   "V_completion_tokens": 500,
+   "alpha": 0.666,
+   "r_s_local": 0.09473945329506625,
+   "r_v": 0.09809813108489454,
+   "small_model_as_api_usd_per_q": 0.00019670699999999996,
+   "sd_eligible": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "triviaqa",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.006484400000000007,
+   "G_usd_billed": 0.005764400000000001,
+   "G_usd_repriced_snapshot": 0.0064843999999999995,
+   "V_usd_list": 0.0061394399999999865,
+   "V_usd_billed": 0.00518328,
+   "V_usd_repriced_snapshot": 0.00613944,
+   "G_latency_s": 591.4569747447968,
+   "V_latency_s": 523.1481323242188,
+   "G_prompt_tokens": 23580,
+   "G_completion_tokens": 3979,
+   "V_prompt_tokens": 40996,
+   "V_completion_tokens": 500,
+   "alpha": 0.386,
+   "r_s_local": 0.04857961929717323,
+   "r_v": 0.9468015545000309,
+   "small_model_as_api_usd_per_q": 8.866800000000001e-06,
+   "sd_eligible": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "gsm8k",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.062050860000000034,
+   "G_usd_billed": 0.062050860000000034,
+   "G_usd_repriced_snapshot": 0.04266036,
+   "V_usd_list": 0.028425120000000016,
+   "V_usd_billed": 0.028290719999999995,
+   "V_usd_repriced_snapshot": 0.01626864,
+   "G_latency_s": 6635.677033901215,
+   "V_latency_s": 664.5554311275482,
+   "G_prompt_tokens": 43069,
+   "G_completion_tokens": 140053,
+   "V_prompt_tokens": 201608,
+   "V_completion_tokens": 500,
+   "alpha": 1.0,
+   "r_s_local": 0.1339415501404793,
+   "r_v": 0.4580938926551542,
+   "small_model_as_api_usd_per_q": 9.703719999999999e-05,
+   "sd_eligible": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "math",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.16433292,
+   "G_usd_billed": 0.16433292,
+   "G_usd_repriced_snapshot": 0.11418564,
+   "V_usd_list": 0.05205557999999998,
+   "V_usd_billed": 0.05196917999999998,
+   "V_usd_repriced_snapshot": 0.02977176,
+   "G_latency_s": 11914.893246889114,
+   "V_latency_s": 688.8318741321564,
+   "G_prompt_tokens": 47078,
+   "G_completion_tokens": 394355,
+   "V_prompt_tokens": 370397,
+   "V_completion_tokens": 500,
+   "alpha": 0.616,
+   "r_s_local": 0.3054533643213256,
+   "r_v": 0.3167690320356992,
+   "small_model_as_api_usd_per_q": 0.00019670699999999996,
+   "sd_eligible": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "triviaqa",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.005171600000000001,
+   "G_usd_billed": 0.0051716,
+   "G_usd_repriced_snapshot": 0.0031596799999999998,
+   "V_usd_list": 0.006219439999999997,
+   "V_usd_billed": 0.006203439999999997,
+   "V_usd_repriced_snapshot": 0.00357968,
+   "G_latency_s": 632.483814239502,
+   "V_latency_s": 912.8525876998901,
+   "G_prompt_tokens": 25580,
+   "G_completion_tokens": 3976,
+   "V_prompt_tokens": 42996,
+   "V_completion_tokens": 500,
+   "alpha": 0.326,
+   "r_s_local": 0.06091145552064934,
+   "r_v": 1.2026142779797355,
+   "small_model_as_api_usd_per_q": 8.866800000000001e-06,
+   "sd_eligible": false
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "gsm8k",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.17074150000000016,
+   "G_usd_billed": 0.17074150000000016,
+   "G_usd_repriced_snapshot": 0.17033081000000003,
+   "V_usd_list": 0.02051079999999999,
+   "V_usd_billed": 0.020510799999999985,
+   "V_usd_repriced_snapshot": 0.01851472,
+   "G_latency_s": 1868.6978116035461,
+   "V_latency_s": 547.3253748416901,
+   "G_prompt_tokens": 41069,
+   "G_completion_tokens": 151486,
+   "V_prompt_tokens": 199608,
+   "V_completion_tokens": 500,
+   "alpha": 1.0,
+   "r_s_local": 0.04867702565544909,
+   "r_v": 0.12012779552715659,
+   "small_model_as_api_usd_per_q": 9.703719999999999e-05,
+   "sd_eligible": false
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "math",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.6427289,
+   "G_usd_billed": 0.6427289,
+   "G_usd_repriced_snapshot": 0.64227812,
+   "V_usd_list": 0.0373897,
+   "V_usd_billed": 0.03735706,
+   "V_usd_repriced_snapshot": 0.03370573,
+   "G_latency_s": 5758.9454481601715,
+   "V_latency_s": 855.1669766902924,
+   "G_prompt_tokens": 45078,
+   "G_completion_tokens": 580201,
+   "V_prompt_tokens": 368397,
+   "V_completion_tokens": 500,
+   "alpha": 0.716,
+   "r_s_local": 0.07809831374121695,
+   "r_v": 0.05817336049460355,
+   "small_model_as_api_usd_per_q": 0.00019670699999999996,
+   "sd_eligible": false
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "triviaqa",
+   "split": "cal",
+   "n": 500,
+   "G_usd_list": 0.0068470999999999905,
+   "G_usd_billed": 0.00684709999999999,
+   "G_usd_repriced_snapshot": 0.0066113000000000005,
+   "V_usd_list": 0.0046496000000000055,
+   "V_usd_billed": 0.0046496000000000055,
+   "V_usd_repriced_snapshot": 0.00423964,
+   "G_latency_s": 766.7345886230469,
+   "V_latency_s": 765.8199293613434,
+   "G_prompt_tokens": 23580,
+   "G_completion_tokens": 4081,
+   "V_prompt_tokens": 40996,
+   "V_completion_tokens": 500,
+   "alpha": 0.336,
+   "r_s_local": 0.046006292207005896,
+   "r_v": 0.6790612083947949,
+   "small_model_as_api_usd_per_q": 8.866800000000001e-06,
+   "sd_eligible": false
+  }
+ ],
+ "api_dollar_detail": [
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "gsm8k",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 53384,
+     "completion_tokens": 121743,
+     "usd_list": 0.07398315999999995,
+     "usd_billed": 0.07307115999999991,
+     "latency_s": 3235.712368249893
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 203174,
+     "completion_tokens": 500,
+     "usd_list": 0.040894800000000016,
+     "usd_billed": 0.03889000000000003,
+     "latency_s": 598.4978604316711
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 52384,
+     "completion_tokens": 3614,
+     "usd_list": 0.012356079999999995,
+     "usd_billed": 0.009960879999999988,
+     "latency_s": 570.4345123767853
+    }
+   },
+   "repriced": {
+    "G": 0.12434017,
+    "V": 0.14460853999999998,
+    "S": 0.03975858
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 9.703719999999999e-05,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "math",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 57429,
+     "completion_tokens": 293639,
+     "usd_list": 0.16417808000000003,
+     "usd_billed": 0.16316847999999998,
+     "latency_s": 10787.593675613403
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 366792,
+     "completion_tokens": 500,
+     "usd_list": 0.07361839999999996,
+     "usd_billed": 0.07239120000000009,
+     "latency_s": 667.2371468544006
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 56429,
+     "completion_tokens": 6120,
+     "usd_list": 0.0144682,
+     "usd_billed": 0.012785000000000006,
+     "latency_s": 815.1333405971527
+    }
+   },
+   "repriced": {
+    "G": 0.24925828,
+    "V": 0.26077732,
+    "S": 0.04440979
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 0.00019670699999999996,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "triviaqa",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 36720,
+     "completion_tokens": 3931,
+     "usd_list": 0.009388119999999998,
+     "usd_billed": 0.006988119999999998,
+     "latency_s": 719.9549579620361
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 54121,
+     "completion_tokens": 500,
+     "usd_list": 0.011084200000000008,
+     "usd_billed": 0.008273000000000004,
+     "latency_s": 663.8478348255157
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 36720,
+     "completion_tokens": 3933,
+     "usd_list": 0.009389159999999999,
+     "usd_billed": 0.006577959999999999,
+     "latency_s": 728.6953821182251
+    }
+   },
+   "repriced": {
+    "G": 0.02886221,
+    "V": 0.03878091,
+    "S": 0.028863629999999998
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 8.866800000000001e-06,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "gsm8k",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 41287,
+     "completion_tokens": 123675,
+     "usd_list": 0.13812545000000004,
+     "usd_billed": 0.13812545000000004,
+     "latency_s": 2059.8135097026825
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 186432,
+     "completion_tokens": 500,
+     "usd_list": 0.06575119999999998,
+     "usd_billed": 0.06478063999999992,
+     "latency_s": 555.4695906639099
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 39787,
+     "completion_tokens": 10014,
+     "usd_list": 0.02393944999999998,
+     "usd_billed": 0.021405049999999995,
+     "latency_s": 664.2869672775269
+    }
+   },
+   "repriced": {
+    "G": 0.13812544999999998,
+    "V": 0.0657512,
+    "S": 0.02393945
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 9.703719999999999e-05,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "math",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 44237,
+     "completion_tokens": 309715,
+     "usd_list": 0.3251979499999999,
+     "usd_billed": 0.3251921899999999,
+     "latency_s": 4558.472587823868
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 335104,
+     "completion_tokens": 500,
+     "usd_list": 0.11778640000000012,
+     "usd_billed": 0.11768560000000015,
+     "latency_s": 574.9620323181152
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 42737,
+     "completion_tokens": 12383,
+     "usd_list": 0.027340950000000006,
+     "usd_billed": 0.025336469999999986,
+     "latency_s": 697.9726779460907
+    }
+   },
+   "repriced": {
+    "G": 0.32519794999999996,
+    "V": 0.1177864,
+    "S": 0.02734095
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 0.00019670699999999996,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "triviaqa",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 24164,
+     "completion_tokens": 3957,
+     "usd_list": 0.012414399999999983,
+     "usd_billed": 0.010971519999999981,
+     "latency_s": 599.8664014339447
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 41433,
+     "completion_tokens": 500,
+     "usd_list": 0.015001549999999978,
+     "usd_billed": 0.012326029999999995,
+     "latency_s": 537.016321182251
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 24164,
+     "completion_tokens": 3842,
+     "usd_list": 0.012299399999999983,
+     "usd_billed": 0.009718919999999982,
+     "latency_s": 591.0834765434265
+    }
+   },
+   "repriced": {
+    "G": 0.012414399999999999,
+    "V": 0.01500155,
+    "S": 0.0122994
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 8.866800000000001e-06,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "gsm8k",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 41069,
+     "completion_tokens": 148489,
+     "usd_list": 0.12454085999999995,
+     "usd_billed": 0.12454085999999992,
+     "latency_s": 3701.7690863609314
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 199608,
+     "completion_tokens": 500,
+     "usd_list": 0.02834511999999998,
+     "usd_billed": 0.027846879999999973,
+     "latency_s": 550.430018901825
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 40069,
+     "completion_tokens": 4606,
+     "usd_list": 0.009294460000000001,
+     "usd_billed": 0.008452060000000004,
+     "latency_s": 607.2164232730865
+    }
+   },
+   "repriced": {
+    "G": 0.12454086,
+    "V": 0.02834512,
+    "S": 0.009294460000000001
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 9.703719999999999e-05,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "math",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 45078,
+     "completion_tokens": 654402,
+     "usd_list": 0.52983252,
+     "usd_billed": 0.52982964,
+     "latency_s": 17353.364505767822
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 368397,
+     "completion_tokens": 500,
+     "usd_list": 0.051975580000000035,
+     "usd_billed": 0.05196118000000004,
+     "latency_s": 561.1984057426453
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 44078,
+     "completion_tokens": 6821,
+     "usd_list": 0.011627719999999996,
+     "usd_billed": 0.010948039999999996,
+     "latency_s": 629.2579979896545
+    }
+   },
+   "repriced": {
+    "G": 0.52983252,
+    "V": 0.05197558,
+    "S": 0.011627720000000001
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 0.00019670699999999996,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "triviaqa",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 23580,
+     "completion_tokens": 3979,
+     "usd_list": 0.006484400000000007,
+     "usd_billed": 0.005764400000000001,
+     "latency_s": 591.4569747447968
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 40996,
+     "completion_tokens": 500,
+     "usd_list": 0.0061394399999999865,
+     "usd_billed": 0.00518328,
+     "latency_s": 523.1481323242188
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 23580,
+     "completion_tokens": 3972,
+     "usd_list": 0.0064788000000000085,
+     "usd_billed": 0.0054261600000000045,
+     "latency_s": 602.7566983699799
+    }
+   },
+   "repriced": {
+    "G": 0.0064843999999999995,
+    "V": 0.00613944,
+    "S": 0.0064788
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 8.866800000000001e-06,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "gsm8k",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 43069,
+     "completion_tokens": 140053,
+     "usd_list": 0.062050860000000034,
+     "usd_billed": 0.062050860000000034,
+     "latency_s": 6635.677033901215
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 201608,
+     "completion_tokens": 500,
+     "usd_list": 0.028425120000000016,
+     "usd_billed": 0.028290719999999995,
+     "latency_s": 664.5554311275482
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 42069,
+     "completion_tokens": 4724,
+     "usd_list": 0.007779260000000001,
+     "usd_billed": 0.007616060000000003,
+     "latency_s": 654.5011270046234
+    }
+   },
+   "repriced": {
+    "G": 0.04266036,
+    "V": 0.01626864,
+    "S": 0.00468824
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 9.703719999999999e-05,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "math",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 47078,
+     "completion_tokens": 394355,
+     "usd_list": 0.16433292,
+     "usd_billed": 0.16433292,
+     "latency_s": 11914.893246889114
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 370397,
+     "completion_tokens": 500,
+     "usd_list": 0.05205557999999998,
+     "usd_billed": 0.05196917999999998,
+     "latency_s": 688.8318741321564
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 46078,
+     "completion_tokens": 7832,
+     "usd_list": 0.009583720000000004,
+     "usd_billed": 0.009391720000000003,
+     "latency_s": 773.7194592952728
+    }
+   },
+   "repriced": {
+    "G": 0.11418564,
+    "V": 0.02977176,
+    "S": 0.0058792
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 0.00019670699999999996,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "triviaqa",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 25580,
+     "completion_tokens": 3976,
+     "usd_list": 0.005171600000000001,
+     "usd_billed": 0.0051716,
+     "latency_s": 632.483814239502
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 42996,
+     "completion_tokens": 500,
+     "usd_list": 0.006219439999999997,
+     "usd_billed": 0.006203439999999997,
+     "latency_s": 912.8525876998901
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 25580,
+     "completion_tokens": 3974,
+     "usd_list": 0.005170800000000001,
+     "usd_billed": 0.005145200000000001,
+     "latency_s": 1074.8207211494446
+    }
+   },
+   "repriced": {
+    "G": 0.0031596799999999998,
+    "V": 0.00357968,
+    "S": 0.0031591199999999996
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 8.866800000000001e-06,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "gsm8k",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 41069,
+     "completion_tokens": 151486,
+     "usd_list": 0.17074150000000016,
+     "usd_billed": 0.17074150000000016,
+     "latency_s": 1868.6978116035461
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 199608,
+     "completion_tokens": 500,
+     "usd_list": 0.02051079999999999,
+     "usd_billed": 0.020510799999999985,
+     "latency_s": 547.3253748416901
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 40069,
+     "completion_tokens": 4079,
+     "usd_list": 0.008493799999999996,
+     "usd_billed": 0.008493799999999996,
+     "latency_s": 538.6933846473694
+    }
+   },
+   "repriced": {
+    "G": 0.17033081000000003,
+    "V": 0.01851472,
+    "S": 0.00809311
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 9.703719999999999e-05,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "math",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 45078,
+     "completion_tokens": 580201,
+     "usd_list": 0.6427289,
+     "usd_billed": 0.6427289,
+     "latency_s": 5758.9454481601715
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 368397,
+     "completion_tokens": 500,
+     "usd_list": 0.0373897,
+     "usd_billed": 0.03735706,
+     "latency_s": 855.1669766902924
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 44078,
+     "completion_tokens": 7632,
+     "usd_list": 0.012802999999999978,
+     "usd_billed": 0.012786679999999977,
+     "latency_s": 825.42325091362
+    }
+   },
+   "repriced": {
+    "G": 0.64227812,
+    "V": 0.03370573,
+    "S": 0.01236222
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 0.00019670699999999996,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "triviaqa",
+   "replay": {
+    "G": {
+     "role": "teacher_generation",
+     "n_calls": 500,
+     "prompt_tokens": 23580,
+     "completion_tokens": 4081,
+     "usd_list": 0.0068470999999999905,
+     "usd_billed": 0.00684709999999999,
+     "latency_s": 766.7345886230469
+    },
+    "V": {
+     "role": "teacher_verification",
+     "n_calls": 500,
+     "prompt_tokens": 40996,
+     "completion_tokens": 500,
+     "usd_list": 0.0046496000000000055,
+     "usd_billed": 0.0046496000000000055,
+     "latency_s": 765.8199293613434
+    },
+    "S": {
+     "role": "teacher_short_answer",
+     "n_calls": 500,
+     "prompt_tokens": 23580,
+     "completion_tokens": 3990,
+     "usd_list": 0.0067469999999999935,
+     "usd_billed": 0.006746999999999993,
+     "latency_s": 831.670657157898
+    }
+   },
+   "repriced": {
+    "G": 0.0066113000000000005,
+    "V": 0.00423964,
+    "S": 0.0065112
+   },
+   "small_model_as_api": {
+    "per_question_usd_mean": 8.866800000000001e-06,
+    "p_in": 1e-07,
+    "p_out": 3e-07,
+    "note": "measured token counts of the local small model; only the tariff changes"
+   },
+   "sd": {
+    "eligible": false,
+    "reason": "the API customer cannot run a draft model next to the teacher",
+    "note": "does not imply that the provider does not use speculative decoding internally"
+   }
+  }
+ ],
+ "cross_tokenizer": [
+  {
+   "small_model": "Qwen2.5-7B (local)",
+   "small_model_kind": "local",
+   "teacher": "meta-llama/llama-3.3-70b-instruct",
+   "teacher_kind": "api",
+   "dataset": "gsm8k",
+   "tokenizers_differ": true,
+   "sd_eligible": {
+    "eligible": false,
+    "reason": "draft and teacher use different tokenizers; speculative decoding needs a shared vocabulary",
+    "note": "different tokenizers do not rule out every form of speculative decoding"
+   },
+   "thresholds": {
+    "0.03": 0.731058598386637,
+    "0.05": 4.450852628291624e-07,
+    "0.1": 4.450852628291624e-07
+   },
+   "accept_rate_cal": 1.0,
+   "n_cal": 500,
+   "agreement_cal": 0.964,
+   "note": "hybrid evidence only: the small model is local, so this overlaps the API regime"
+  },
+  {
+   "small_model": "Qwen2.5-7B (local)",
+   "small_model_kind": "local",
+   "teacher": "meta-llama/llama-4-maverick",
+   "teacher_kind": "api",
+   "dataset": "gsm8k",
+   "tokenizers_differ": true,
+   "sd_eligible": {
+    "eligible": false,
+    "reason": "draft and teacher use different tokenizers; speculative decoding needs a shared vocabulary",
+    "note": "different tokenizers do not rule out every form of speculative decoding"
+   },
+   "thresholds": {
+    "0.03": 3.7266393952486545e-06,
+    "0.05": 4.658883365547568e-15,
+    "0.1": 4.658883365547568e-15
+   },
+   "accept_rate_cal": 1.0,
+   "n_cal": 500,
+   "agreement_cal": 0.968,
+   "note": "hybrid evidence only: the small model is local, so this overlaps the API regime"
+  }
+ ],
+ "uad": {
+  "transformers": "4.51.3",
+  "classic_sd_possible": false,
+  "cross_tokenizer_assisted_generation": true,
+  "assistant_tokenizer_argument": true,
+  "measured": false,
+  "detail": "the installed transformers has the cross-tokenizer candidate generator and its token translator: assisted generation across tokenizers is implemented. Whether it beats the teacher's own greedy decoding is unmeasured here (N/A) until the aligned comparison of the run plan exists.",
+  "sources": [
+   "/home/dili/Desktop/FINAL_CHANCE/vte-cascade-advisor-revision/.venv/lib/python3.11/site-packages/transformers/generation/candidate_generator.py",
+   "/home/dili/Desktop/FINAL_CHANCE/vte-cascade-advisor-revision/.venv/lib/python3.11/site-packages/transformers/generation/utils.py"
+  ]
+ },
+ "cross_tokenizer_collector": "scripts/collect_cross_tokenizer.py (not run: needs an approved GPU run)",
+ "price_snapshot": "runs/market_map/prices_snapshot_2026-11-16.json",
+ "price_snapshot_date": "2026-11-16",
+ "sd_eligibility_api": {
+  "eligible": false,
+  "reason": "the API customer cannot run a draft model next to the teacher",
+  "note": "does not imply that the provider does not use speculative decoding internally"
+ }
+}

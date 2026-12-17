@@ -1,0 +1,10 @@
+{
+ "source": "Earlier Kaggle T4 gate (Qwen2.5-0.5B -> Qwen2.5-7B AWQ, GSM8K train pool), as read by the round-1 analysis from its results table. Informational only (round-1 results.md section 11).",
+ "values": {
+  "AUROC VtE": 0.92,
+  "AUROC Small": 0.836,
+  "T_s/T_l": 0.149,
+  "T_v/T_l": 0.054,
+  "T_sd/T_l": 0.351
+ }
+}

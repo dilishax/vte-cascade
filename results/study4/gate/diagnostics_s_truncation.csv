@@ -1,0 +1,13 @@
+block,cell,n,s_parsed,s_trunc,s_out_mean,short_acc,raw_D9
+router_train,math|T1,200,132,68,16.88,0.37,0.645
+router_train,math|T2,200,7,193,31.25,0.025,0.975
+router_train,math|T4,200,151,48,16.49,0.29,0.725
+router_train,mmlu_pro|T1,200,177,23,9.875,0.65,0.33
+router_train,mmlu_pro|T2,200,182,17,8.865,0.58,0.43
+router_train,mmlu_pro|T4,200,200,0,7.0,0.565,0.54
+gate,math|T1,200,135,65,16.675,0.39,0.625
+gate,math|T2,200,8,191,31.02,0.025,0.975
+gate,math|T4,200,150,51,17.13,0.355,0.655
+gate,mmlu_pro|T1,200,175,25,10.125,0.66,0.33
+gate,mmlu_pro|T2,200,176,17,8.885,0.555,0.43
+gate,mmlu_pro|T4,200,200,0,7.21,0.565,0.525

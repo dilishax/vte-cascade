@@ -1,0 +1,156 @@
+{
+ "artifacts": [
+  {
+   "artifact": "study2 small outputs",
+   "path": "runs/study2/small",
+   "exists": true,
+   "sha256": null
+  },
+  {
+   "artifact": "study2 api cache",
+   "path": "runs/study2/api",
+   "exists": true,
+   "sha256": null
+  },
+  {
+   "artifact": "study2 config",
+   "path": "runs/study2/config_C.json",
+   "exists": true,
+   "sha256": "491a4e71ec66fba2d570b0c59c8b91487e19edf009b993ed25952d1aefa9d80e"
+  },
+  {
+   "artifact": "study1 round 1",
+   "path": "runs/study1/round1",
+   "exists": true,
+   "sha256": null
+  },
+  {
+   "artifact": "study1 round 2",
+   "path": "runs/study1/round2",
+   "exists": true,
+   "sha256": null
+  },
+  {
+   "artifact": "study3 code",
+   "path": "runs/study3",
+   "exists": true,
+   "sha256": null
+  },
+  {
+   "artifact": "automix",
+   "path": "runs/automix",
+   "exists": true,
+   "sha256": null
+  },
+  {
+   "artifact": "market map",
+   "path": "runs/market_map",
+   "exists": true,
+   "sha256": null
+  },
+  {
+   "artifact": "price snapshot",
+   "path": "runs/market_map/prices_snapshot_2026-11-16.json",
+   "exists": true,
+   "sha256": "bcd70bb3703e78076446004760559714ee8b0af4c5700f2edf7210f77828f306"
+  },
+  {
+   "artifact": "config_C.json",
+   "path": "runs/study2/config_C.json",
+   "exists": true,
+   "sha256": "491a4e71ec66fba2d570b0c59c8b91487e19edf009b993ed25952d1aefa9d80e"
+  },
+  {
+   "artifact": "models_resolved.json",
+   "path": "runs/study2/models_resolved.json",
+   "exists": true,
+   "sha256": "38977afd7771622dce1b3494f59862db0a4390c07f85c519356a06bded4133e2"
+  },
+  {
+   "artifact": "predictions_C.json",
+   "path": "runs/study2/predictions_C.json",
+   "exists": true,
+   "sha256": "714bfa7b7977659248f7fd24df5e74957d6c994a8e64ecab5c5d37b45330374c"
+  },
+  {
+   "artifact": "predictions_C_L5.json",
+   "path": "runs/study2/predictions_C_L5.json",
+   "exists": true,
+   "sha256": "32586f9279c4457284802636fe40375d3397d2d37ed15debe9d1961cb6fdefb4"
+  },
+  {
+   "artifact": "scorer.json",
+   "path": "runs/study1/round1/scorer.json",
+   "exists": true,
+   "sha256": "5904ae46a6eed240649e3cd0da5fa1022202ea993b52cf611ff63e5e0e15d155"
+  },
+  {
+   "artifact": "scorer.json",
+   "path": "runs/study1/round2/scorer.json",
+   "exists": true,
+   "sha256": "3a68b5a7b72f5bbdb47af1e9db998ae13f6c055c650e43d7e1378c958561a232"
+  },
+  {
+   "artifact": "kstar.json",
+   "path": "runs/study1/round2/kstar.json",
+   "exists": true,
+   "sha256": "780bd1a03df625b62ef08beb361e9960500f53ede7ebf5394a5ccd7094fa4d59"
+  },
+  {
+   "artifact": "config_code.json",
+   "path": "runs/study3/config_code.json",
+   "exists": true,
+   "sha256": "8b1c12715d57a6a761adae4be0e875009e365ff866df1856e905dbcda136fe6e"
+  },
+  {
+   "artifact": "predictions_code.json",
+   "path": "runs/study3/predictions_code.json",
+   "exists": true,
+   "sha256": "07f0d7ebba530f752e4b5ee961f3151881158b1765a7fbcceae389b9ba6e6d75"
+  }
+ ],
+ "cost_unit": "usd",
+ "primary_epsilon": 0.05,
+ "epsilons": [
+  0.03,
+  0.05,
+  0.1
+ ],
+ "n0_pilot": 50,
+ "traffic_horizons": [
+  100,
+  500,
+  1000,
+  10000
+ ],
+ "margin_pp": 2.0,
+ "eligible_baselines": [
+  "large_alone",
+  "small_only_cascade",
+  "speculative_decoding"
+ ],
+ "scoring_fields": {
+  "study2_primary": "V5 log-odds log P(yes) - log P(no) of the teacher's judge pass; the training-free score is its sigmoid",
+  "study2_small_only": "S1-S6 small-only features; PCA+LR router (P4)",
+  "study1_round1": "V[:, 4] = the judge's Yes probability",
+  "study1_round2": "lo / lo_case of the local judge pass",
+  "code": "V5 log-odds of the code judge pass"
+ },
+ "cost_fields": {
+  "api": "usage.prompt_tokens, usage.completion_tokens, usd_list, usd_reported, latency_s",
+  "local_small": "runs/study2/small/timing.json (greedy, sc, tf, hidden) x rent",
+  "local_gpu": "runs/study1/round*/timing_test.json (T_s, T_v, T_l) and kstar.json (SD)",
+  "code": "runs/study3/small/timing.json and the API cache of runs/study3/api"
+ },
+ "compatibility_checks": [
+  "every API call of a setting is present in the cache (a missing call raises, it is never regenerated)",
+  "the splits of every setting come from the same saved run folder and the same permutation",
+  "the score of every setting is the training-free one; the fitted logistic verifier is never used to route",
+  "the token counts of a judge score come from the same call as the answer it judges"
+ ],
+ "missing_inputs": [
+  "no GPU timing of the cross-tokenizer pair (Qwen 0.5B -> Llama 3.1 8B): blocked, needs an approved GPU run",
+  "no live end-to-end latency measurement in the API regime: only the logged per-call latency is available",
+  "the teacher's sandbox CPU time is not part of the registered code cost model"
+ ]
+}

@@ -1,0 +1,1087 @@
+{
+ "local": [
+  {
+   "regime": "local_gpu",
+   "round": "round1",
+   "split": "dev",
+   "unit": "seconds",
+   "n": 300,
+   "alpha": 0.5066666666666667,
+   "r_s": 0.191837082983122,
+   "r_v": 0.0210435656774938,
+   "t_hat": 0.9998204720384619,
+   "vte_pays_per_query": true,
+   "vte_beats_sd": false,
+   "sd_cost_ratio": 0.39860835883811996,
+   "pdf_break_even_volume": {
+    "100": 412.8449192008978,
+    "500": 2064.224596004489
+   },
+   "pdf_first_positive_volume": {
+    "100": 413,
+    "500": 2065
+   },
+   "mean_T_s_ms": 1346.116083263907,
+   "mean_T_v_ms": 147.66218171794753,
+   "mean_T_l_ms": 7016.975353937902
+  },
+  {
+   "regime": "local_gpu",
+   "round": "round1",
+   "split": "cal",
+   "unit": "seconds",
+   "n": 500,
+   "alpha": 0.466,
+   "r_s": 0.191837082983122,
+   "r_v": 0.0210435656774938,
+   "t_hat": 0.999887646715577,
+   "vte_pays_per_query": true,
+   "vte_beats_sd": false,
+   "sd_cost_ratio": 0.39860835883811996,
+   "pdf_break_even_volume": {
+    "100": 479.17341848524933,
+    "500": 2395.8670924262465
+   },
+   "pdf_first_positive_volume": {
+    "100": 480,
+    "500": 2396
+   },
+   "mean_T_s_ms": 1346.116083263907,
+   "mean_T_v_ms": 147.66218171794753,
+   "mean_T_l_ms": 7016.975353937902
+  },
+  {
+   "regime": "local_gpu",
+   "round": "round1",
+   "split": "test",
+   "unit": "seconds",
+   "n": 500,
+   "alpha": 0.476,
+   "r_s": 0.191837082983122,
+   "r_v": 0.0210435656774938,
+   "t_hat": 0.9997834559589821,
+   "vte_pays_per_query": true,
+   "vte_beats_sd": false,
+   "sd_cost_ratio": 0.39860835883811996,
+   "pdf_break_even_volume": {
+    "100": 460.962161272655,
+    "500": 2304.810806363275
+   },
+   "pdf_first_positive_volume": {
+    "100": 461,
+    "500": 2305
+   },
+   "mean_T_s_ms": 1346.116083263907,
+   "mean_T_v_ms": 147.66218171794753,
+   "mean_T_l_ms": 7016.975353937902
+  },
+  {
+   "regime": "local_gpu",
+   "round": "round2",
+   "split": "dev",
+   "unit": "seconds",
+   "n": 300,
+   "alpha": 0.20666666666666667,
+   "r_s": 0.1975424216839693,
+   "r_v": 0.02082345499257321,
+   "t_hat": 0.3557779206193991,
+   "vte_pays_per_query": false,
+   "vte_beats_sd": false,
+   "sd_cost_ratio": 0.47097149390053805,
+   "pdf_break_even_volume": {
+    "100": null,
+    "500": null
+   },
+   "pdf_first_positive_volume": {
+    "100": null,
+    "500": null
+   },
+   "mean_T_s_ms": 1309.2451905324706,
+   "mean_T_v_ms": 138.01090452820063,
+   "mean_T_l_ms": 6627.665993823932
+  },
+  {
+   "regime": "local_gpu",
+   "round": "round2",
+   "split": "cal",
+   "unit": "seconds",
+   "n": 500,
+   "alpha": 0.272,
+   "r_s": 0.1975424216839693,
+   "r_v": 0.02082345499257321,
+   "t_hat": 0.3276726630195643,
+   "vte_pays_per_query": true,
+   "vte_beats_sd": false,
+   "sd_cost_ratio": 0.47097149390053805,
+   "pdf_break_even_volume": {
+    "100": 2271.624483034434,
+    "500": 11358.12241517217
+   },
+   "pdf_first_positive_volume": {
+    "100": 2272,
+    "500": 11359
+   },
+   "mean_T_s_ms": 1309.2451905324706,
+   "mean_T_v_ms": 138.01090452820063,
+   "mean_T_l_ms": 6627.665993823932
+  },
+  {
+   "regime": "local_gpu",
+   "round": "round2",
+   "split": "test",
+   "unit": "seconds",
+   "n": 500,
+   "alpha": 0.222,
+   "r_s": 0.1975424216839693,
+   "r_v": 0.02082345499257321,
+   "t_hat": 0.34864919426318725,
+   "vte_pays_per_query": true,
+   "vte_beats_sd": false,
+   "sd_cost_ratio": 0.47097149390053805,
+   "pdf_break_even_volume": {
+    "100": 33525.71633472777,
+    "500": 167628.58167363884
+   },
+   "pdf_first_positive_volume": {
+    "100": 33526,
+    "500": 167629
+   },
+   "mean_T_s_ms": 1309.2451905324706,
+   "mean_T_v_ms": 138.01090452820063,
+   "mean_T_l_ms": 6627.665993823932
+  }
+ ],
+ "api": [
+  {
+   "regime": "api",
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "gsm8k",
+   "profile": "long_reasoning_numeric",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 1.0,
+   "r_s": 0.11233892112677883,
+   "r_v": 0.5527582222765288,
+   "vte_pays_per_query": true,
+   "pdf_break_even_volume": {
+    "100": 497.18809816200076,
+    "500": 2485.940490810004
+   },
+   "pdf_first_positive_volume": {
+    "100": 498,
+    "500": 2486
+   },
+   "mean_cost_large": 0.00014796632000000002,
+   "saving_per_query": 4.9554343248100306e-05,
+   "setup_cost": 0.024637829675189973
+  },
+  {
+   "regime": "api",
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "math",
+   "profile": "long_reasoning",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.556,
+   "r_s": 0.3057414441851632,
+   "r_v": 0.4484057798702482,
+   "vte_pays_per_query": false,
+   "pdf_break_even_volume": {
+    "100": null,
+    "500": null
+   },
+   "pdf_first_positive_volume": {
+    "100": null,
+    "500": null
+   },
+   "mean_cost_large": 0.00032835616,
+   "saving_per_query": -0.00012115032656549451,
+   "setup_cost": 0.05759850465654945
+  },
+  {
+   "regime": "api",
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "triviaqa",
+   "profile": "knowledge_qa_short_answer",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.302,
+   "r_s": 0.0335540750832531,
+   "r_v": 1.180662369036612,
+   "vte_pays_per_query": false,
+   "pdf_break_even_volume": {
+    "100": null,
+    "500": null
+   },
+   "pdf_first_positive_volume": {
+    "100": null,
+    "500": null
+   },
+   "mean_cost_large": 1.877624e-05,
+   "saving_per_query": -1.718305936674118e-05,
+   "setup_cost": 0.004157465936674118
+  },
+  {
+   "regime": "api",
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "gsm8k",
+   "profile": "long_reasoning_numeric",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 1.0,
+   "r_s": 0.06017130352118209,
+   "r_v": 0.4760252364788678,
+   "vte_pays_per_query": true,
+   "pdf_break_even_volume": {
+    "100": 331.2171366725498,
+    "500": 1656.0856833627493
+   },
+   "pdf_first_positive_volume": {
+    "100": 332,
+    "500": 1657
+   },
+   "mean_cost_large": 0.00027625089999999995,
+   "saving_per_query": 0.00012812612324810017,
+   "setup_cost": 0.04243756767518997
+  },
+  {
+   "regime": "api",
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "math",
+   "profile": "long_reasoning",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.652,
+   "r_s": 0.15435534966547995,
+   "r_v": 0.3621990852033355,
+   "vte_pays_per_query": true,
+   "pdf_break_even_volume": {
+    "100": 1119.6781772810132,
+    "500": 5598.390886405066
+   },
+   "pdf_first_positive_volume": {
+    "100": 1120,
+    "500": 5599
+   },
+   "mean_cost_large": 0.0006503958999999999,
+   "saving_per_query": -4.395286565494507e-06,
+   "setup_cost": 0.09863607865654946
+  },
+  {
+   "regime": "api",
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "triviaqa",
+   "profile": "knowledge_qa_short_answer",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.292,
+   "r_s": 0.025374539516254523,
+   "r_v": 1.2083991171542725,
+   "vte_pays_per_query": false,
+   "pdf_break_even_volume": {
+    "100": null,
+    "500": null
+   },
+   "pdf_first_positive_volume": {
+    "100": null,
+    "500": null
+   },
+   "mean_cost_large": 2.48288e-05,
+   "saving_per_query": -2.3668619366741178e-05,
+   "setup_cost": 0.005546191936674117
+  },
+  {
+   "regime": "api",
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "gsm8k",
+   "profile": "long_reasoning_numeric",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.996,
+   "r_s": 0.06673463131658042,
+   "r_v": 0.2275969509123351,
+   "vte_pays_per_query": true,
+   "pdf_break_even_volume": {
+    "100": 184.4648482741294,
+    "500": 922.3242413706471
+   },
+   "pdf_first_positive_volume": {
+    "100": 185,
+    "500": 923
+   },
+   "mean_cost_large": 0.00024908172000000006,
+   "saving_per_query": 0.00017471758324810028,
+   "setup_cost": 0.03223943367518998
+  },
+  {
+   "regime": "api",
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "math",
+   "profile": "long_reasoning",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.666,
+   "r_s": 0.09473945329506625,
+   "r_v": 0.09809813108489454,
+   "vte_pays_per_query": true,
+   "pdf_break_even_volume": {
+    "100": 252.09897172767796,
+    "500": 1260.4948586383898
+   },
+   "pdf_first_positive_volume": {
+    "100": 253,
+    "500": 1261
+   },
+   "mean_cost_large": 0.00105966504,
+   "saving_per_query": 0.00019909451343450555,
+   "setup_cost": 0.12640082865654945
+  },
+  {
+   "regime": "api",
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "triviaqa",
+   "profile": "knowledge_qa_short_answer",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.386,
+   "r_s": 0.04857961929717323,
+   "r_v": 0.9468015545000309,
+   "vte_pays_per_query": false,
+   "pdf_break_even_volume": {
+    "100": null,
+    "500": null
+   },
+   "pdf_first_positive_volume": {
+    "100": null,
+    "500": null
+   },
+   "mean_cost_large": 1.2968800000000002e-05,
+   "saving_per_query": -8.021659366741183e-06,
+   "setup_cost": 0.0025877699366741187
+  },
+  {
+   "regime": "api",
+   "model": "qwen/qwen3-32b",
+   "dataset": "gsm8k",
+   "profile": "long_reasoning_numeric",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 1.0,
+   "r_s": 0.1339415501404793,
+   "r_v": 0.4580938926551542,
+   "vte_pays_per_query": true,
+   "pdf_break_even_volume": {
+    "100": 390.23866526672714,
+    "500": 1951.193326333636
+   },
+   "pdf_first_positive_volume": {
+    "100": 391,
+    "500": 1952
+   },
+   "mean_cost_large": 0.00012410172,
+   "saving_per_query": 5.0629103248100275e-05,
+   "setup_cost": 0.01975743367518997
+  },
+  {
+   "regime": "api",
+   "model": "qwen/qwen3-32b",
+   "dataset": "math",
+   "profile": "long_reasoning",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.616,
+   "r_s": 0.3054533643213256,
+   "r_v": 0.3167690320356992,
+   "vte_pays_per_query": false,
+   "pdf_break_even_volume": {
+    "100": null,
+    "500": null
+   },
+   "pdf_first_positive_volume": {
+    "100": null,
+    "500": null
+   },
+   "mean_cost_large": 0.00032866584,
+   "saving_per_query": -7.15492465654945e-05,
+   "setup_cost": 0.05331690865654946
+  },
+  {
+   "regime": "api",
+   "model": "qwen/qwen3-32b",
+   "dataset": "triviaqa",
+   "profile": "knowledge_qa_short_answer",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.326,
+   "r_s": 0.06091145552064934,
+   "r_v": 1.2026142779797355,
+   "vte_pays_per_query": false,
+   "pdf_break_even_volume": {
+    "100": null,
+    "500": null
+   },
+   "pdf_first_positive_volume": {
+    "100": null,
+    "500": null
+   },
+   "mean_cost_large": 1.03432e-05,
+   "saving_per_query": -9.745899366741182e-06,
+   "setup_cost": 0.002341209936674118
+  },
+  {
+   "regime": "api",
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "gsm8k",
+   "profile": "long_reasoning_numeric",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 1.0,
+   "r_s": 0.04867702565544909,
+   "r_v": 0.12012779552715659,
+   "vte_pays_per_query": true,
+   "pdf_break_even_volume": {
+    "100": 140.61737254606732,
+    "500": 703.0868627303365
+   },
+   "pdf_first_positive_volume": {
+    "100": 141,
+    "500": 704
+   },
+   "mean_cost_large": 0.00034148299999999996,
+   "saving_per_query": 0.0002838390232481002,
+   "setup_cost": 0.03991269767518997
+  },
+  {
+   "regime": "api",
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "math",
+   "profile": "long_reasoning",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.716,
+   "r_s": 0.07809831374121695,
+   "r_v": 0.05817336049460355,
+   "vte_pays_per_query": true,
+   "pdf_break_even_volume": {
+    "100": 196.00071684232842,
+    "500": 980.003584211642
+   },
+   "pdf_first_positive_volume": {
+    "100": 197,
+    "500": 981
+   },
+   "mean_cost_large": 0.0012854578,
+   "saving_per_query": 0.0004076045134345054,
+   "setup_cost": 0.14606292865654946
+  },
+  {
+   "regime": "api",
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "triviaqa",
+   "profile": "knowledge_qa_short_answer",
+   "unit": "usd",
+   "n": 500,
+   "alpha": 0.336,
+   "r_s": 0.046006292207005896,
+   "r_v": 0.6790612083947949,
+   "vte_pays_per_query": false,
+   "pdf_break_even_volume": {
+    "100": null,
+    "500": null
+   },
+   "pdf_first_positive_volume": {
+    "100": null,
+    "500": null
+   },
+   "mean_cost_large": 1.3694200000000002e-05,
+   "saving_per_query": -5.39301936674118e-06,
+   "setup_cost": 0.0023623419366741185
+  }
+ ],
+ "figures": [],
+ "csv": [],
+ "pdf_example": {
+  "n": 100,
+  "r_s": 0.149,
+  "r_v": 0.054,
+  "alpha": 0.465,
+  "break_even_volume": 459.16030534351137,
+  "first_positive_volume": 460,
+  "net_at_459": -0.04199999999998738,
+  "net_at_460": 0.22000000000001307
+ },
+ "traffic": [
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "gsm8k",
+   "traffic": 100,
+   "saving_per_query": 4.9554343248100306e-05,
+   "setup_cost": 0.024637829675189973,
+   "net_saving": -0.019682395350379942,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "gsm8k",
+   "traffic": 500,
+   "saving_per_query": 4.9554343248100306e-05,
+   "setup_cost": 0.024637829675189973,
+   "net_saving": 0.0001393419488601791,
+   "cascade_pays": true
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "gsm8k",
+   "traffic": 1000,
+   "saving_per_query": 4.9554343248100306e-05,
+   "setup_cost": 0.024637829675189973,
+   "net_saving": 0.02491651357291033,
+   "cascade_pays": true
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "gsm8k",
+   "traffic": 10000,
+   "saving_per_query": 4.9554343248100306e-05,
+   "setup_cost": 0.024637829675189973,
+   "net_saving": 0.4709056028058131,
+   "cascade_pays": true
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "math",
+   "traffic": 100,
+   "saving_per_query": -0.00012115032656549451,
+   "setup_cost": 0.05759850465654945,
+   "net_saving": -0.0697135373130989,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "math",
+   "traffic": 500,
+   "saving_per_query": -0.00012115032656549451,
+   "setup_cost": 0.05759850465654945,
+   "net_saving": -0.1181736679392967,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "math",
+   "traffic": 1000,
+   "saving_per_query": -0.00012115032656549451,
+   "setup_cost": 0.05759850465654945,
+   "net_saving": -0.17874883122204396,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "math",
+   "traffic": 10000,
+   "saving_per_query": -0.00012115032656549451,
+   "setup_cost": 0.05759850465654945,
+   "net_saving": -1.2691017703114946,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "triviaqa",
+   "traffic": 100,
+   "saving_per_query": -1.718305936674118e-05,
+   "setup_cost": 0.004157465936674118,
+   "net_saving": -0.005875771873348236,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "triviaqa",
+   "traffic": 500,
+   "saving_per_query": -1.718305936674118e-05,
+   "setup_cost": 0.004157465936674118,
+   "net_saving": -0.012748995620044709,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "triviaqa",
+   "traffic": 1000,
+   "saving_per_query": -1.718305936674118e-05,
+   "setup_cost": 0.004157465936674118,
+   "net_saving": -0.0213405253034153,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "dataset": "triviaqa",
+   "traffic": 10000,
+   "saving_per_query": -1.718305936674118e-05,
+   "setup_cost": 0.004157465936674118,
+   "net_saving": -0.17598805960408592,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "gsm8k",
+   "traffic": 100,
+   "saving_per_query": 0.00012812612324810017,
+   "setup_cost": 0.04243756767518997,
+   "net_saving": -0.029624955350379952,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "gsm8k",
+   "traffic": 500,
+   "saving_per_query": 0.00012812612324810017,
+   "setup_cost": 0.04243756767518997,
+   "net_saving": 0.021625493948860125,
+   "cascade_pays": true
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "gsm8k",
+   "traffic": 1000,
+   "saving_per_query": 0.00012812612324810017,
+   "setup_cost": 0.04243756767518997,
+   "net_saving": 0.08568855557291022,
+   "cascade_pays": true
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "gsm8k",
+   "traffic": 10000,
+   "saving_per_query": 0.00012812612324810017,
+   "setup_cost": 0.04243756767518997,
+   "net_saving": 1.2388236648058117,
+   "cascade_pays": true
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "math",
+   "traffic": 100,
+   "saving_per_query": -4.395286565494507e-06,
+   "setup_cost": 0.09863607865654946,
+   "net_saving": -0.0990756073130989,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "math",
+   "traffic": 500,
+   "saving_per_query": -4.395286565494507e-06,
+   "setup_cost": 0.09863607865654946,
+   "net_saving": -0.10083372193929671,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "math",
+   "traffic": 1000,
+   "saving_per_query": -4.395286565494507e-06,
+   "setup_cost": 0.09863607865654946,
+   "net_saving": -0.10303136522204397,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "math",
+   "traffic": 10000,
+   "saving_per_query": -4.395286565494507e-06,
+   "setup_cost": 0.09863607865654946,
+   "net_saving": -0.14258894431149452,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "triviaqa",
+   "traffic": 100,
+   "saving_per_query": -2.3668619366741178e-05,
+   "setup_cost": 0.005546191936674117,
+   "net_saving": -0.007913053873348235,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "triviaqa",
+   "traffic": 500,
+   "saving_per_query": -2.3668619366741178e-05,
+   "setup_cost": 0.005546191936674117,
+   "net_saving": -0.017380501620044706,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "triviaqa",
+   "traffic": 1000,
+   "saving_per_query": -2.3668619366741178e-05,
+   "setup_cost": 0.005546191936674117,
+   "net_saving": -0.029214811303415293,
+   "cascade_pays": false
+  },
+  {
+   "model": "meta-llama/llama-4-maverick",
+   "dataset": "triviaqa",
+   "traffic": 10000,
+   "saving_per_query": -2.3668619366741178e-05,
+   "setup_cost": 0.005546191936674117,
+   "net_saving": -0.2422323856040859,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "gsm8k",
+   "traffic": 100,
+   "saving_per_query": 0.00017471758324810028,
+   "setup_cost": 0.03223943367518998,
+   "net_saving": -0.014767675350379952,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "gsm8k",
+   "traffic": 500,
+   "saving_per_query": 0.00017471758324810028,
+   "setup_cost": 0.03223943367518998,
+   "net_saving": 0.05511935794886016,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "gsm8k",
+   "traffic": 1000,
+   "saving_per_query": 0.00017471758324810028,
+   "setup_cost": 0.03223943367518998,
+   "net_saving": 0.1424781495729103,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "gsm8k",
+   "traffic": 10000,
+   "saving_per_query": 0.00017471758324810028,
+   "setup_cost": 0.03223943367518998,
+   "net_saving": 1.7149363988058128,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "math",
+   "traffic": 100,
+   "saving_per_query": 0.00019909451343450555,
+   "setup_cost": 0.12640082865654945,
+   "net_saving": -0.10649137731309889,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "math",
+   "traffic": 500,
+   "saving_per_query": 0.00019909451343450555,
+   "setup_cost": 0.12640082865654945,
+   "net_saving": -0.026853571939296675,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "math",
+   "traffic": 1000,
+   "saving_per_query": 0.00019909451343450555,
+   "setup_cost": 0.12640082865654945,
+   "net_saving": 0.0726936847779561,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "math",
+   "traffic": 10000,
+   "saving_per_query": 0.00019909451343450555,
+   "setup_cost": 0.12640082865654945,
+   "net_saving": 1.864544305688506,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "triviaqa",
+   "traffic": 100,
+   "saving_per_query": -8.021659366741183e-06,
+   "setup_cost": 0.0025877699366741187,
+   "net_saving": -0.0033899358733482368,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "triviaqa",
+   "traffic": 500,
+   "saving_per_query": -8.021659366741183e-06,
+   "setup_cost": 0.0025877699366741187,
+   "net_saving": -0.00659859962004471,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "triviaqa",
+   "traffic": 1000,
+   "saving_per_query": -8.021659366741183e-06,
+   "setup_cost": 0.0025877699366741187,
+   "net_saving": -0.010609429303415302,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "dataset": "triviaqa",
+   "traffic": 10000,
+   "saving_per_query": -8.021659366741183e-06,
+   "setup_cost": 0.0025877699366741187,
+   "net_saving": -0.08280436360408594,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "gsm8k",
+   "traffic": 100,
+   "saving_per_query": 5.0629103248100275e-05,
+   "setup_cost": 0.01975743367518997,
+   "net_saving": -0.014694523350379945,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "gsm8k",
+   "traffic": 500,
+   "saving_per_query": 5.0629103248100275e-05,
+   "setup_cost": 0.01975743367518997,
+   "net_saving": 0.005557117948860164,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "gsm8k",
+   "traffic": 1000,
+   "saving_per_query": 5.0629103248100275e-05,
+   "setup_cost": 0.01975743367518997,
+   "net_saving": 0.0308716695729103,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "gsm8k",
+   "traffic": 10000,
+   "saving_per_query": 5.0629103248100275e-05,
+   "setup_cost": 0.01975743367518997,
+   "net_saving": 0.48653359880581276,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "math",
+   "traffic": 100,
+   "saving_per_query": -7.15492465654945e-05,
+   "setup_cost": 0.05331690865654946,
+   "net_saving": -0.06047183331309891,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "math",
+   "traffic": 500,
+   "saving_per_query": -7.15492465654945e-05,
+   "setup_cost": 0.05331690865654946,
+   "net_saving": -0.08909153193929671,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "math",
+   "traffic": 1000,
+   "saving_per_query": -7.15492465654945e-05,
+   "setup_cost": 0.05331690865654946,
+   "net_saving": -0.12486615522204397,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "math",
+   "traffic": 10000,
+   "saving_per_query": -7.15492465654945e-05,
+   "setup_cost": 0.05331690865654946,
+   "net_saving": -0.7688093743114945,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "triviaqa",
+   "traffic": 100,
+   "saving_per_query": -9.745899366741182e-06,
+   "setup_cost": 0.002341209936674118,
+   "net_saving": -0.003315799873348236,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "triviaqa",
+   "traffic": 500,
+   "saving_per_query": -9.745899366741182e-06,
+   "setup_cost": 0.002341209936674118,
+   "net_saving": -0.007214159620044709,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "triviaqa",
+   "traffic": 1000,
+   "saving_per_query": -9.745899366741182e-06,
+   "setup_cost": 0.002341209936674118,
+   "net_saving": -0.012087109303415298,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-32b",
+   "dataset": "triviaqa",
+   "traffic": 10000,
+   "saving_per_query": -9.745899366741182e-06,
+   "setup_cost": 0.002341209936674118,
+   "net_saving": -0.09980020360408594,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "gsm8k",
+   "traffic": 100,
+   "saving_per_query": 0.0002838390232481002,
+   "setup_cost": 0.03991269767518997,
+   "net_saving": -0.011528795350379949,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "gsm8k",
+   "traffic": 500,
+   "saving_per_query": 0.0002838390232481002,
+   "setup_cost": 0.03991269767518997,
+   "net_saving": 0.10200681394886012,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "gsm8k",
+   "traffic": 1000,
+   "saving_per_query": 0.0002838390232481002,
+   "setup_cost": 0.03991269767518997,
+   "net_saving": 0.24392632557291022,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "gsm8k",
+   "traffic": 10000,
+   "saving_per_query": 0.0002838390232481002,
+   "setup_cost": 0.03991269767518997,
+   "net_saving": 2.798477534805812,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "math",
+   "traffic": 100,
+   "saving_per_query": 0.0004076045134345054,
+   "setup_cost": 0.14606292865654946,
+   "net_saving": -0.10530247731309891,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "math",
+   "traffic": 500,
+   "saving_per_query": 0.0004076045134345054,
+   "setup_cost": 0.14606292865654946,
+   "net_saving": 0.057739328060703254,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "math",
+   "traffic": 1000,
+   "saving_per_query": 0.0004076045134345054,
+   "setup_cost": 0.14606292865654946,
+   "net_saving": 0.26154158477795597,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "math",
+   "traffic": 10000,
+   "saving_per_query": 0.0004076045134345054,
+   "setup_cost": 0.14606292865654946,
+   "net_saving": 3.9299822056885043,
+   "cascade_pays": true
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "triviaqa",
+   "traffic": 100,
+   "saving_per_query": -5.39301936674118e-06,
+   "setup_cost": 0.0023623419366741185,
+   "net_saving": -0.0029016438733482364,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "triviaqa",
+   "traffic": 500,
+   "saving_per_query": -5.39301936674118e-06,
+   "setup_cost": 0.0023623419366741185,
+   "net_saving": -0.005058851620044708,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "triviaqa",
+   "traffic": 1000,
+   "saving_per_query": -5.39301936674118e-06,
+   "setup_cost": 0.0023623419366741185,
+   "net_saving": -0.007755361303415299,
+   "cascade_pays": false
+  },
+  {
+   "model": "qwen/qwen3-next-80b-a3b-instruct",
+   "dataset": "triviaqa",
+   "traffic": 10000,
+   "saving_per_query": -5.39301936674118e-06,
+   "setup_cost": 0.0023623419366741185,
+   "net_saving": -0.05629253560408592,
+   "cascade_pays": false
+  }
+ ],
+ "phase": {
+  "figures": [
+   "results/advisor-revision/figures/phase_local.png",
+   "results/advisor-revision/figures/phase_api.png"
+  ],
+  "api_points": [
+   {
+    "dataset": "gsm8k",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "alpha": 1.0,
+    "r_s": 0.11233892112677883,
+    "r_v": 0.5527582222765288,
+    "alpha_cascade": 1.0
+   },
+   {
+    "dataset": "math",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "alpha": 0.556,
+    "r_s": 0.3057414441851632,
+    "r_v": 0.4484057798702482,
+    "alpha_cascade": 0.406
+   },
+   {
+    "dataset": "triviaqa",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "alpha": 0.302,
+    "r_s": 0.0335540750832531,
+    "r_v": 1.180662369036612,
+    "alpha_cascade": 0.092
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "true_M": {
+  "T1|L1|math|as_is": 1.8166902998940144,
+  "T1|L1|math|thinking": 5.285451427711245,
+  "T2|L1|math|as_is": -5.2232849396160725,
+  "T2|L1|math|thinking": 4.281435102947857,
+  "T3|L1|math|as_is": -0.6306461691506539,
+  "T3|L1|math|thinking": 2.839502109395181,
+  "T4|L1|math|as_is": -14.100378044095036,
+  "T4|L1|math|thinking": 1.2488730401179136,
+  "T1|L2|math|as_is": -17.79376649137466,
+  "T1|L2|math|thinking": 0.6577068391510156,
+  "T2|L2|math|as_is": -35.3247861879502,
+  "T2|L2|math|thinking": -0.717657826434886,
+  "T3|L2|math|as_is": -18.51467769897665,
+  "T3|L2|math|thinking": -2.168270499802501,
+  "T4|L2|math|as_is": -51.772864943367146,
+  "T4|L2|math|thinking": -3.881228759842772,
+  "T1|L3|math|as_is": -2.7436056335893704,
+  "T1|L3|math|thinking": 7.405874071329071,
+  "T2|L3|math|as_is": -18.661131091391358,
+  "T2|L3|math|thinking": 6.069659567371618,
+  "T3|L3|math|as_is": -5.85669749688292,
+  "T3|L3|math|thinking": 4.945017723586759,
+  "T4|L3|math|as_is": -33.67595740944542,
+  "T4|L3|math|thinking": 3.301400271746024,
+  "T1|L4|math|as_is": -4.84649511304837,
+  "T1|L4|math|thinking": 4.622584374474886,
+  "T2|L4|math|as_is": -18.443509848568443,
+  "T2|L4|math|thinking": 3.638939428179734,
+  "T3|L4|math|as_is": -7.218523649252841,
+  "T3|L4|math|thinking": 2.1340311448009235,
+  "T4|L4|math|as_is": -32.10566380701333,
+  "T4|L4|math|thinking": 0.35320263826863413,
+  "T1|L5|math|as_is": 5.910727009209469,
+  "T1|L5|math|thinking": 9.645480983897421,
+  "T2|L5|math|as_is": -1.6517480924096144,
+  "T2|L5|math|thinking": 8.48679706684306,
+  "T3|L5|math|as_is": 3.0169395904542213,
+  "T3|L5|math|thinking": 7.462384880573867,
+  "T4|L5|math|as_is": -11.383501640846127,
+  "T4|L5|math|thinking": 5.206493689657974
+ },
+ "n_configs_true_M_ge_5": 8,
+ "spec": {
+  "pooled": {
+   "n": 80000,
+   "n_go": 3239,
+   "P_go": 0.0404875,
+   "P_confirm_given_go": 0.47946897190490895,
+   "P_confirm": 0.1204125,
+   "P_go_given_true_M_ge_5": 0.158375
+  },
+  "proposal": null
+ },
+ "joint": {
+  "pooled": {
+   "n": 40000,
+   "n_go": 1462,
+   "P_go": 0.03655,
+   "P_confirm_given_go": 0.478796169630643,
+   "P_confirm": 0.11865,
+   "P_go_given_true_M_ge_5": 0.1505
+  },
+  "proposal": null,
+  "note": "replicates 0-999 per setting (0b_joint_replicates.csv); the first run ignored the joint flag"
+ },
+ "spec_on_same_1000_reps": {
+  "pooled": {
+   "n": 40000,
+   "n_go": 1585,
+   "P_go": 0.039625,
+   "P_confirm_given_go": 0.47634069400630913,
+   "P_confirm": 0.11865,
+   "P_go_given_true_M_ge_5": 0.157
+  },
+  "proposal": null
+ }
+}
