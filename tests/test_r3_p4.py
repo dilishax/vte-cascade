@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from vte_cascade.deployment_feasibility import r3, r3_p4
-from vte_cascade.deployment_feasibility.r3_sample import AMENDMENT, read_json, write_json
+from vte_cascade.deployment_feasibility import r3, r3_p4, r3_sample
+from vte_cascade.deployment_feasibility.r3_sample import read_json, write_json
 
 
 def p4_manifest(run):
@@ -109,9 +109,15 @@ def test_p4_draft_resume_and_integrity(tmp_path, monkeypatch):
         r3.draft(tmp_path, m, "cal")
 
 
-def test_secondary_approval_required_before_sampling(tmp_path):
+def test_secondary_approval_required_before_sampling(tmp_path, monkeypatch):
+    amendment = tmp_path / "amendment.md"
+    proposal = tmp_path / "proposal.md"
+    amendment.write_text("# fixture amendment\n")
+    proposal.write_text("# fixture proposal\n")
+    monkeypatch.setattr(r3_sample, "AMENDMENT", amendment)
+    monkeypatch.setattr(r3_p4, "PROPOSAL", proposal)
     approval = tmp_path / "approval.txt"
-    approval.write_text(r3.digest(AMENDMENT))
+    approval.write_text(r3.digest(amendment))
     missing = tmp_path / "missing"
     with pytest.raises(ValueError, match="approval of the P4 proposal"):
         r3.prepare(tmp_path / "run", missing, missing, approval, missing)
