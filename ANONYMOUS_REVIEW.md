@@ -17,8 +17,8 @@ Running:
   - `preregistration/v7/SPEC.md` (Study 1 round 1)
   - `preregistration/v8_1/SPEC.md` (Study 1 round 2 & Study 2)
   - `docs/study4/SPEC.md` (Study 4; line 3 names the thesis advisor)
-- **Anonymous-export-only machine-path sanitization**: Any local workstation paths (`/home/...`) recorded inside historical advisor-revision logs/JSONs are replaced with neutral placeholders (`<REPO_ROOT>`, `<WORKSPACE>`, `<HOME>`) **only inside the exported copy** (original frozen files in the main repository remain byte-for-byte untouched), with original vs. sanitized SHA-256 digests logged in `preregistration/WITHHELD.md`.
-- **Automated leak check (`--check-leaks`, enabled by default)**: Scans every file in `export/vte-cascade/` and fails with exact `file:line` matches if any personal name, workstation `/home/` path, or API key pattern appears.
+- **Anonymous-export-only machine-path sanitization**: Any local workstation home paths recorded inside historical advisor-revision logs/JSONs are replaced with neutral placeholders (`<REPO_ROOT>`, `<WORKSPACE>`, `<HOME>`) **only inside the exported copy** (original frozen files in the main repository remain byte-for-byte untouched), with original vs. sanitized SHA-256 digests logged in `preregistration/WITHHELD.md`.
+- **Automated leak check (`--check-leaks`, enabled by default)**: Scans every file in `export/vte-cascade/` and fails with exact `file:line` matches if any personal name, workstation home path, or API key pattern appears.
 
 ## Sharing via `anonymous.4open.science`
 

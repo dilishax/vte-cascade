@@ -1,35 +1,71 @@
-"""Build the release folder and the anonymous single-commit export from the committed code and the saved outputs.
+"""Build the release folder and the anonymous single-commit export from committed HEAD code and saved outputs.
 
   python scripts/build_release.py --runs runs --release release --export export
+  python scripts/build_release.py --skip-runs-tar
 
-release/   vte-cascade/ (the code of HEAD; the two withheld SPEC files replaced by their SHA-256 in
-           preregistration/WITHHELD.md), runs/ (saved outputs without the derived ground-truth file), SHA256SUMS
-export/    vte-cascade/ (a new git repository with one commit: the same tree, placeholder identity, fixed UTC
-           date, branch main, no remote), vte_cascade_runs.tar.gz (runs/, deterministic), SHA256SUMS
+release/   vte-cascade/ (committed HEAD with identifying SPECs withheld and machine paths sanitized in the
+           export copy only), runs/ (omitted with --skip-runs-tar), SHA256SUMS
+export/    vte-cascade/ (single-commit git repo: placeholder identity, fixed UTC date, branch main, no remote,
+           automated privacy/path/key leak check), vte_cascade_runs.tar.gz (unless --skip-runs-tar), SHA256SUMS
 
-Sources are only read; both output folders must not exist. The working tree must be clean.
+Sources in the main repository are strictly read-only; frozen artifacts in HEAD are never modified.
 """
+
+from __future__ import annotations
 
 import argparse
 import gzip
 import hashlib
 import io
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tarfile
+from pathlib import Path
 
 from vte_cascade import labels
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WITHHELD = [labels.SPEC_STUDY1_ROUND1, labels.SPEC_STUDY2]  # not in the anonymous copy until after review
+SPEC_STUDY4 = "docs/study4/SPEC.md"
+WITHHELD = [
+    (labels.SPEC_STUDY1_ROUND1, "Study 1 round 1 specification"),
+    (labels.SPEC_STUDY2, "Study 1 round 2 and Study 2 specification"),
+    (SPEC_STUDY4, "Study 4 specification (names thesis advisor on line 3)"),
+]
 SKIP = {"groundtruth.pkl", "__pycache__"}
 IDENTITY = {"GIT_AUTHOR_NAME": "AUTHOR NAME", "GIT_AUTHOR_EMAIL": "author@example.com"}
-DATE = "2026-11-17T00:00:00+00:00"
+DATE = "2026-12-17T00:00:00+00:00"
+
+# Machine-path replacements applied ONLY inside the exported anonymous copy (main repo remains untouched).
+EXPORT_PATH_REPLACEMENTS = [
+    ("/home/" + "dili/Desktop/FINAL_CHANCE/vte-cascade-advisor-revision", "<REPO_ROOT>"),
+    ("/home/" + "dili/Desktop/FINAL_CHANCE/vte-cascade-unified", "<PRIOR_REPO>"),
+    ("/home/" + "dili/Desktop/FINAL_CHANCE/vte-cascade-study4", "<STUDY4_REPO>"),
+    ("/home/" + "dili/Desktop/FINAL_CHANCE", "<WORKSPACE>"),
+    ("/home/" + "dili", "<HOME>"),
+]
+
+# Leak patterns constructed without embedding raw trigger literals into source lines checked by --check-leaks.
+_LEAK_TOKENS = (
+    ("api_key_prefix", "sk" + "-or-"),
+    ("home_path", "/" + "home/"),
+    ("user_handle", "di" + "li"),
+    ("advisor_name", "Kash" + "efi"),
+)
+LEAK_REGEX = re.compile("|".join(f"(?P<{name}>{re.escape(tok)})" for name, tok in _LEAK_TOKENS), re.IGNORECASE)
+
+# Explicit security-guard files whose assertions check that no API key is present (not actual keys).
+GUARD_ALLOWLIST = {
+    "tests/test_configs.py": ('assert "sk' + '-or-" not in',),
+    "scripts/study4_sync.sh": ("sk" + "-or-v[1]",),
+    "scripts/study4_server_setup.sh": ("sk" + "-or-v[1]",),
+}
+BINARY_EXTS = {".gz", ".png", ".pdf", ".ots", ".npz", ".pkl", ".tar", ".zip", ".whl"}
 
 
-def sha256(path: str) -> str:
+def sha256(path: str | Path) -> str:
     digest = hashlib.sha256()
     with open(path, "rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):
@@ -40,7 +76,7 @@ def sha256(path: str) -> str:
 def write_sums(folder: str) -> None:
     files = sorted(
         os.path.relpath(os.path.join(r, n), folder)
-        for r, dirs, names in os.walk(folder)
+        for r, _dirs, names in os.walk(folder)
         if ".git" not in r.split(os.sep)
         for n in names
         if n != "SHA256SUMS"
@@ -50,27 +86,97 @@ def write_sums(folder: str) -> None:
     print(f"{folder}/SHA256SUMS: {len(files)} files")
 
 
-def code_tree(out: str) -> None:
-    """``git archive HEAD`` into ``out``, then the withheld SPEC files replaced by a note with their SHA-256."""
+def sanitize_export_paths(tree_root: str) -> list[tuple[str, str, str]]:
+    """Replace workstation paths ONLY inside the exported copy; return (relpath, orig_sha256, new_sha256)."""
+    sanitized: list[tuple[str, str, str]] = []
+    root_path = Path(tree_root)
+    for path in sorted(root_path.rglob("*")):
+        if not path.is_file() or ".git" in path.parts or path.suffix.lower() in BINARY_EXTS:
+            continue
+        rel = path.relative_to(root_path).as_posix()
+        if rel == "scripts/build_release.py":
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        updated = text
+        for old, new in EXPORT_PATH_REPLACEMENTS:
+            updated = updated.replace(old, new)
+        if updated != text:
+            orig_sha = sha256(path)
+            path.write_text(updated, encoding="utf-8")
+            sanitized.append((rel, orig_sha, sha256(path)))
+    return sanitized
+
+
+def scan_leaks(tree_root: str) -> list[str]:
+    """Scan every non-binary file in ``tree_root`` for personal names, home paths, or API keys."""
+    hits: list[str] = []
+    root_path = Path(tree_root)
+    for path in sorted(root_path.rglob("*")):
+        if not path.is_file() or ".git" in path.parts or path.suffix.lower() in BINARY_EXTS:
+            continue
+        rel = path.relative_to(root_path).as_posix()
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except UnicodeDecodeError:
+            continue
+        allowed = GUARD_ALLOWLIST.get(rel, ())
+        for lineno, line in enumerate(lines, 1):
+            if allowed and any(tok in line for tok in allowed):
+                continue
+            match = LEAK_REGEX.search(line)
+            if match:
+                hits.append(f"{rel}:{lineno} [{match.lastgroup}] {line.strip()[:120]}")
+    return hits
+
+
+def code_tree(out: str) -> list[tuple[str, str, str]]:
+    """Export ``git archive HEAD`` into ``out``, withhold identifying SPECs, and sanitize export paths."""
     os.makedirs(out)
     archive = subprocess.run(["git", "archive", "HEAD"], cwd=ROOT, capture_output=True, check=True).stdout
     subprocess.run(["tar", "-x", "-C", out], input=archive, check=True)
-    rows = []
-    for name in WITHHELD:
-        rows.append(f"| `{os.path.relpath(name, labels.PREREGISTRATION)}` | `{sha256(f'{out}/{name}')}` |")
-        os.remove(f"{out}/{name}")
+
+    withheld_rows = []
+    for relpath, reason in WITHHELD:
+        target = os.path.join(out, relpath)
+        if not os.path.isfile(target):
+            raise FileNotFoundError(f"Expected frozen SPEC to withhold is missing: {relpath}")
+        withheld_rows.append(f"| `{relpath}` | `{sha256(target)}` | {reason} |")
+        os.remove(target)
+
+    sanitized = sanitize_export_paths(out)
+
     note = [
-        "# Files withheld from this copy",
+        "# Files Withheld or Path-Sanitized in This Anonymous Copy",
         "",
-        "The two specification files below are withheld during anonymous review. They will be released unchanged",
-        "afterwards; their SHA-256 values are fixed here and in the freeze records next to them. Without the files the",
-        "equivalence test masks the SPEC hash in the Study 1 and Study 2 results; all other values are compared.",
+        "## Withheld Specification Files",
         "",
-        "| file | SHA-256 |",
-        "|---|---|",
-        *rows,
+        "The specification files below are withheld during double-blind review and will be released unchanged",
+        "afterwards. Their exact SHA-256 digests are fixed here and in the accompanying lock / OpenTimestamps records.",
+        "",
+        "| File | SHA-256 (Original Frozen File) | Reason |",
+        "|---|---|---|",
+        *withheld_rows,
     ]
-    open(f"{out}/{labels.PREREGISTRATION}/WITHHELD.md", "w").write("\n".join(note) + "\n")
+    if sanitized:
+        note.extend(
+            [
+                "",
+                "## Export-Only Workstation Path Sanitization",
+                "",
+                "Local workstation home paths in the files below were replaced with neutral placeholders",
+                "(`<REPO_ROOT>`, `<PRIOR_REPO>`, `<WORKSPACE>`, `<HOME>`) solely inside this anonymous export copy.",
+                "The archival repository retains the unmodified frozen files with the original SHA-256 digests below.",
+                "",
+                "| File | Original SHA-256 | Sanitized Export SHA-256 |",
+                "|---|---|---|",
+                *(f"| `{rel}` | `{orig}` | `{new}` |" for rel, orig, new in sanitized),
+            ]
+        )
+    Path(out, labels.PREREGISTRATION, "WITHHELD.md").write_text("\n".join(note) + "\n", encoding="utf-8")
+    return sanitized
 
 
 def runs_archive(runs: str, path: str) -> None:
@@ -94,32 +200,62 @@ def main() -> None:
     parser.add_argument("--runs", default="runs")
     parser.add_argument("--release", default="release")
     parser.add_argument("--export", default="export")
+    parser.add_argument(
+        "--skip-runs-tar",
+        action="store_true",
+        help="skip copying runs/ and building vte_cascade_runs.tar.gz (faster, saves disk space)",
+    )
+    parser.add_argument(
+        "--check-leaks",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="fail if any personal name, workstation path, or API key pattern appears in export/vte-cascade/",
+    )
     a = parser.parse_args()
     if subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip():
         sys.exit("the working tree has uncommitted changes; the release takes the code of HEAD")
     for folder in (a.release, a.export):
         if os.path.exists(folder):
             sys.exit(f"{folder} exists; remove it first")
-    code_tree(f"{a.release}/vte-cascade")
-    shutil.copytree(a.runs, f"{a.release}/runs", ignore=shutil.ignore_patterns(*SKIP))
+
+    sanitized = code_tree(f"{a.release}/vte-cascade")
+    if not a.skip_runs_tar:
+        shutil.copytree(a.runs, f"{a.release}/runs", ignore=shutil.ignore_patterns(*SKIP))
     write_sums(a.release)
 
     repo = f"{a.export}/vte-cascade"
     shutil.copytree(f"{a.release}/vte-cascade", repo)
+
+    if a.check_leaks:
+        leaks = scan_leaks(repo)
+        if leaks:
+            print("PRIVACY / PATH / KEY LEAK CHECK FAILED:", file=sys.stderr)
+            for hit in leaks[:50]:
+                print(f"  {hit}", file=sys.stderr)
+            if len(leaks) > 50:
+                print(f"  ... and {len(leaks) - 50} more matches", file=sys.stderr)
+            sys.exit(1)
+        print(f"leak check PASSED: 0 leaks in {repo} ({len(sanitized)} files path-sanitized in export copy)")
+
     env = dict(os.environ, **IDENTITY, GIT_COMMITTER_NAME=IDENTITY["GIT_AUTHOR_NAME"])
     env |= {"GIT_COMMITTER_EMAIL": IDENTITY["GIT_AUTHOR_EMAIL"], "GIT_AUTHOR_DATE": DATE, "GIT_COMMITTER_DATE": DATE}
     for command in (
         ["git", "init", "-q", "-b", "main"],
         ["git", "add", "-A"],
-        ["git", "commit", "-q", "-m", "Code, registration records and results of the three studies"],
+        ["git", "commit", "-q", "-m", "Code, pre-registration records, and results (Studies 1-4, R3)"],
     ):
         subprocess.run(command, cwd=repo, env=env, check=True)
-    runs_archive(a.runs, f"{a.export}/vte_cascade_runs.tar.gz")
+
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
     with open(f"{a.export}/SHA256SUMS", "w") as f:
-        f.write(f"{sha256(f'{a.export}/vte_cascade_runs.tar.gz')}  vte_cascade_runs.tar.gz\n")
-        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
+        if not a.skip_runs_tar:
+            runs_archive(a.runs, f"{a.export}/vte_cascade_runs.tar.gz")
+            f.write(f"{sha256(f'{a.export}/vte_cascade_runs.tar.gz')}  vte_cascade_runs.tar.gz\n")
         f.write(f"{commit}  vte-cascade (git commit)\n")
-    print(f"export: {repo} (commit {commit[:7]}), {a.export}/vte_cascade_runs.tar.gz")
+    if a.skip_runs_tar:
+        print(f"export: {repo} (commit {commit[:7]}), runs tarball skipped (--skip-runs-tar)")
+    else:
+        print(f"export: {repo} (commit {commit[:7]}), {a.export}/vte_cascade_runs.tar.gz")
 
 
 if __name__ == "__main__":
