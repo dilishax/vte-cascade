@@ -38,13 +38,14 @@ SKIP = {"groundtruth.pkl", "__pycache__"}
 IDENTITY = {"GIT_AUTHOR_NAME": "AUTHOR NAME", "GIT_AUTHOR_EMAIL": "author@example.com"}
 DATE = "2026-12-17T00:00:00+00:00"
 
-# Machine-path replacements applied ONLY inside the exported anonymous copy (main repo remains untouched).
+# Generic workstation-path patterns applied ONLY inside the exported anonymous copy (main repo remains untouched).
+_HOME_PREFIX = "/" + "home/[^/\\s\"'`]+"
 EXPORT_PATH_REPLACEMENTS = [
-    ("/home/" + "dili/Desktop/FINAL_CHANCE/vte-cascade-advisor-revision", "<REPO_ROOT>"),
-    ("/home/" + "dili/Desktop/FINAL_CHANCE/vte-cascade-unified", "<PRIOR_REPO>"),
-    ("/home/" + "dili/Desktop/FINAL_CHANCE/vte-cascade-study4", "<STUDY4_REPO>"),
-    ("/home/" + "dili/Desktop/FINAL_CHANCE", "<WORKSPACE>"),
-    ("/home/" + "dili", "<HOME>"),
+    (re.compile(_HOME_PREFIX + r"/Desktop/FINAL_CHANCE/vte-cascade-advisor-revision"), "<REPO_ROOT>"),
+    (re.compile(_HOME_PREFIX + r"/Desktop/FINAL_CHANCE/vte-cascade-unified"), "<PRIOR_REPO>"),
+    (re.compile(_HOME_PREFIX + r"/Desktop/FINAL_CHANCE/vte-cascade-study4"), "<STUDY4_REPO>"),
+    (re.compile(_HOME_PREFIX + r"/Desktop/FINAL_CHANCE"), "<WORKSPACE>"),
+    (re.compile(_HOME_PREFIX), "<HOME>"),
 ]
 
 # Leak patterns constructed without embedding raw trigger literals into source lines checked by --check-leaks.
@@ -101,8 +102,8 @@ def sanitize_export_paths(tree_root: str) -> list[tuple[str, str, str]]:
         except UnicodeDecodeError:
             continue
         updated = text
-        for old, new in EXPORT_PATH_REPLACEMENTS:
-            updated = updated.replace(old, new)
+        for pattern, replacement in EXPORT_PATH_REPLACEMENTS:
+            updated = pattern.sub(replacement, updated)
         if updated != text:
             orig_sha = sha256(path)
             path.write_text(updated, encoding="utf-8")
