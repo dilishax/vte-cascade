@@ -1,8 +1,24 @@
 """Unit tests for Study 4 closeout helpers (synthetic only; no network, no live data)."""
 
+import hashlib
+
 import pytest
 
-from vte_cascade.study4.closeout import parse_loose_mmlu, traffic_horizons
+from vte_cascade.study4.closeout import parse_loose_mmlu, resolve_spec_sha256, traffic_horizons
+
+
+def test_resolve_spec_sha256_reads_file_or_withheld_fallback(tmp_path):
+    spec = tmp_path / "docs" / "study4" / "SPEC.md"
+    spec.parent.mkdir(parents=True)
+    spec.write_text("# fixture\n", encoding="utf-8")
+    expected = hashlib.sha256(spec.read_bytes()).hexdigest()
+    assert resolve_spec_sha256(spec) == expected
+
+    spec.unlink()
+    withheld = tmp_path / "preregistration" / "WITHHELD.md"
+    withheld.parent.mkdir(parents=True)
+    withheld.write_text(f"| `docs/study4/SPEC.md` | `{expected}` | omitted |\n", encoding="utf-8")
+    assert resolve_spec_sha256(spec) == expected
 
 
 def test_parse_loose_mmlu_handles_markdown_bold_and_boxed():

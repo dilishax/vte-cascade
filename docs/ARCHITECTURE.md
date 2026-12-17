@@ -4,7 +4,7 @@ One Python package (`src/vte_cascade/`), one CLI entry point (`vte`), and one di
 
 ## Package Layout
 
-```
+```text
 src/vte_cascade/
   cli.py                     Unified CLI (`vte <study> <stage>`) with global `-v`/`-q` logging flags
   logging_utils.py           Stderr-only structured logging (`[HH:MM:SS] [LEVEL] vte.<stage> | <msg>`)
@@ -38,9 +38,9 @@ src/vte_cascade/
   code_transfer/             Study 3 (K0/K1 local stages, API stages, P1-P11 methods, regime, verdict)
   automix/                   AutoMix self-verification (P10) sampling and K-A analysis on Study 2
   market_map/                OpenRouter price snapshot and regime share map
-  deployment_feasibility/    Break-even volume (`economics.py`), feasibility gate (`gate.py`),
-                             fidelity/shift (`fidelity.py`), prospective R3 (`r3.py`, `r3_sample.py`,
-                             `r3_p4.py`), R1/R2 checks (`r1_*.py`, `live_latency.py`), figures, analysis
+  deployment_feasibility/    R3 / deployment feasibility: break-even volume (`economics.py`), feasibility
+                             gate (`gate.py`), fidelity/shift (`fidelity.py`), prospective R3 (`r3.py`,
+                             `r3_sample.py`, `r3_p4.py`), R1/R2 checks (`r1_*.py`, `live_latency.py`), analysis
   study4/
     tasks.py                 MATH-H and MMLU-Pro prompt builders and strict answer parsers
     sampler.py               Deterministic disjoint block sampler (zero prior exposure across 12,020 rows)
@@ -49,12 +49,12 @@ src/vte_cascade/
     gate.py                  Projection (`project_acceptance`, conditional & joint), GO rule, selection
     regime.py                L0/L1 locks, P1-P9 cost evaluation, H-R1..H-R5 gate evaluator
     run_gate.py              End-to-end staged runner (manifest, probe, L0, router_train, L1, gate, evaluate)
-    phase_a.py               Phase A offline LTT correlation (A1) and R3 weak-spot diagnostics (A2)
+    phase_a.py               Phase A offline LTT correlation (A1) and R3 diagnostics (A2)
     phase_a_matrix.py        Retrospective rival matrix (A3) and 25-setting regime map (A4)
     closeout.py              Phase B9 closeout: integrity audit, cohort, joint OOS, regex/truncation
                              diagnostics, r_s sensitivity, traffic horizons, 31-setting regime map
     b_r3.py                  Optional retrospective R3 small-answer rival helper (not required for gate)
-    stage0.py                Pre-gate Study 4 dataset/pool sizing and feasibility checks
+    stage0.py                Pre-gate Study 4 dataset/pool sizing and LTT jitter utilities
     cli_ops.py               Non-destructive `vte study4` handlers (`verify-locks`, `closeout`,
                              `phase-a`, `evaluate`) with frozen-output overwrite guards
   paper/                     Paper figure generators (`figures.py`) and CSV/LaTeX table exporters (`tables.py`)
@@ -82,12 +82,12 @@ Dependencies flow one way: `core/`, `tasks/`, `providers/`, and `registration/` 
 | Break-even accept rate `a*(r)` & Study 1–3 regime predictions | `core.regime.break_even_accept_rate`, `gpu_regime_prediction`, `api_regime_prediction` |
 | Break-even volume `N*` & pre-deployment gate | `deployment_feasibility.economics`, `deployment_feasibility.gate` |
 | Study 4 `P1`–`P9` cost evaluation, `S_inf`, `M`, `H-R1`–`H-R5` | `study4.regime.evaluate_gate`, `study4.gate.gate_cell` |
-| Study 4 Phase B9 diagnostics (joint OOS, `r_s` sensitivity, regex/truncation, 31-setting map) | `study4.closeout` |
+| Study 4 closeout diagnostics (joint OOS, `r_s` sensitivity, regex/truncation, 31-setting map) | `study4.closeout` |
 | Study 4 lock chain verification & frozen-result comparison | `study4.cli_ops.verify_locks`, `compare_closeout_against_frozen` |
 
 ## Caching, Integrity, and Overwrite Guards
 
 - **API caching & spend caps**: `providers/api_client.py` keys every API call deterministically, caches responses line-by-line in JSONL, pins providers (`allow_fallbacks: false`, `require_parameters: true`), and enforces hard USD stop limits before dispatching requests.
 - **Pre-TEST hash locks**: Studies 1–3 use `registration/prediction_files.py`; R3 uses `manifest-lock.json` and `prediction-lock.json`; Study 4 uses `manifest-lock.json`, `predictions_L0-lock.json`, and `predictions_L1-lock.json` plus OpenTimestamps (`.ots`) proofs.
-- **Non-destructive CLI replay**: `vte study4 {closeout,phase-a,evaluate}` refuses to write into the frozen `results/study4/gate/` or `results/study4/phaseA/` directories, defaulting to `results_reproduced/study4/*` and supporting `--compare-frozen` for automated equivalence checks.
+- **Non-destructive CLI replay**: `vte study4 {closeout,phase-a,evaluate}` refuse to write into frozen `results/study4/gate/` or `results/study4/phaseA/` directories, defaulting to `results_reproduced/study4/*` and supporting `--compare-frozen`.
 - **Untouched confirmation blocks**: Study 4 `B1`/`B2` blocks are enforced absent by `study4.closeout.verify_integrity` and `study4.cli_ops.verify_locks` via filesystem existence checks only.
