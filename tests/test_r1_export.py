@@ -90,7 +90,9 @@ def test_test_and_timing_require_matching_policy(sources, tmp_path):
     policy = tmp_path / "policy.json"
     dependency = tmp_path / "calibration.json"
     dependency.write_text('calibration')
-    policy.write_text(json.dumps({"policy": {"threshold": 0.5}, "dependencies": {str(dependency): digest(dependency.read_bytes())}}))
+    policy.write_text(
+        json.dumps({"policy": {"threshold": 0.5}, "dependencies": {str(dependency): digest(dependency.read_bytes())}})
+    )
     h = tmp_path / "policy.sha256"
     h.write_text(digest(policy.read_bytes()) + "\n")
     assert run(sources, out, "devcal").returncode == 0
@@ -120,7 +122,10 @@ def test_reject_bad_inputs(sources, tmp_path, fault):
     assert result.returncode != 0
 
 
-@pytest.mark.parametrize("fault", ["arbitrary", "dependency_mismatch", "dependency_test_alias", "policy_test_alias", "hash_test_alias"])
+@pytest.mark.parametrize(
+    "fault",
+    ["arbitrary", "dependency_mismatch", "dependency_test_alias", "policy_test_alias", "hash_test_alias"],
+)
 def test_policy_rejects_invalid_or_test_alias_before_read(sources, tmp_path, fault):
     out = tmp_path / "out"
     assert run(sources, out, "devcal").returncode == 0

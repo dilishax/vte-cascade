@@ -1,9 +1,9 @@
 import hashlib
 import importlib.util
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
-import sys
 
 import pytest
 
@@ -59,7 +59,9 @@ def test_success_and_exact_revision(setup_snapshot):
                          ("tree", {"repo_id": repo, "revision": revision, "recursive": True})]
 
 
-@pytest.mark.parametrize("change", ["lfs", "git", "size", "revision", "traversal", "missing", "extra", "empty", "metadata"])
+@pytest.mark.parametrize(
+    "change", ["lfs", "git", "size", "revision", "traversal", "missing", "extra", "empty", "metadata"]
+)
 def test_fail_closed(setup_snapshot, change):
     snapshot, api, _, _, _ = setup_snapshot
     if change == "lfs":

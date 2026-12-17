@@ -203,7 +203,6 @@ def error_correlation(accepted: np.ndarray, z_large: np.ndarray, z_small: np.nda
     table = np.array([[both_right, small_right_large_wrong], [small_wrong_large_right, both_wrong]])
     phi = float("nan")
     if table.shape == (2, 2):
-        n = table.sum()
         num = table[0, 0] * table[1, 1] - table[0, 1] * table[1, 0]
         den = np.sqrt(table[0].sum() * table[1].sum() * table[:, 0].sum() * table[:, 1].sum())
         if den > 0:

@@ -5,8 +5,19 @@ Model snapshots must already exist locally; this command never fetches weights.
 
 from __future__ import annotations
 
+import argparse
+import hashlib
+import importlib.metadata
+import json
 import math
+import os
+import platform
+import re
+import signal
+import subprocess
+import sys
 import time
+from pathlib import Path
 
 
 def measure_pair(question, threshold, draft, judge, reset_teacher, teacher, synchronize,
@@ -68,18 +79,6 @@ def measure_pair(question, threshold, draft, judge, reset_teacher, teacher, sync
 
 
 # Only the registered DEV split is eligible; no TEST file is opened by this CLI.
-from pathlib import Path
-import argparse
-import hashlib
-import json
-import re
-import os
-import signal
-import subprocess
-import sys
-import platform
-import importlib.metadata
-
 REPO = Path(__file__).resolve().parents[1]
 DEV_IDS = REPO / "runs/study1/round2/raw_dev.npz"
 DEV_SOURCE = REPO / "runs/study2/small/gsm8k_dev.jsonl"
@@ -224,6 +223,7 @@ def _run_with_timeout(command, seconds):
 def load_backend(args):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
+
     from vte_cascade.deployment_feasibility.r1_judge import judge, separate_stop_ids
     from vte_cascade.providers.local.decoding import Runner, greedy
     from vte_cascade.providers.local.models import DecodeConfig, ensure_pad_token, maths_prompt_ids
@@ -297,8 +297,13 @@ def main(argv=None):
         raise ValueError("threshold, warmup or token limit out of range")
     out = args.out.resolve()
     protected = [args.rows, DEV_IDS, DEV_SOURCE, args.manifest]
-    if (any(out == p.resolve() or (out.exists() and p.exists() and out.samefile(p)) for p in protected)
-            or any(out.is_relative_to(p.resolve()) for p in (REPO / "runs", args.draft_snapshot, args.teacher_snapshot))):
+    if (
+        any(out == p.resolve() or (out.exists() and p.exists() and out.samefile(p)) for p in protected)
+        or any(
+            out.is_relative_to(p.resolve())
+            for p in (REPO / "runs", args.draft_snapshot, args.teacher_snapshot)
+        )
+    ):
         raise ValueError("output cannot overwrite inputs or be inside runs or snapshots")
     _check_output_alias(out, (args.draft_snapshot, args.teacher_snapshot))
     data = args.rows.read_bytes()

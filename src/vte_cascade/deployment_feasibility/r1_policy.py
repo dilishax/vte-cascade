@@ -5,8 +5,8 @@ Its statistical interpretation requires exchangeable CAL and future requests, an
 that this single candidate was fixed before examining CAL. Neither is enforced here.
 """
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 from numbers import Real
 
 from ..core.ltt import PRIMARY_EPSILON, clopper_pearson_upper

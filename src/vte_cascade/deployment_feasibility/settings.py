@@ -13,7 +13,7 @@ import os
 import numpy as np
 
 from ..api_cost.setting import load_setting, read_small_outputs
-from ..core.ltt import EPSILONS, PRIMARY_EPSILON, accept, ltt_threshold
+from ..core.ltt import EPSILONS, PRIMARY_EPSILON
 
 DEFAULT_SETTINGS = {
     "cost_unit": "usd",

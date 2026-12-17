@@ -24,9 +24,7 @@ from __future__ import annotations
 import json
 import os
 
-import numpy as np
-
-from ..providers.api_client import CALLS, cached_records, model_dirname
+from ..providers.api_client import cached_records, model_dirname
 
 API_CALLS = ("G", "V", "S")
 CALL_ROLE = {"G": "teacher_generation", "V": "teacher_verification", "S": "teacher_short_answer"}
@@ -220,11 +218,9 @@ def cross_tokenizer_hybrid(study2_run: str, small_model: str, teacher: str, data
     while the verification pass can.
     """
     from ..core.ltt import EPSILONS, PRIMARY_EPSILON, accept, ltt_threshold
-
     from .settings import study2_settings
 
     cal = study2_settings(study2_run, teacher, dataset, "cal", "C5")
-    dev = study2_settings(study2_run, teacher, dataset, "dev", "C5")
     thresholds = {str(e): ltt_threshold(cal["score"], cal["D"], e) for e in EPSILONS}
     accepted = accept(cal["score"], thresholds[str(PRIMARY_EPSILON)])
     return {

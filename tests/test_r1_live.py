@@ -3,7 +3,6 @@ from pathlib import Path
 
 import pytest
 
-
 spec = importlib.util.spec_from_file_location("r1_live", Path(__file__).parents[1] / "scripts" / "r1_live.py")
 r1_live = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r1_live)
@@ -69,6 +68,7 @@ def test_accept_and_missing_score_fail_closed():
 def test_smoke_cli_runs_registered_dev_rows_with_warmup_and_resume(tmp_path, monkeypatch, capsys):
     import hashlib
     import json
+
     import numpy as np
 
     dev = tmp_path / "raw_dev.npz"
@@ -89,7 +89,7 @@ def test_smoke_cli_runs_registered_dev_rows_with_warmup_and_resume(tmp_path, mon
                 for name in ("models--Qwen--Qwen2.5-0.5B-Instruct", "models--meta-llama--Llama-3.1-8B-Instruct")}
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(json.dumps(manifest))
-    import torch
+    torch = pytest.importorskip("torch")
     monkeypatch.setattr(torch.cuda, "max_memory_allocated", lambda: 123)
     monkeypatch.setattr(torch.cuda, "max_memory_reserved", lambda: 456)
     seen = []
@@ -104,7 +104,11 @@ def test_smoke_cli_runs_registered_dev_rows_with_warmup_and_resume(tmp_path, mon
             "--draft-snapshot", str(tmp_path / "models--Qwen--Qwen2.5-0.5B-Instruct/snapshots" / ("a" * 40)),
             "--teacher-snapshot", str(tmp_path / "models--meta-llama--Llama-3.1-8B-Instruct/snapshots" / ("a" * 40)),
             "--out", str(out), "--threshold", "0.5", "--warmup", "1",
-            "--manifest", str(manifest_path), "--manifest-sha256", hashlib.sha256(manifest_path.read_bytes()).hexdigest()]
+            "--manifest",
+            str(manifest_path),
+            "--manifest-sha256",
+            hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+        ]
     r1_live.main(args)
     summary = json.loads(capsys.readouterr().out)
     assert summary["peak_allocated_bytes"] == 123 and summary["peak_reserved_bytes"] == 456
@@ -147,8 +151,11 @@ def test_smoke_rejects_unregistered_rows_and_unpinned_snapshots(tmp_path, monkey
     (tmp_path / "rows.jsonl").write_text('{"id":"train:2","question":"test"}\n')
     monkeypatch.setattr(r1_live, "DEV_IDS", tmp_path / "dev.npz")
     monkeypatch.setattr(r1_live, "DEV_SOURCE", tmp_path / "source.jsonl")
-    args = ["--rows", str(tmp_path / "rows.jsonl"), "--draft-snapshot", str(tmp_path),
-            "--teacher-snapshot", str(tmp_path), "--out", str(tmp_path / "out"), "--threshold", "0", "--manifest", str(tmp_path / "manifest"), "--manifest-sha256", "a" * 64]
+    args = [
+        "--rows", str(tmp_path / "rows.jsonl"), "--draft-snapshot", str(tmp_path),
+        "--teacher-snapshot", str(tmp_path), "--out", str(tmp_path / "out"),
+        "--threshold", "0", "--manifest", str(tmp_path / "manifest"), "--manifest-sha256", "a" * 64,
+    ]
     with pytest.raises(ValueError):
         r1_live.main(args)
     assert not (tmp_path / "out").exists()
@@ -164,8 +171,11 @@ def test_refuses_output_that_is_an_input(tmp_path, monkeypatch):
     rows.write_text(source.read_text())
     monkeypatch.setattr(r1_live, "DEV_IDS", dev)
     monkeypatch.setattr(r1_live, "DEV_SOURCE", source)
-    args = ["--rows", str(rows), "--draft-snapshot", str(tmp_path),
-            "--teacher-snapshot", str(tmp_path), "--out", str(source), "--threshold", "0", "--manifest", str(tmp_path / "manifest"), "--manifest-sha256", "a" * 64]
+    args = [
+        "--rows", str(rows), "--draft-snapshot", str(tmp_path),
+        "--teacher-snapshot", str(tmp_path), "--out", str(source),
+        "--threshold", "0", "--manifest", str(tmp_path / "manifest"), "--manifest-sha256", "a" * 64,
+    ]
     before = source.read_bytes()
     with pytest.raises(ValueError, match="output"):
         r1_live.main(args)
@@ -228,7 +238,11 @@ def test_snapshot_alias_output_is_rejected(tmp_path):
 
 
 def test_parent_termination_kills_worker(tmp_path):
-    import os, signal, subprocess, sys, time
+    import os
+    import signal
+    import subprocess
+    import sys
+    import time
     marker = tmp_path / "child"
     runner = Path(__file__).parents[1] / "scripts" / "r1_live.py"
     child_code = f"import os,time; open({str(marker)!r}, 'w').write(str(os.getpid())); time.sleep(30)"
@@ -275,8 +289,8 @@ def test_summary_aggregates_sanitized_counts_and_finite_timings():
 
 
 def test_cuda_initialized_before_reset_and_model_loading(monkeypatch):
-    import torch
-    import transformers
+    torch = pytest.importorskip("torch")
+    transformers = pytest.importorskip("transformers")
 
     calls = []
     monkeypatch.setattr(torch.cuda, "is_available", lambda: True)

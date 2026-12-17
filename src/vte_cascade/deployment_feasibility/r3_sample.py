@@ -94,22 +94,26 @@ def prior_exposure():
         *sorted(Path("../pilot_v7").glob("**/pool_ids.json")),
         *sorted(Path("../pilot_v8_1").glob("**/pool_ids.json")),
     ):
-        source_ids[path] = set(map(int, read_json(path)))
+        if path.exists():
+            source_ids[path] = set(map(int, read_json(path)))
     for path in (
         Path("r1_dev_diagnostic_20261126/gsm8k_dev.jsonl"),
         runs / "automix/samples/gsm8k_cal.jsonl",
         runs / "automix/samples/gsm8k_test.jsonl",
         runs / "advisor-revision/live_api_r2/paired.jsonl",
     ):
-        ids = [json.loads(line)["id"] for line in path.open()]
-        source_ids[path] = {int(i.removeprefix("train:")) for i in ids if i.startswith("train:")}
+        if path.exists():
+            ids = [json.loads(line)["id"] for line in path.open()]
+            source_ids[path] = {int(i.removeprefix("train:")) for i in ids if i.startswith("train:")}
     prior_p2 = Path("../coding/p2/p2.py")
-    ast_data = ast.parse(prior_p2.read_text())
-    shots = next(
-        ast.literal_eval(st.value)
-        for st in ast_data.body
-        if isinstance(st, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SHOTS" for t in st.targets)
-    )
+    shots = []
+    if prior_p2.exists():
+        ast_data = ast.parse(prior_p2.read_text())
+        shots = next(
+            ast.literal_eval(st.value)
+            for st in ast_data.body
+            if isinstance(st, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "SHOTS" for t in st.targets)
+        )
     # Conservatively reserve all 2,500 candidates of the recorded early P2 design.
     source_ids[prior_p2] = set(map(int, np.random.default_rng(0).choice(GSM8K_TRAIN_ROWS, 2500, replace=False)))
     prior_ids = set().union(*source_ids.values())

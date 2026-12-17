@@ -20,9 +20,28 @@ dependencies = [
 vte = "vte_cascade.cli:main"
 
 [project.optional-dependencies]
-gpu = ["torch==2.11.0", "transformers==4.51.3", "accelerate==1.15.0", "datasets==5.0.1"]
+analysis = [
+  "matplotlib==3.11.2",
+  "requests==2.34.2",
+  "tqdm==4.70.1",
+  "psutil==7.2.2",
+  "datasets==5.0.1",
+]
+gpu = [
+  "torch==2.11.0",
+  "transformers==4.51.3",
+  "accelerate==1.15.0",
+  "datasets==5.0.1",
+]
 figures = ["matplotlib==3.11.2"]
-dev = ["pytest==9.2.0", "black==26.10.1", "isort==9.0.2", "ruff==0.17.5", "pre-commit==4.7.0"]
+dev = [
+  "pytest==9.2.0",
+  "ruff==0.17.5",
+  "black==26.10.1",
+  "isort==9.0.2",
+  "pre-commit==4.7.0",
+  "opentimestamps-client==0.8.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

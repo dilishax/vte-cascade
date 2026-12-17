@@ -12,10 +12,7 @@ import os
 import numpy as np
 import pytest
 
-from vte_cascade.deployment_feasibility import economics as ec
-from vte_cascade.deployment_feasibility import gate as gate_mod
-from vte_cascade.deployment_feasibility import prediction as pred
-from vte_cascade.deployment_feasibility import regimes as reg
+from vte_cascade.deployment_feasibility import economics as ec, gate as gate_mod, prediction as pred, regimes as reg
 from vte_cascade.deployment_feasibility.settings import sigmoid, training_free_score
 
 RUNS = os.environ.get("VTE_RUNS_DIR", "runs")
@@ -131,7 +128,7 @@ def _interval(score, d, small, verify, large, epsilon=0.10, n_cal=100):
 def test_gate_proceeds_when_the_saving_is_clearly_positive():
     score, d, small, verify, large = _synthetic_set(n=200, disagreement_rate=0.02, r_v=0.05, r_s=0.05)
     stats = gate_mod.sample_statistics(score, d, small, verify, large, epsilon=0.10)
-    split = gate_mod.split_estimates(score, d, small, verify, large, epsilon=0.10)
+    _ = gate_mod.split_estimates(score, d, small, verify, large, epsilon=0.10)
     decision = gate_mod.decide(
         stats, _projection(score, d, small, verify, large), _interval(score, d, small, verify, large),
         setup_cost=10.0, traffic_horizon=10_000, cost_unit="usd",
@@ -169,7 +166,7 @@ def test_gate_reports_no_economic_case_when_the_verify_pass_is_expensive():
     """r_v > 1: the verification pass costs more than the teacher's whole answer."""
     score, d, small, verify, large = _synthetic_set(n=60, r_v=1.5)
     stats = gate_mod.sample_statistics(score, d, small, verify, large, epsilon=0.10)
-    split = gate_mod.split_estimates(score, d, small, verify, large, epsilon=0.10)
+    _ = gate_mod.split_estimates(score, d, small, verify, large, epsilon=0.10)
     decision = gate_mod.decide(
         stats, _projection(score, d, small, verify, large), _interval(score, d, small, verify, large),
         setup_cost=10.0, traffic_horizon=10_000, cost_unit="usd",
@@ -184,7 +181,7 @@ def test_gate_reports_missing_scores():
     score[0] = np.nan
     stats = gate_mod.sample_statistics(score, d, small, verify, large, epsilon=0.10)
     assert stats["n_missing_scores"] == 1
-    split = gate_mod.split_estimates(score, d, small, verify, large, epsilon=0.10)
+    _ = gate_mod.split_estimates(score, d, small, verify, large, epsilon=0.10)
     decision = gate_mod.decide(
         stats, _projection(score, d, small, verify, large), _interval(score, d, small, verify, large),
         setup_cost=10.0, traffic_horizon=10_000, cost_unit="usd",
@@ -197,7 +194,7 @@ def test_gate_reports_one_class_auroc():
     d = np.zeros_like(d)  # no disagreement at all
     stats = gate_mod.sample_statistics(score, d, small, verify, large, epsilon=0.10)
     assert stats["one_class_auroc"] is True
-    split = gate_mod.split_estimates(score, d, small, verify, large, epsilon=0.10)
+    _ = gate_mod.split_estimates(score, d, small, verify, large, epsilon=0.10)
     decision = gate_mod.decide(
         stats, _projection(score, d, small, verify, large), _interval(score, d, small, verify, large),
         setup_cost=10.0, traffic_horizon=10_000, cost_unit="usd",

@@ -1,0 +1,10 @@
+# Pinned GPU stack for from-scratch GPU reproduction (NVIDIA CUDA 12.6, driver >= 525).
+# Install on top of requirements-analysis.txt (or use requirements.txt for the full frozen GPU lockfile).
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.11.0+cu126
+transformers==4.51.3
+accelerate==1.15.0
+datasets==5.0.1
+safetensors==0.8.0
+tokenizers==0.21.4
+huggingface-hub==0.36.2

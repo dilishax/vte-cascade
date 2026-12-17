@@ -72,7 +72,7 @@ def main() -> None:
     import torch
 
     from vte_cascade.providers.local.decoding import DecodeConfig, Runner, greedy
-    from vte_cascade.providers.local.gpu_timing import synchronize, timed
+    from vte_cascade.providers.local.gpu_timing import synchronize
     from vte_cascade.providers.local.models import (
         judge_suffix_ids,
         load_model,

@@ -15,17 +15,8 @@ import numpy as np
 
 from ..core.ltt import PRIMARY_EPSILON, accept, ltt_threshold
 from ..registration.prediction_files import require_prediction_file, write_prediction_file
-from . import fidelity as fid
-from . import gate as gate_mod
-from . import prediction as pred
-from . import regimes as reg
+from . import fidelity as fid, gate as gate_mod, prediction as pred, regimes as reg
 from .economics import (
-    CASCADE,
-    LARGE,
-    SD,
-    SMALL,
-    VTE,
-    first_positive_volume,
     net_savings,
     pdf_break_even_volume,
     pdf_first_positive_volume,
@@ -37,7 +28,6 @@ from .economics import (
 from .settings import (
     STUDY2_DATASETS,
     TASK_PROFILES,
-    load_settings,
     study1_round,
     study2_settings,
     study3_settings,
@@ -127,7 +117,6 @@ def _alpha_and_ratios(s: dict, epsilon: float = PRIMARY_EPSILON) -> dict:
 # ---------------------------------------------------------------- stage: audit
 def stage_audit(runs: str, out: str, settings: dict) -> dict:
     """Inventory of the reused artifacts: paths, ids, splits, hashes, fields, missing inputs."""
-    from ..providers.api_client import model_dirname
     from ..registration.prediction_files import sha256_file
 
     rows = []
@@ -742,7 +731,6 @@ def stage_evaluate(runs: str, out: str, settings: dict, run_dir: str) -> dict:
     profiles = []
     for model in _models_in(run):
         for ds in STUDY2_DATASETS_ORDER:
-            key = f"{model}|{ds}"
             cal = study2_settings(run, model, ds, "cal", "C5", unit=unit)
             test = study2_settings(run, model, ds, "test", "C5", unit=unit, test_log_path=_test_log(runs))
             p = pred.predict(
@@ -758,7 +746,9 @@ def stage_evaluate(runs: str, out: str, settings: dict, run_dir: str) -> dict:
                     "profile": TASK_PROFILES[ds],
                     "dataset": ds,
                     "model": model,
-                    "cost_basis": "logged component replay (token counts x the dated list price of the pinned endpoint)",
+                    "cost_basis": (
+                        "logged component replay (token counts x the dated list price of the pinned endpoint)"
+                    ),
                     "prediction": p,
                     "observation": o,
                     "comparison": c,

@@ -36,7 +36,7 @@ def p4_manifest(run):
 
 
 def fake_pipeline(monkeypatch, fail_on=None):
-    import torch
+    torch = pytest.importorskip("torch")
 
     from vte_cascade.api_cost import local_stage
     from vte_cascade.core import verifier

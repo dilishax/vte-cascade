@@ -13,8 +13,8 @@ import os
 
 import numpy as np
 
-from ..paper.figures import INK, INK_2, NEUTRAL, SERIES, SURFACE, _style
-from .economics import CASCADE, LARGE, SD, SMALL, VTE, phase_grid
+from ..paper.figures import INK, INK_2, NEUTRAL, SERIES, _style
+from .economics import CASCADE, LARGE, SD, SMALL, VTE
 
 REGION_COLOR = {
     VTE: SERIES[0],
@@ -112,7 +112,14 @@ def phase_figure(
         ax.plot(alpha, alpha_c - alpha, color=INK_2, lw=1.0, ls="--", label="VtE vs the small-only cascade")
     if SD in grid["costs"]:
         sd = float(grid["costs"][SD][0, 0])
-        ax.plot(alpha, alpha + (sd - r_s - 1.0), color=REGION_COLOR[SD], lw=1.0, ls="-", label="VtE vs speculative decoding")
+        ax.plot(
+            alpha,
+            alpha + (sd - r_s - 1.0),
+            color=REGION_COLOR[SD],
+            lw=1.0,
+            ls="-",
+            label="VtE vs speculative decoding",
+        )
     for p in points or []:
         ax.scatter([p["alpha"]], [p["r_v"]], s=46, marker="o", color=INK, zorder=5, label=p.get("label", ""))
         if p.get("annotate"):
@@ -159,9 +166,9 @@ def response_length_panel(
     import matplotlib.pyplot as plt
 
     _style(plt)
-    l = np.asarray(lengths, float)[:, None]
+    lengths_col = np.asarray(lengths, float)[:, None]
     a = np.asarray(alpha_grid, float)[None, :]
-    c_large = prompt_tokens * p_in + l * p_out
+    c_large = prompt_tokens * p_in + lengths_col * p_out
     c_verify = verify_in * p_in + verify_out * p_out
     r_v = c_verify / c_large
     r_s = small_cost / c_large

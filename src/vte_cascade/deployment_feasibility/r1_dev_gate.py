@@ -8,7 +8,6 @@ from ..tasks.answers import disagreement_label, parse_answer
 from . import gate
 from .r1_plan import CAL_SIZE, DEV_GATE_SIZE
 
-
 HORIZONS = (100, 500, 1000, 10000)
 BASELINE = "direct teacher"
 

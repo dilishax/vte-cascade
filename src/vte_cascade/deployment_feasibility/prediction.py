@@ -32,7 +32,11 @@ def saving_of(setting: dict, accepted: np.ndarray) -> dict:
     a = np.asarray(accepted, float)
     cost = setting["cost"]
     large = np.asarray(cost["large"], float)
-    per_q = float((a * large).mean() - np.asarray(cost["small"], float).mean() - np.asarray(cost["verify"], float).mean())
+    per_q = float(
+        (a * large).mean()
+        - np.asarray(cost["small"], float).mean()
+        - np.asarray(cost["verify"], float).mean()
+    )
     mean_large = float(large.mean())
     return {
         "saving_per_query": per_q,
@@ -57,7 +61,12 @@ def predict(
     accepted = accept(setting_cal["score"], t_hat)
     sav = saving_of(setting_cal, accepted)
     setup = (
-        float(n_calibration) * (sav["mean_cost_large"] + np.asarray(setting_cal["cost"]["small"]).mean() + np.asarray(setting_cal["cost"]["verify"]).mean())
+        float(n_calibration)
+        * (
+            sav["mean_cost_large"]
+            + np.asarray(setting_cal["cost"]["small"]).mean()
+            + np.asarray(setting_cal["cost"]["verify"]).mean()
+        )
         if setup_cost is None
         else float(setup_cost)
     )
