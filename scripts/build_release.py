@@ -1,7 +1,7 @@
 """Build the release folder and the anonymous single-commit export from committed HEAD code and saved outputs.
 
   python scripts/build_release.py --runs runs --release release --export export
-  python scripts/build_release.py --skip-runs-tar
+  VTE_LEAK_TERMS="term1,term2" python scripts/build_release.py --skip-runs-tar
 
 release/   vte-cascade/ (committed HEAD with identifying SPECs withheld and machine paths sanitized in the
            export copy only), runs/ (omitted with --skip-runs-tar), SHA256SUMS
@@ -39,23 +39,27 @@ IDENTITY = {"GIT_AUTHOR_NAME": "AUTHOR NAME", "GIT_AUTHOR_EMAIL": "author@exampl
 DATE = "2026-12-17T00:00:00+00:00"
 
 # Generic workstation-path patterns applied ONLY inside the exported anonymous copy (main repo remains untouched).
-_HOME_PREFIX = "/" + "home/[^/\\s\"'`]+"
+# Constructed from parts so this script itself never embeds literal home-path prefixes.
+_USER_SEG = r"[^/\s\"'`]+"
+_HOME_ROOT = r"(?:/" + "home/" + _USER_SEG + r"|/" + "Users/" + _USER_SEG + r")"
+_HOME_OR_TILDE = r"(?:" + _HOME_ROOT + r"|~)"
+_DESKTOP_WS = _HOME_OR_TILDE + "/" + "Desktop/" + _USER_SEG
 EXPORT_PATH_REPLACEMENTS = [
-    (re.compile(_HOME_PREFIX + r"/Desktop/FINAL_CHANCE/vte-cascade-advisor-revision"), "<REPO_ROOT>"),
-    (re.compile(_HOME_PREFIX + r"/Desktop/FINAL_CHANCE/vte-cascade-unified"), "<PRIOR_REPO>"),
-    (re.compile(_HOME_PREFIX + r"/Desktop/FINAL_CHANCE/vte-cascade-study4"), "<STUDY4_REPO>"),
-    (re.compile(_HOME_PREFIX + r"/Desktop/FINAL_CHANCE"), "<WORKSPACE>"),
-    (re.compile(_HOME_PREFIX), "<HOME>"),
+    (re.compile(_DESKTOP_WS + r"/vte-cascade-advisor-revision"), "<REPO_ROOT>"),
+    (re.compile(_DESKTOP_WS + r"/vte-cascade-unified"), "<PRIOR_REPO>"),
+    (re.compile(_DESKTOP_WS + r"/vte-cascade-study4"), "<STUDY4_REPO>"),
+    (re.compile(_DESKTOP_WS), "<WORKSPACE>"),
+    (re.compile(_HOME_ROOT), "<HOME>"),
+    (re.compile(r"~" + "/" + "Desktop"), "<HOME>/Desktop"),
 ]
 
-# Leak patterns constructed without embedding raw trigger literals into source lines checked by --check-leaks.
-_LEAK_TOKENS = (
+# Generic hardcoded leak patterns (no personal names or workspace-specific folder names).
+_GENERIC_LEAK_TOKENS = (
     ("api_key_prefix", "sk" + "-or-"),
-    ("home_path", "/" + "home/"),
-    ("user_handle", "di" + "li"),
-    ("advisor_name", "Kash" + "efi"),
+    ("linux_home_path", "/" + "home/"),
+    ("macos_home_path", "/" + "Users/"),
+    ("tilde_desktop_path", "~/" + "Desktop/"),
 )
-LEAK_REGEX = re.compile("|".join(f"(?P<{name}>{re.escape(tok)})" for name, tok in _LEAK_TOKENS), re.IGNORECASE)
 
 # Explicit security-guard files whose assertions check that no API key is present (not actual keys).
 GUARD_ALLOWLIST = {
@@ -64,6 +68,22 @@ GUARD_ALLOWLIST = {
     "scripts/study4_server_setup.sh": ("sk" + "-or-v[1]",),
 }
 BINARY_EXTS = {".gz", ".png", ".pdf", ".ots", ".npz", ".pkl", ".tar", ".zip", ".whl"}
+
+
+def build_leak_regex(extra_terms: list[str] | None = None) -> re.Pattern[str]:
+    """Compile generic leak patterns plus any runtime-provided extra terms."""
+    parts = [f"(?P<{name}>{re.escape(tok)})" for name, tok in _GENERIC_LEAK_TOKENS]
+    for idx, term in enumerate(extra_terms or ()):
+        clean = term.strip()
+        if clean:
+            parts.append(f"(?P<extra_{idx}>{re.escape(clean)})")
+    return re.compile("|".join(parts), re.IGNORECASE)
+
+
+def parse_extra_terms(raw: str | None) -> list[str]:
+    if not raw:
+        return []
+    return [t.strip() for t in raw.split(",") if t.strip()]
 
 
 def sha256(path: str | Path) -> str:
@@ -111,8 +131,9 @@ def sanitize_export_paths(tree_root: str) -> list[tuple[str, str, str]]:
     return sanitized
 
 
-def scan_leaks(tree_root: str) -> list[str]:
-    """Scan every non-binary file in ``tree_root`` for personal names, home paths, or API keys."""
+def scan_leaks(tree_root: str, extra_terms: list[str] | None = None) -> list[str]:
+    """Scan every non-binary file in ``tree_root`` for generic path/key leaks and any extra terms."""
+    leak_regex = build_leak_regex(extra_terms)
     hits: list[str] = []
     root_path = Path(tree_root)
     for path in sorted(root_path.rglob("*")):
@@ -127,7 +148,7 @@ def scan_leaks(tree_root: str) -> list[str]:
         for lineno, line in enumerate(lines, 1):
             if allowed and any(tok in line for tok in allowed):
                 continue
-            match = LEAK_REGEX.search(line)
+            match = leak_regex.search(line)
             if match:
                 hits.append(f"{rel}:{lineno} [{match.lastgroup}] {line.strip()[:120]}")
     return hits
@@ -210,7 +231,12 @@ def main() -> None:
         "--check-leaks",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="fail if any personal name, workstation path, or API key pattern appears in export/vte-cascade/",
+        help="fail if any workstation path, API key prefix, or --extra-leak-terms match appears in export/vte-cascade/",
+    )
+    parser.add_argument(
+        "--extra-leak-terms",
+        default=os.environ.get("VTE_LEAK_TERMS", ""),
+        help="comma-separated extra case-insensitive leak terms (defaults to env var VTE_LEAK_TERMS)",
     )
     a = parser.parse_args()
     if subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip():
@@ -228,7 +254,8 @@ def main() -> None:
     shutil.copytree(f"{a.release}/vte-cascade", repo)
 
     if a.check_leaks:
-        leaks = scan_leaks(repo)
+        extra_terms = parse_extra_terms(a.extra_leak_terms)
+        leaks = scan_leaks(repo, extra_terms=extra_terms)
         if leaks:
             print("PRIVACY / PATH / KEY LEAK CHECK FAILED:", file=sys.stderr)
             for hit in leaks[:50]:
@@ -236,7 +263,10 @@ def main() -> None:
             if len(leaks) > 50:
                 print(f"  ... and {len(leaks) - 50} more matches", file=sys.stderr)
             sys.exit(1)
-        print(f"leak check PASSED: 0 leaks in {repo} ({len(sanitized)} files path-sanitized in export copy)")
+        print(
+            f"leak check PASSED: 0 leaks in {repo} "
+            f"({len(sanitized)} files path-sanitized in export copy; {len(extra_terms)} extra terms checked)"
+        )
 
     env = dict(os.environ, **IDENTITY, GIT_COMMITTER_NAME=IDENTITY["GIT_AUTHOR_NAME"])
     env |= {"GIT_COMMITTER_EMAIL": IDENTITY["GIT_AUTHOR_EMAIL"], "GIT_AUTHOR_DATE": DATE, "GIT_COMMITTER_DATE": DATE}

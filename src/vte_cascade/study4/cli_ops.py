@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import re
 from pathlib import Path
 
 from ..deployment_feasibility.r3_sample import digest, read_json, write_json
@@ -15,6 +16,31 @@ FROZEN_PHASE_A_DIR = Path("results/study4/phaseA")
 DEFAULT_RUN_DIR = Path("runs/study4/gate")
 DEFAULT_SPEC = Path("docs/study4/SPEC.md")
 DEFAULT_TEACHERS = Path("configs/study4/teachers.json")
+DEFAULT_WITHHELD = Path("preregistration/WITHHELD.md")
+_WITHHELD_ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([0-9a-fA-F]{64})`\s*\|")
+
+
+def _parse_withheld_sha256(withheld_path: Path, target_rel: str) -> str | None:
+    """Return the recorded 64-hex SHA-256 for ``target_rel`` from ``WITHHELD.md``, or ``None``."""
+    if not withheld_path.is_file():
+        return None
+    for line in withheld_path.read_text(encoding="utf-8").splitlines():
+        m = _WITHHELD_ROW_RE.match(line.strip())
+        if m and m.group(1) == target_rel:
+            return m.group(2).lower()
+    return None
+
+
+def _find_withheld_file(spec: Path) -> Path | None:
+    """Locate ``preregistration/WITHHELD.md`` relative to ``spec``'s repo root or CWD."""
+    candidates: list[Path] = []
+    if len(spec.parts) >= 3 and spec.parent.name == "study4" and spec.parent.parent.name == "docs":
+        candidates.append(spec.parent.parent.parent / DEFAULT_WITHHELD)
+    candidates.append(DEFAULT_WITHHELD)
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    return None
 
 
 def _compare_values(new, old, path: str = "", tol: float = 1e-12) -> list[tuple[str, str]]:
@@ -119,13 +145,57 @@ def verify_locks(
         return actual
 
     # 1. Protocol SPEC & teachers config
-    spec_sha = record(
-        "docs/study4/SPEC.md",
-        spec,
-        summary_integrity.get("spec_sha256"),
-        ots_required=True,
-        note="frozen protocol",
+    manifest_spec_sha = (
+        read_json(run / "manifest.json").get("spec_sha256") if (run / "manifest.json").is_file() else None
     )
+    expected_spec_sha = summary_integrity.get("spec_sha256") or manifest_spec_sha
+    if spec.is_file():
+        spec_sha = record(
+            "docs/study4/SPEC.md",
+            spec,
+            expected_spec_sha,
+            ots_required=True,
+            note="frozen protocol",
+        )
+    else:
+        withheld_path = _find_withheld_file(spec)
+        withheld_sha = _parse_withheld_sha256(withheld_path, "docs/study4/SPEC.md") if withheld_path else None
+        ots_path = Path(f"{spec}.ots")
+        ots_present = ots_path.is_file()
+        if (
+            withheld_sha is not None
+            and (expected_spec_sha is None or withheld_sha == expected_spec_sha)
+            and ots_present
+        ):
+            rows.append(
+                {
+                    "artifact": "docs/study4/SPEC.md",
+                    "status": "WITHHELD",
+                    "sha256": withheld_sha[:16],
+                    "ots": "present",
+                    "note": "double-blind withheld; SHA-256 recorded in preregistration/WITHHELD.md",
+                }
+            )
+            spec_sha = withheld_sha
+        else:
+            if withheld_sha is None:
+                detail = f"missing file: {spec} (and not recorded in preregistration/WITHHELD.md)"
+            elif expected_spec_sha is not None and withheld_sha != expected_spec_sha:
+                detail = (
+                    f"WITHHELD.md hash mismatch (expected {expected_spec_sha[:12]}..., got {withheld_sha[:12]}...)"
+                )
+            else:
+                detail = f"missing .ots proof: {ots_path}"
+            rows.append(
+                {
+                    "artifact": "docs/study4/SPEC.md",
+                    "status": "FAIL",
+                    "sha256": withheld_sha[:16] if withheld_sha else "MISSING",
+                    "ots": "present" if ots_present else "MISSING",
+                    "note": detail,
+                }
+            )
+            spec_sha = None
     record(
         "configs/study4/teachers.json",
         teachers,
@@ -241,7 +311,7 @@ def verify_locks(
                 }
             )
 
-    all_ok = all(r["status"] == "PASS" for r in rows)
+    all_ok = all(r["status"] in ("PASS", "WITHHELD") for r in rows)
     return all_ok, rows
 
 
@@ -261,7 +331,7 @@ def format_lock_table(rows: list[dict]) -> str:
     ]
     for r in rows:
         lines.append(fmt.format(r["artifact"], r["status"], r["sha256"], r["ots"], r["note"]))
-    passed = sum(1 for r in rows if r["status"] == "PASS")
+    passed = sum(1 for r in rows if r["status"] in ("PASS", "WITHHELD"))
     lines.append(f"Summary: {passed}/{len(rows)} checks PASSED")
     return "\n".join(lines)
 
