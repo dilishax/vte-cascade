@@ -6,7 +6,7 @@
  "measured": false,
  "detail": "the installed transformers has the cross-tokenizer candidate generator and its token translator: assisted generation across tokenizers is implemented. Whether it beats the teacher's own greedy decoding is unmeasured here (N/A) until the aligned comparison of the run plan exists.",
  "sources": [
-  "/home/dili/Desktop/FINAL_CHANCE/vte-cascade-advisor-revision/.venv/lib/python3.11/site-packages/transformers/generation/candidate_generator.py",
-  "/home/dili/Desktop/FINAL_CHANCE/vte-cascade-advisor-revision/.venv/lib/python3.11/site-packages/transformers/generation/utils.py"
+  "<venv>/site-packages/transformers/generation/candidate_generator.py",
+  "<venv>/site-packages/transformers/generation/utils.py"
  ]
 }

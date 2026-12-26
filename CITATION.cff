@@ -1,18 +1,26 @@
 cff-version: 1.2.0
-message: "If you use this code or the released outputs, please cite the paper (placeholder until it is public)."
+message: "If you use this code or the released outputs, please cite the companion manuscript."
 title: "vte-cascade: Verify-then-Escalate cascades (code, pre-registration and results)"
 type: software
 license: MIT
 version: 0.1.0
-date-released: 2026-11-14
+date-released: 2026-12-26
+repository-code: "https://github.com/dilishax/vte-cascade"
 authors:
-  - family-names: "[FAMILY NAME PLACEHOLDER]"
-    given-names: "[GIVEN NAME PLACEHOLDER]"
-    affiliation: "[AFFILIATION PLACEHOLDER]"
+  - family-names: "Sharifi"
+    given-names: "Mohammadreza"
+    affiliation: "Department of Computer Engineering, ST.C., Islamic Azad University, Tehran, Iran"
+  - family-names: "Kashefi"
+    given-names: "Amirhosein"
+    affiliation: "Department of Computer Engineering, ST.C., Islamic Azad University, Tehran, Iran"
 preferred-citation:
   type: article
-  title: "[PAPER TITLE PLACEHOLDER]"
+  title: "Cost Concentration and Pre-Deployment Forecasting in Language Model Cascades: When Does Verification Pay?"
   authors:
-    - family-names: "[FAMILY NAME PLACEHOLDER]"
-      given-names: "[GIVEN NAME PLACEHOLDER]"
+    - family-names: "Sharifi"
+      given-names: "Mohammadreza"
+      affiliation: "Department of Computer Engineering, ST.C., Islamic Azad University, Tehran, Iran"
+    - family-names: "Kashefi"
+      given-names: "Amirhosein"
+      affiliation: "Department of Computer Engineering, ST.C., Islamic Azad University, Tehran, Iran"
   year: 2026

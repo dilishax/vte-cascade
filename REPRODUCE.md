@@ -4,7 +4,9 @@ Reproduction is organized into three tiers. Run all commands from the repository
 
 ## Tier 1 — Fast CPU Verification (~2 min, USD 0, No GPU)
 
-Verifies cryptographic locks, runs CPU unit/naming/frozen/Study 4 tests, and reproduces Study 4's offline gate evaluation and closeout outputs against frozen `results/study4/gate/`.
+### 1A. Immediate Fresh-Clone Checks (no extra download)
+
+These checks run immediately after `git clone` without downloading `runs/`:
 
 ```bash
 # 1. Create CPU-only Python 3.11 virtual environment (no torch/CUDA)
@@ -16,20 +18,43 @@ make install-dev
 #   uv pip install --python .venv/bin/python -r requirements-dev.txt
 #   uv pip install --python .venv/bin/python --no-deps -e .
 
-# 2. Verify Study 4 SHA-256 locks, hash chains, .ots proofs, and untouched B1/B2 blocks
-.venv/bin/vte study4 verify-locks
-
-# 3. Verify frozen Studies 1-3 source archives
+# 2. Verify frozen Studies 1-3 source archives (-> FROZEN CODE OK)
 .venv/bin/vte frozen verify
 
-# 4. Run Study 4, naming, and frozen-archive test suites
-make test-study4
+# 3. Run Study 4, naming, and frozen-archive test suites (58 passed) and linter
+make test-study4 && make lint
 
-# 5. Re-evaluate Study 4 GATE and recompute closeout outputs into a non-frozen dir
+# 4. Run full CPU unit, mock-API, sandbox, lock, naming, and frozen-archive suite (260 passed, 8 skipped)
+make test
+```
+
+Optional: re-render manuscript PDF figures directly from frozen `results/` (no `runs/` required):
+
+```bash
+.venv/bin/python scripts/render_paper_figures.py --out results_reproduced/paper_figures
+```
+
+### 1B. Study 4 Lock Verification & Offline Replay (requires `vte_cascade_runs.tar.gz`)
+
+Study 4 lock verification and offline replay read the cached run artifacts from `runs/`, distributed as `vte_cascade_runs.tar.gz` on [GitHub Release `v1.0.0`](https://github.com/dilishax/vte-cascade/releases/tag/v1.0.0).
+
+```bash
+# 1. Download and verify SHA-256 of the release archive
+curl -L -o vte_cascade_runs.tar.gz \
+  https://github.com/dilishax/vte-cascade/releases/download/v1.0.0/vte_cascade_runs.tar.gz
+echo "292109aa0f8885bb197cf55e7b107ba78b61d8366391c8c13ce863091eac6e75  vte_cascade_runs.tar.gz" | sha256sum -c -
+
+# 2. Unpack into runs/
+mkdir -p runs && tar -xzf vte_cascade_runs.tar.gz -C runs
+
+# 3. Verify Study 4 SHA-256 locks, hash chains, .ots proofs, and untouched B1/B2 blocks
+.venv/bin/vte study4 verify-locks
+
+# 4. Re-evaluate Study 4 GATE and recompute closeout outputs into a non-frozen dir
 make reproduce-study4
 ```
 
-Expected Tier 1 outcomes:
+Expected Tier 1B outcomes:
 - `vte study4 verify-locks`: `10/10 checks PASSED` (`SPEC.md` digest in `preregistration/WITHHELD.md` + `.ots`, `teachers.json`, `manifest.json`, `predictions_L0.json`, `predictions_L1.json`, `L1 -> L0`, `evaluation.json`, `evaluation -> L1`, `api_latency.csv`, and untouched `B1`/`B2`).
 - `make reproduce-study4`: `verdict: "REGIME-SUPPORTED"`, `compare_frozen.ok: true` with `0` mismatches across `evaluation.json`, `closeout_summary.json`, and all 9 closeout CSV tables.
 
@@ -41,7 +66,7 @@ Optional Study 4 Phase A offline replay (~1 min CPU, non-destructive):
 
 ## Cryptographic Verification
 
-- **Study 4 lock chain (`SPEC` -> `manifest` -> `L0` -> `L1` -> `evaluation`)**: Run `.venv/bin/vte study4 verify-locks`. This verifies every SHA-256 lock file, cross-file hash link, `.ots` proof presence, and confirms that reserved confirmation blocks `B1`/`B2` were never drafted, queried, or executed.
+- **Study 4 lock chain (`SPEC` -> `manifest` -> `L0` -> `L1` -> `evaluation`)**: Run `.venv/bin/vte study4 verify-locks` (after unpacking `vte_cascade_runs.tar.gz` into `runs/`). This verifies every SHA-256 lock file, cross-file hash link, `.ots` proof presence, and confirms that reserved confirmation blocks `B1`/`B2` were never drafted, queried, or executed.
 - **Studies 1–3 source archives & pre-TEST rebuild**: Run `.venv/bin/vte frozen verify` and `.venv/bin/pytest -m data tests/test_prediction_rebuild.py` (rebuilds all 5 Studies 1–3 prediction files with TEST file reads blocked).
 - **OpenTimestamps proofs (`.ots`)**: Verify blockchain anchoring with `opentimestamps-client` (installed via `requirements-dev.txt`):
   ```bash
@@ -53,11 +78,11 @@ Optional Study 4 Phase A offline replay (~1 min CPU, non-destructive):
 
 ## Tier 2 — Full Offline Reproduction from Saved `runs/` (~25–30 min, CPU, USD 0)
 
-Reproduces all tables, figures, prediction files, and verdicts across **Studies 1–3, AutoMix, Market Map, R3 / Deployment Feasibility, and Study 4** from the saved `runs/` archive.
+Reproduces all tables, figures, offline manuscript audits, prediction files, and verdicts across **Studies 1–3, AutoMix, Market Map, R3 / Deployment Feasibility, and Study 4** from the unpacked `runs/` archive.
 
 ### Expected `runs/` Layout
 
-Unpack the release run archive into `runs/` so it contains:
+Unpack `vte_cascade_runs.tar.gz` into `runs/` (`mkdir -p runs && tar -xzf vte_cascade_runs.tar.gz -C runs`) so it contains:
 
 | Folder | Contents |
 |---|---|
@@ -87,10 +112,21 @@ done
 make reproduce-study4
 .venv/bin/vte study4 phase-a --out results_reproduced/study4/phaseA
 
-# 5. Run full CPU unit + equivalence + prediction-rebuild test suites
+# 5. Reproduce manuscript offline audits (Paper Tables 4, 7, C.15, C.16) and figures into results_reproduced/
+.venv/bin/python scripts/compute_kappa_audit.py --runs runs --out results_reproduced/paper_audits
+.venv/bin/python scripts/compute_fixed_grid_ltt.py --runs runs --out results_reproduced/paper_audits
+.venv/bin/python scripts/render_paper_figures.py --out results_reproduced/paper_figures
+
+# 6. Run full CPU unit + equivalence + prediction-rebuild test suites
 make test
 .venv/bin/pytest -m data
 ```
+
+### Paper Offline Audits & Figure Scripts
+
+- `scripts/compute_kappa_audit.py`: Computes the 29-setting cross-study cost-concentration audit (`kappa_0`, `kappa_1`, `kappa_A`, Paper Table 4 & Table C.15) into `results_reproduced/paper_audits/kappa_cross_study.{csv,json}` (matches frozen `results/paper_audits/`).
+- `scripts/compute_fixed_grid_ltt.py`: Computes the CAL-independent fixed-grid and DEV-quantile LTT audit on Study 2 and R3 (Paper Table 7 & Table C.16) into `results_reproduced/paper_audits/ltt_fixed_grid_audit.{csv,json}` (matches frozen `results/paper_audits/`).
+- `scripts/render_paper_figures.py`: Re-renders the manuscript PDF figures into `results_reproduced/paper_figures/` strictly from frozen `results/` (including `results/paper_audits/kappa_cross_study.csv`).
 
 Notes for Tier 2:
 - **Study 3 sandbox**: Requires Linux (child processes, `seccomp`, 4 GB `RLIMIT_AS`).
