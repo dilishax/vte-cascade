@@ -20,7 +20,7 @@ Unified manuscript policy names map to legacy code identifiers in `src/`, `resul
 | `PromptRouter` | `P4` | Pre-draft prompt router (Studies 2–4, R3) |
 | `SmallSC5` | `P5` | Small-model 5-sample self-consistency (Studies 2–3) |
 | `SelfVerify` | `P6` | Small-model self-verification log-odds (Studies 2–4) |
-| `ShortAgree` | `P7` | Teacher short-answer agreement check (Studies 2–3) |
+| `ShortAgree` | `P7` | Teacher short-answer agreement check (Studies 2–4) |
 | `VtE+SC5` | `P8` | `VtE` combined with `SmallSC5` (Studies 2–3) |
 | `CodeTest` | `P9` (Study 3) | Sandboxed code-execution filter (Study 3) |
 | `SelfCascade` | `P9` (Study 4) | Teacher short-to-long self-cascade (Study 4) |
